@@ -18,6 +18,8 @@
 .explorer{margin-top:18px}.explorer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.instrument{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 13px;text-align:left;color:var(--text);cursor:pointer;transition:border-color .15s,transform .15s}.instrument:hover{border-color:var(--green);transform:translateY(-2px)}.instrument-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.instrument-name{font-size:12px;font-weight:800}.instrument-type{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.instrument-symbol{font-family:'DM Mono',monospace;color:var(--green);font-size:11px;margin-top:8px}.search-wrap{display:flex;gap:7px}.search-btn{background:var(--green);color:#06120f;border:0;border-radius:8px;padding:0 13px;font-size:11px;font-weight:800;cursor:pointer}.search-btn:hover{filter:brightness(1.08)}.search-help{font-size:10px;color:var(--muted);margin-top:6px}
 @media(max-width:1050px){.explorer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.search-wrap{gap:5px}.search-btn{padding:0 9px;font-size:10px}}
+
+.live-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.live-coin{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px}.live-coin-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.live-coin-price{font:500 19px 'DM Mono',monospace;margin:11px 0 5px}.live-coin-change{font:11px 'DM Mono',monospace}.up{color:var(--green)}.down{color:var(--red)}.feed-status{font-size:10px;color:var(--muted)}.feed-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8492a6;margin-right:6px}.feed-status.connected i{background:var(--green);box-shadow:0 0 8px var(--green)}@media(max-width:700px){.live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.live-coin-price{font-size:16px}}
 </style>
 </head>
 <body>
@@ -68,6 +70,15 @@
   <button class="instrument" data-symbol="TVC:GOLD"><span class="instrument-top"><span class="instrument-name">Gold</span><span class="instrument-type">Commodity</span></span><div class="instrument-symbol">TVC:GOLD</div></button>
   <button class="instrument" data-symbol="FX:EURUSD"><span class="instrument-top"><span class="instrument-name">EUR / USD</span><span class="instrument-type">Forex</span></span><div class="instrument-symbol">FX:EURUSD</div></button>
  </div>
+
+ <div class="section-title" id="live-crypto"><h2>Live crypto prices</h2><span class="feed-status" id="cryptoStatus"><i></i>Connecting to Binance market stream…</span></div>
+ <div class="live-grid">
+  <div class="live-coin" data-coin="BTCUSDT"><div class="live-coin-top"><b>BITCOIN</b><span>BTC / USDT</span></div><div class="live-coin-price" data-price>Connecting…</div><div class="live-coin-change" data-change>Waiting for live feed</div></div>
+  <div class="live-coin" data-coin="ETHUSDT"><div class="live-coin-top"><b>ETHEREUM</b><span>ETH / USDT</span></div><div class="live-coin-price" data-price>Connecting…</div><div class="live-coin-change" data-change>Waiting for live feed</div></div>
+  <div class="live-coin" data-coin="BNBUSDT"><div class="live-coin-top"><b>BNB</b><span>BNB / USDT</span></div><div class="live-coin-price" data-price>Connecting…</div><div class="live-coin-change" data-change>Waiting for live feed</div></div>
+  <div class="live-coin" data-coin="SOLUSDT"><div class="live-coin-top"><b>SOLANA</b><span>SOL / USDT</span></div><div class="live-coin-price" data-price>Connecting…</div><div class="live-coin-change" data-change>Waiting for live feed</div></div>
+ </div>
+ <div class="search-help">Streaming spot prices from Binance public market data. Prices are in USDT and update as trades arrive.</div>
  <div class="main-grid">
   <section class="panel" id="chart"><div class="panel-head"><h3>Market chart · S&amp;P 500</h3><span>Interactive · Powered by TradingView</span></div><div class="chart-wrap"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"FOREXCOM:SPXUSD","interval":"D","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div></section>
   <section class="panel" id="news"><div class="panel-head"><h3>Market news</h3><span>Global headlines</span></div><div class="news-wrap"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>{"feedMode":"market","market":"stock","isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"}</script></div></div></section>
@@ -89,6 +100,26 @@ document.getElementById('searchButton').addEventListener('click',()=>openInstrum
 symbolInput.addEventListener('keydown',e=>{if(e.key==='Enter')openInstrument(symbolInput.value);});
 document.querySelectorAll('.instrument').forEach(button=>button.addEventListener('click',()=>{symbolInput.value=button.dataset.symbol.split(':').pop();openInstrument(button.dataset.symbol);}));
 
+
+const cryptoStatus=document.getElementById('cryptoStatus');
+let cryptoSocket;
+function connectCryptoFeed(){
+ try{
+  cryptoSocket=new WebSocket('wss://data-stream.binance.vision:443/stream?streams=btcusdt@ticker/ethusdt@ticker/bnbusdt@ticker/solusdt@ticker');
+  cryptoSocket.onopen=()=>{cryptoStatus.classList.add('connected');cryptoStatus.innerHTML='<i></i>LIVE · Binance public stream';};
+  cryptoSocket.onmessage=(event)=>{
+   const packet=JSON.parse(event.data);const t=packet.data;if(!t||!t.s)return;
+   const card=document.querySelector('[data-coin="'+t.s+'"]');if(!card)return;
+   const price=card.querySelector('[data-price]');const change=card.querySelector('[data-change]');
+   price.textContent=Number(t.c).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits: t.c>100?2:4});
+   const pct=Number(t.P);change.textContent=(pct>=0?'+':'')+pct.toFixed(2)+'% · 24h';
+   change.className='live-coin-change '+(pct>=0?'up':'down');
+  };
+  cryptoSocket.onclose=()=>{cryptoStatus.classList.remove('connected');cryptoStatus.innerHTML='<i></i>Reconnecting…';setTimeout(connectCryptoFeed,4000);};
+  cryptoSocket.onerror=()=>{cryptoStatus.classList.remove('connected');cryptoStatus.innerHTML='<i></i>Feed connection issue';};
+ }catch(e){cryptoStatus.innerHTML='<i></i>Feed unavailable';}
+}
+connectCryptoFeed();
 </script>
 </body>
 </html>
