@@ -75,15 +75,15 @@ loadAlpacaSnapshot();
 function widget(id,file,config){
  const root=document.getElementById(id);
  if(!root) return;
- const mount=document.createElement('div');
- mount.className='tradingview-widget-container__widget';
- mount.style.height='100%';mount.style.width='100%';
- root.appendChild(mount);
+ root.classList.add('tradingview-widget-container');
+ root.innerHTML='<div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><div class="widget-loading" style="padding:14px;color:#8190a5;font-size:11px">Connecting to TradingView…</div>';
  const script=document.createElement('script');
  script.type='text/javascript';
  script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+file+'.js';
  script.async=true;
- script.text=JSON.stringify(config);
+ script.innerHTML=JSON.stringify(config);
+ script.onload=()=>{const note=root.querySelector('.widget-loading');if(note)note.remove();};
+ script.onerror=()=>{const note=root.querySelector('.widget-loading');if(note)note.textContent='TradingView widget could not load. Check browser content blockers or network access.';};
  root.appendChild(script);
 }
 widget('chartWidget','advanced-chart',{"autosize":true,"symbol":allowed,"interval":"D","timezone":"Asia/Kolkata","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"});
