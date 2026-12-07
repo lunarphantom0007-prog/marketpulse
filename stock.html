@@ -121,12 +121,12 @@ a{color:#8ebcff}
  <section class="panel">
   <div class="head">Financial snapshot <span class="status">FUNDAMENTALS</span></div>
   <div class="snapshot-body">
-   <div class="metric"><div class="metric-label">REVENUE</div><div class="metric-value">—</div><div class="metric-note">Verified data not connected</div></div>
-   <div class="metric"><div class="metric-label">NET INCOME</div><div class="metric-value">—</div><div class="metric-note">Verified data not connected</div></div>
-   <div class="metric"><div class="metric-label">EPS</div><div class="metric-value">—</div><div class="metric-note">Verified data not connected</div></div>
-   <div class="metric"><div class="metric-label">P/E RATIO</div><div class="metric-value">—</div><div class="metric-note">Verified data not connected</div></div>
-   <div class="metric"><div class="metric-label">MARKET CAP</div><div class="metric-value">—</div><div class="metric-note">Verified data not connected</div></div>
-   <div class="metric"><div class="metric-label">DIVIDEND YIELD</div><div class="metric-value">—</div><div class="metric-note">Verified data not connected</div></div>
+   <div class="metric"><div class="metric-label">REVENUE</div><div class="metric-value" id="fundRevenue">—</div><div class="metric-note" id="fundRevenueNote">Awaiting SEC filing data</div></div>
+   <div class="metric"><div class="metric-label">NET INCOME</div><div class="metric-value" id="fundNetIncome">—</div><div class="metric-note" id="fundNetIncomeNote">Awaiting SEC filing data</div></div>
+   <div class="metric"><div class="metric-label">EPS</div><div class="metric-value" id="fundEPS">—</div><div class="metric-note" id="fundEPSNote">Awaiting SEC filing data</div></div>
+   <div class="metric"><div class="metric-label">P/E RATIO</div><div class="metric-value" id="fundPE">—</div><div class="metric-note" id="fundPENote">Calculated from price / reported EPS</div></div>
+   <div class="metric"><div class="metric-label">MARKET CAP</div><div class="metric-value" id="fundMarketCap">—</div><div class="metric-note" id="fundMarketCapNote">Price × reported shares outstanding</div></div>
+   <div class="metric"><div class="metric-label">DIVIDEND YIELD</div><div class="metric-value" id="fundDividend">—</div><div class="metric-note" id="fundDividendNote">Reported annual dividend / price</div></div>
   </div>
   <div class="panel-note">Only verified company figures will be shown here. No estimates or fabricated values.</div>
  </section>
@@ -138,7 +138,7 @@ a{color:#8ebcff}
    <div class="metric"><div class="metric-label">RANGE POSITION</div><div class="metric-value" id="techPosition">—</div><div class="metric-note">Price position within day range</div></div>
    <div class="metric"><div class="metric-label">TRADED VOLUME</div><div class="metric-value" id="techVolume">—</div><div class="metric-note">Reported session volume</div></div>
    <div class="metric"><div class="metric-label">LAST TRADE</div><div class="metric-value" id="techLast">—</div><div class="metric-note">Latest available snapshot price</div></div>
-   <div class="metric"><div class="metric-label">SIGNAL</div><div class="metric-value" id="techSignal">—</div><div class="metric-note">No unsupported buy/sell signal</div></div>
+   <div class="metric"><div class="metric-label">SESSION BIAS</div><div class="metric-value" id="techSignal">—</div><div class="metric-note">Based on price vs previous close; not a trade call</div></div>
   </div>
   <div class="panel-note">Snapshot metrics are supported for selected US-listed stocks through Alpaca IEX. Other instruments remain blank until a verified feed is connected.</div>
  </section>
@@ -175,6 +175,111 @@ a{color:#8ebcff}
  document.getElementById('newsSymbol').textContent=symbol;
  const newsSlug=symbol.replace(':','-');
  document.getElementById('newsLink').href='https://www.tradingview.com/symbols/'+encodeURIComponent(newsSlug)+'/news/';
+ async function loadFundamentals(ticker,price){
+  const ids=['fundRevenue','fundNetIncome','fundEPS','fundPE','fundMarketCap','fundDividend'];
+  const notes=['fundRevenueNote','fundNetIncomeNote','fundEPSNote','fundPENote','fundMarketCapNote','fundDividendNote'];
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  try{
+   const response=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/fundamentals?symbol='+encodeURIComponent(ticker)+'&price='+encodeURIComponent(price));
+   const data=await response.json();
+   if(!response.ok||data.error)throw new Error(data.error||'Fundamentals unavailable');
+   const money=v=>{if(v===null||v===undefined||!Number.isFinite(Number(v)))return '—';const n=Number(v),a=Math.abs(n);return (n<0?'−':'')+'
+  const match=symbol.match(/^(NASDAQ|NYSE|AMEX|ARCA):([A-Z0-9.-]+)$/);
+  if(!match)return;
+  document.getElementById('alpacaQuote').style.display='block';
+  const status=document.getElementById('quoteStatus');
+  try{
+   const response=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/?symbols='+encodeURIComponent(match[2]));
+   const data=await response.json();
+   if(!response.ok||data.error)throw new Error(data.message||data.error||'Snapshot unavailable');
+   const snap=data[match[2]];
+   if(!snap||!snap.latestTrade)throw new Error('No latest trade returned');
+   const trade=snap.latestTrade,bar=snap.dailyBar,prev=snap.prevDailyBar;
+   const price=Number(trade.p),prior=Number(prev&&prev.c),high=Number(bar&&bar.h),low=Number(bar&&bar.l);
+   loadFundamentals(match[2],price);
+   document.getElementById('quotePrice').textContent='$'+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+   const pct=Number.isFinite(prior)&&prior>0?(price-prior)/prior*100:null;
+   const changeEl=document.getElementById('quoteChange');
+   changeEl.textContent=pct===null?'—':((price-prior)>=0?'+':'')+(price-prior).toFixed(2)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
+   changeEl.style.color=pct===null?'#f5f8ff':pct>=0?'#22d6a3':'#ff7181';
+   document.getElementById('quoteRange').textContent=Number.isFinite(high)&&Number.isFinite(low)?'$'+high.toFixed(2)+' / $'+low.toFixed(2):'—';
+   document.getElementById('quoteVolume').textContent=bar?Number(bar.v).toLocaleString('en-US'):'—';
+   document.getElementById('techChange').textContent=pct===null?'—':(pct>=0?'+':'')+pct.toFixed(2)+'%';
+   document.getElementById('techChange').style.color=pct===null?'#f5f8ff':pct>=0?'#22d6a3':'#ff7181';
+   document.getElementById('techRange').textContent=Number.isFinite(high)&&Number.isFinite(low)?'$'+low.toFixed(2)+' – $'+high.toFixed(2):'—';
+   const position=Number.isFinite(high)&&Number.isFinite(low)&&high>low?Math.max(0,Math.min(100,(price-low)/(high-low)*100)):null;
+   document.getElementById('techPosition').textContent=position===null?'—':position.toFixed(0)+'%';
+   document.getElementById('techVolume').textContent=bar?Number(bar.v).toLocaleString('en-US'):'—';
+   document.getElementById('techLast').textContent='$'+price.toFixed(2);
+   const bias=pct===null?'Unavailable':pct>0.1?'Positive':pct< -0.1?'Negative':'Flat';
+   document.getElementById('techSignal').textContent=bias;
+   document.getElementById('techSignal').style.color=pct===null?'#f5f8ff':pct>0.1?'#22d6a3':pct< -0.1?'#ff7181':'#f5f8ff';
+   document.getElementById('techStatus').textContent='SNAPSHOT LOADED';
+   status.textContent='IEX snapshot · '+(trade.t?new Date(trade.t).toLocaleString():'timestamp unavailable');
+  }catch(error){
+   status.textContent='Snapshot unavailable: '+error.message;
+   document.getElementById('techStatus').textContent='DATA UNAVAILABLE';
+  }
+ }
+ loadSnapshot();
+})();
+</script>
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
+</body>
+</html>+(a>=1e12?(a/1e12).toFixed(2)+'T':a>=1e9?(a/1e9).toFixed(2)+'B':a>=1e6?(a/1e6).toFixed(2)+'M':a.toLocaleString('en-US',{maximumFractionDigits:2}));};
+   set('fundRevenue',money(data.revenue));set('fundNetIncome',money(data.netIncome));
+   set('fundEPS',data.eps==null?'—':'
+  const match=symbol.match(/^(NASDAQ|NYSE|AMEX|ARCA):([A-Z0-9.-]+)$/);
+  if(!match)return;
+  document.getElementById('alpacaQuote').style.display='block';
+  const status=document.getElementById('quoteStatus');
+  try{
+   const response=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/?symbols='+encodeURIComponent(match[2]));
+   const data=await response.json();
+   if(!response.ok||data.error)throw new Error(data.message||data.error||'Snapshot unavailable');
+   const snap=data[match[2]];
+   if(!snap||!snap.latestTrade)throw new Error('No latest trade returned');
+   const trade=snap.latestTrade,bar=snap.dailyBar,prev=snap.prevDailyBar;
+   const price=Number(trade.p),prior=Number(prev&&prev.c),high=Number(bar&&bar.h),low=Number(bar&&bar.l);
+   document.getElementById('quotePrice').textContent='$'+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+   const pct=Number.isFinite(prior)&&prior>0?(price-prior)/prior*100:null;
+   const changeEl=document.getElementById('quoteChange');
+   changeEl.textContent=pct===null?'—':((price-prior)>=0?'+':'')+(price-prior).toFixed(2)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
+   changeEl.style.color=pct===null?'#f5f8ff':pct>=0?'#22d6a3':'#ff7181';
+   document.getElementById('quoteRange').textContent=Number.isFinite(high)&&Number.isFinite(low)?'$'+high.toFixed(2)+' / $'+low.toFixed(2):'—';
+   document.getElementById('quoteVolume').textContent=bar?Number(bar.v).toLocaleString('en-US'):'—';
+   document.getElementById('techChange').textContent=pct===null?'—':(pct>=0?'+':'')+pct.toFixed(2)+'%';
+   document.getElementById('techChange').style.color=pct===null?'#f5f8ff':pct>=0?'#22d6a3':'#ff7181';
+   document.getElementById('techRange').textContent=Number.isFinite(high)&&Number.isFinite(low)?'$'+low.toFixed(2)+' – $'+high.toFixed(2):'—';
+   const position=Number.isFinite(high)&&Number.isFinite(low)&&high>low?Math.max(0,Math.min(100,(price-low)/(high-low)*100)):null;
+   document.getElementById('techPosition').textContent=position===null?'—':position.toFixed(0)+'%';
+   document.getElementById('techVolume').textContent=bar?Number(bar.v).toLocaleString('en-US'):'—';
+   document.getElementById('techLast').textContent='$'+price.toFixed(2);
+   const bias=pct===null?'Unavailable':pct>0.1?'Positive':pct< -0.1?'Negative':'Flat';
+   document.getElementById('techSignal').textContent=bias;
+   document.getElementById('techSignal').style.color=pct===null?'#f5f8ff':pct>0.1?'#22d6a3':pct< -0.1?'#ff7181':'#f5f8ff';
+   document.getElementById('techStatus').textContent='SNAPSHOT LOADED';
+   status.textContent='IEX snapshot · '+(trade.t?new Date(trade.t).toLocaleString():'timestamp unavailable');
+  }catch(error){
+   status.textContent='Snapshot unavailable: '+error.message;
+   document.getElementById('techStatus').textContent='DATA UNAVAILABLE';
+  }
+ }
+ loadSnapshot();
+})();
+</script>
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
+</body>
+</html>+Number(data.eps).toFixed(2));
+   set('fundPE',data.pe==null?'—':Number(data.pe).toFixed(2)+'×');
+   set('fundMarketCap',money(data.marketCap));
+   set('fundDividend',data.dividendYield==null?'—':Number(data.dividendYield).toFixed(2)+'%');
+   const period=data.period?('FY '+data.period+' · SEC filing'):'SEC reported data';
+   notes.forEach(id=>set(id,period));
+  }catch(error){
+   notes.forEach(id=>set(id,'SEC fundamentals endpoint not connected'));
+  }
+ }
  async function loadSnapshot(){
   const match=symbol.match(/^(NASDAQ|NYSE|AMEX|ARCA):([A-Z0-9.-]+)$/);
   if(!match)return;
@@ -202,7 +307,9 @@ a{color:#8ebcff}
    document.getElementById('techPosition').textContent=position===null?'—':position.toFixed(0)+'%';
    document.getElementById('techVolume').textContent=bar?Number(bar.v).toLocaleString('en-US'):'—';
    document.getElementById('techLast').textContent='$'+price.toFixed(2);
-   document.getElementById('techSignal').textContent='Neutral';
+   const bias=pct===null?'Unavailable':pct>0.1?'Positive':pct< -0.1?'Negative':'Flat';
+   document.getElementById('techSignal').textContent=bias;
+   document.getElementById('techSignal').style.color=pct===null?'#f5f8ff':pct>0.1?'#22d6a3':pct< -0.1?'#ff7181':'#f5f8ff';
    document.getElementById('techStatus').textContent='SNAPSHOT LOADED';
    status.textContent='IEX snapshot · '+(trade.t?new Date(trade.t).toLocaleString():'timestamp unavailable');
   }catch(error){
