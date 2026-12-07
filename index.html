@@ -116,7 +116,32 @@ document.querySelectorAll('.instrument').forEach(button=>button.addEventListener
 
 const alpacaSymbols=['AAPL','GOOGL','NVDA'];
 const alpacaWorker='https://marketpulse-api.lunarphantom0007.workers.dev/';
-function money(value){return '
+function money(value){return String.fromCharCode(36)+Number(value).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function addQuoteRows(){
+ document.querySelectorAll('.instrument').forEach(card=>{
+  const ticker=card.dataset.symbol.split(':').pop();const row=document.createElement('div');
+  row.className='instrument-quote'+(['AAPL','GOOGL','NVDA'].includes(ticker)?'':' muted-quote');
+  if(['AAPL','GOOGL','NVDA'].includes(ticker)){row.dataset.alpacaQuote=ticker;row.textContent='Loading IEX quote…';}else{row.textContent='Open provider quote';}
+  card.appendChild(row);
+ });
+}
+async function loadAlpacaQuotes(){
+ const targets=[...document.querySelectorAll('[data-alpaca-quote]')];if(!targets.length)return;
+ try{
+  const response=await fetch(alpacaWorker+'?symbols='+alpacaSymbols.join(','));if(!response.ok)throw new Error('Quote service unavailable');
+  const data=await response.json();
+  targets.forEach(row=>{
+   const item=data[row.dataset.alpacaQuote];
+   if(!item||!item.latestTrade||!Number.isFinite(Number(item.latestTrade.p))){row.textContent='IEX quote unavailable';return;}
+   const today=Number(item.dailyBar&&item.dailyBar.c),previous=Number(item.prevDailyBar&&item.prevDailyBar.c);
+   const change=Number.isFinite(today)&&Number.isFinite(previous)&&previous!==0?(today-previous)/previous*100:null;
+   row.textContent=money(item.latestTrade.p)+(change===null?' · IEX':' · '+(change>=0?'+':'')+change.toFixed(2)+'%');
+   row.classList.toggle('up',change!==null&&change>=0);row.classList.toggle('down',change!==null&&change<0);
+   row.title='Alpaca IEX latest trade; IEX is one US exchange, not the consolidated US market.';
+  });
+ }catch(error){targets.forEach(row=>row.textContent='IEX quote unavailable');}
+}
+addQuoteRows();loadAlpacaQuotes();setInterval(loadAlpacaQuotes,30000);
 let cryptoSocket;
 function connectCryptoFeed(){
  try{
@@ -126,7 +151,7 @@ function connectCryptoFeed(){
    const packet=JSON.parse(event.data);const t=packet.data;if(!t||!t.s)return;
    const card=document.querySelector('[data-coin="'+t.s+'"]');if(!card)return;
    const price=card.querySelector('[data-price]');const change=card.querySelector('[data-change]');
-   price.textContent=Number(t.c).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits: t.c>100?2:4});if(t.s==='BTCUSDT'){const snap=document.getElementById('btcSnapshotValue');if(snap)snap.textContent='
+   price.textContent=Number(t.c).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits: t.c>100?2:4});if(t.s==='BTCUSDT'){const snap=document.getElementById('btcSnapshotValue');if(snap)snap.textContent=String.fromCharCode(36)+Number(t.c).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
    const pct=Number(t.P);change.textContent=(pct>=0?'+':'')+pct.toFixed(2)+'% · 24h';
    change.className='live-coin-change '+(pct>=0?'up':'down');
   };
