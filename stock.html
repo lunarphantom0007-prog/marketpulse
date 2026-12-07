@@ -45,6 +45,27 @@ a{color:#8ebcff}
 .status{float:right;color:var(--green);font-size:10px;font-weight:700}
 .news{height:470px;margin-top:14px;background:#0d1725!important}
 .news .widget{height:420px;background:#0d1725!important}
+/* Native profile and news: fully controlled dark surfaces and high-contrast type */
+.native-profile{background:#0d1725!important}
+.native-profile-body{min-height:245px;padding:26px;display:grid;grid-template-columns:76px minmax(0,1.5fr) minmax(210px,1fr);gap:22px;align-items:start;background:#0d1725!important}
+.profile-mark{width:68px;height:68px;border-radius:16px;display:grid;place-items:center;background:#1b3551;border:1px solid #45617e;color:#fff;font-size:24px;font-weight:900;letter-spacing:-1px}
+.profile-name{font-size:23px;line-height:1.25;font-weight:900;color:#fff!important}
+.profile-symbol{margin-top:7px;color:#dce8f7!important;font:700 12px 'DM Mono',monospace}
+.profile-description{max-width:620px;margin:17px 0 0;color:#f2f6fc!important;font-size:13px;font-weight:700;line-height:1.7}
+.profile-facts{display:grid;gap:10px}
+.profile-fact{padding:12px 14px;border:1px solid #30465f;border-radius:9px;background:#142338!important;display:grid;gap:7px}
+.profile-fact span{font-size:9px;letter-spacing:1px;font-weight:900;color:#bdcde0!important}
+.profile-fact strong{font-size:13px;font-weight:900;color:#fff!important;overflow-wrap:anywhere}
+.profile-fact .fact-status{color:#66e6bd!important}
+.native-news{height:auto!important;min-height:220px}
+.native-news-body{min-height:165px;padding:24px;background:#0d1725!important;color:#fff!important}
+.news-title{font-size:17px;font-weight:900;color:#fff!important}
+.news-title strong{color:#fff!important}
+.native-news-body p{margin:12px 0 18px;color:#e5edf8!important;font-size:13px;font-weight:700;line-height:1.65}
+.news-link{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid #45617e;border-radius:8px;background:#19314b;color:#fff!important;font-size:12px;font-weight:900;text-decoration:none}
+.news-link:hover{background:#244564}
+@media(max-width:700px){.native-profile-body{grid-template-columns:58px minmax(0,1fr);padding:18px;gap:15px}.profile-mark{width:54px;height:54px;font-size:19px}.profile-name{font-size:20px}.profile-facts{grid-column:1/-1;grid-template-columns:1fr}.native-news-body{padding:18px}}
+
 /* TradingView's legacy iframe can ignore transparent-theme settings. Force
    these two text-heavy embeds into a dark appearance without affecting charts. */
 #profileWidget iframe,#newsWidget iframe{
@@ -80,10 +101,20 @@ a{color:#8ebcff}
  <div class="head">Interactive price chart</div>
  <div class="widget chart"><tv-advanced-chart id="tvAdvancedChart" symbol="NASDAQ:AAPL" interval="1D" theme="dark" autosize="true"></tv-advanced-chart></div>
 </section>
-<section class="panel" style="margin-top:14px">
+<section class="panel native-profile" style="margin-top:14px">
  <div class="head">Company / instrument profile</div>
- <div class="widget profile tradingview-widget-container" id="profileWidget" style="background:#0d1725!important;color-scheme:dark">
-  <div class="tradingview-widget-container__widget" style="height:100%;width:100%;background:transparent!important"></div>
+ <div class="native-profile-body">
+  <div class="profile-mark" id="profileMark">MP</div>
+  <div class="profile-main">
+   <div class="profile-name" id="profileName">Instrument</div>
+   <div class="profile-symbol" id="profileSymbol">—</div>
+   <p class="profile-description" id="profileDescription">Verified company description is not connected yet. MarketPulse will not display guessed company information.</p>
+  </div>
+  <div class="profile-facts">
+   <div class="profile-fact"><span>ASSET TYPE</span><strong id="profileType">—</strong></div>
+   <div class="profile-fact"><span>EXCHANGE / MARKET</span><strong id="profileExchange">—</strong></div>
+   <div class="profile-fact"><span>DATA STATUS</span><strong class="fact-status">Verified fields only</strong></div>
+  </div>
  </div>
 </section>
 <div class="lower">
@@ -112,10 +143,12 @@ a{color:#8ebcff}
   <div class="panel-note">Snapshot metrics are supported for selected US-listed stocks through Alpaca IEX. Other instruments remain blank until a verified feed is connected.</div>
  </section>
 </div>
-<section class="panel news">
+<section class="panel news native-news">
  <div class="head">Related market news</div>
- <div class="widget news tradingview-widget-container" id="newsWidget" style="background:#0d1725!important;color-scheme:dark">
-  <div class="tradingview-widget-container__widget" style="height:100%;width:100%;background:transparent!important"></div>
+ <div class="native-news-body">
+  <div class="news-title">Latest stories for <strong id="newsSymbol">this instrument</strong></div>
+  <p>Live headlines are not connected to MarketPulse yet. We won't invent or display unverified news.</p>
+  <a class="news-link" id="newsLink" href="https://www.tradingview.com/" target="_blank" rel="noopener">Open verified market news <span aria-hidden="true">↗</span></a>
  </div>
 </section>
 <div class="footer">Market data widgets by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · MarketPulse is an independent information interface, not investment advice.</div>
@@ -130,38 +163,18 @@ a{color:#8ebcff}
  document.getElementById('instrumentSymbol').textContent=symbol;
  const chart=document.getElementById('tvAdvancedChart');
  if(chart)chart.setAttribute('symbol',symbol);
- function mountTradingViewWidget(id,filename,config){
-  const container=document.getElementById(id);
-  if(!container)return;
-  const slot=container.querySelector('.tradingview-widget-container__widget');
-  if(!slot)return;
-  slot.replaceChildren();
-  const script=document.createElement('script');
-  script.type='text/javascript';
-  script.async=true;
-  script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+filename+'.js';
-  script.text=JSON.stringify(config);
-  container.appendChild(script);
- }
- // TradingView embeds create cross-origin iframes after their loader runs.
- // Apply the dark conversion to the actual iframe element as soon as it appears.
- function forceDarkEmbed(id){
-  const root=document.getElementById(id);
-  if(!root)return;
-  const apply=()=>{
-   root.querySelectorAll('iframe').forEach(frame=>{
-    frame.style.setProperty('filter','invert(0.92) hue-rotate(180deg) contrast(0.96)','important');
-    frame.style.setProperty('background-color','#0d1725','important');
-    frame.style.setProperty('color-scheme','dark','important');
-   });
-  };
-  apply();
-  new MutationObserver(apply).observe(root,{childList:true,subtree:true});
- }
- forceDarkEmbed('profileWidget');
- forceDarkEmbed('newsWidget');
- mountTradingViewWidget('profileWidget','symbol-profile',{width:'100%',height:'100%',colorTheme:'dark',isTransparent:true,symbol:symbol,locale:'en'});
- mountTradingViewWidget('newsWidget','timeline',{feedMode:'symbol',symbol:symbol,isTransparent:true,displayMode:'regular',width:'100%',height:'100%',colorTheme:'dark',locale:'en'});
+ const instrumentName=names[symbol]||symbol.split(':').pop();
+ const parts=symbol.split(':');
+ const exchange=parts.length>1?parts[0]:'Market';
+ const type=({NSE:'Indian equity index / stock',BSE:'Indian equity index',NASDAQ:'US-listed equity',NYSE:'US-listed equity',AMEX:'US-listed equity',ARCA:'US-listed security',BITSTAMP:'Cryptocurrency',BINANCE:'Cryptocurrency',COINBASE:'Cryptocurrency',FX:'Forex pair',TVC:'Commodity / market index'})[exchange]||'Market instrument';
+ document.getElementById('profileName').textContent=instrumentName;
+ document.getElementById('profileSymbol').textContent=symbol;
+ document.getElementById('profileType').textContent=type;
+ document.getElementById('profileExchange').textContent=exchange;
+ document.getElementById('profileMark').textContent=(instrumentName.replace(/[^A-Za-z0-9]/g,'').slice(0,2)||'MP').toUpperCase();
+ document.getElementById('newsSymbol').textContent=symbol;
+ const newsSlug=symbol.replace(':','-');
+ document.getElementById('newsLink').href='https://www.tradingview.com/symbols/'+encodeURIComponent(newsSlug)+'/news/';
  async function loadSnapshot(){
   const match=symbol.match(/^(NASDAQ|NYSE|AMEX|ARCA):([A-Z0-9.-]+)$/);
   if(!match)return;
