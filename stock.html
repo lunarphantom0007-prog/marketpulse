@@ -158,6 +158,11 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   };
   host.appendChild(box);
   box.appendChild(script);
+  window.setTimeout(()=>{
+   if(!host.querySelector('iframe')){
+    host.innerHTML='<div class="fallback">The market-data widget did not load in time. This may be a provider or symbol-availability issue. <a href="https://www.tradingview.com/symbols/'+encodeURIComponent(symbol.replace(':','-'))+'/" target="_blank" rel="noopener">Open '+name+' directly on TradingView ↗</a></div>';
+   }
+  },18000);
  }
  const base={colorTheme:'dark',isTransparent:false,backgroundColor:'#0d1725',locale:'en'};
  widget('quoteWidget','symbol-info',{...base,symbol:symbol,width:'100%',height:180},'info-frame');
