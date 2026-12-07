@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#080d16;--panel:#0e1623;--line:#1d2a3b;--muted:#8190a5;--text:#e8eef7;--green:#20d6a1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px Manrope,sans-serif}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:68px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:18px;font-weight:800;text-decoration:none;color:var(--text)}.brand span{color:var(--green)}.back{margin-left:auto;color:#aab8ca;text-decoration:none;border:1px solid var(--line);padding:9px 12px;border-radius:8px}.intro{padding:28px 0 18px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:800}.intro h1{font-size:28px;letter-spacing:-1px;margin:7px 0}.sub{color:var(--muted)}.symbol{font:12px 'DM Mono',monospace;color:var(--green)}.notice{margin:0 0 16px;padding:11px 13px;border:1px solid #26394a;border-radius:8px;color:#9aabc0;background:#0c1521;font-size:11px;line-height:1.6}.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(290px,1fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.head{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}.widget{width:100%;min-width:0}.chart{height:480px}.profile{height:480px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.financials,.technical{height:390px}.news{height:420px;margin-top:14px}.footer{padding:22px 0;color:#718198;font-size:10px}.footer a{color:#9eafc4}@media(max-width:850px){.grid{grid-template-columns:1fr}.profile{height:420px}.chart{height:410px}}@media(max-width:600px){.shell{padding:0 13px}.intro h1{font-size:23px}.lower{grid-template-columns:1fr}.financials,.technical{height:360px}.chart{height:360px}.profile{height:390px}.news{height:390px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px Manrope,sans-serif}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:68px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:18px;font-weight:800;text-decoration:none;color:var(--text)}.brand span{color:var(--green)}.back{margin-left:auto;color:#aab8ca;text-decoration:none;border:1px solid var(--line);padding:9px 12px;border-radius:8px}.intro{padding:28px 0 18px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:800}.intro h1{font-size:28px;letter-spacing:-1px;margin:7px 0}.sub{color:var(--muted)}.symbol{font:12px 'DM Mono',monospace;color:var(--green)}.notice{margin:0 0 16px;padding:11px 13px;border:1px solid #26394a;border-radius:8px;color:#9aabc0;background:#0c1521;font-size:11px;line-height:1.6}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.head{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}.widget{width:100%;min-width:0}.chart{height:540px}.profile{height:390px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.financials,.technical{height:390px}.news{height:420px;margin-top:14px}.footer{padding:22px 0;color:#718198;font-size:10px}.footer a{color:#9eafc4}@media(max-width:850px){.profile{height:390px}.chart{height:460px}}@media(max-width:600px){.shell{padding:0 13px}.intro h1{font-size:23px}.lower{grid-template-columns:1fr}.financials,.technical{height:360px}.chart{height:390px}.profile{height:360px}.news{height:390px}}
 </style>
 </head>
 <body>
@@ -18,10 +18,8 @@
 <header class="top"><a class="brand" href="./">Market<span>Pulse</span></a><a class="back" href="./">← Market overview</a></header>
 <section class="intro"><div class="eyebrow">INSTRUMENT RESEARCH</div><h1 id="instrumentName">Loading instrument…</h1><div class="symbol" id="instrumentSymbol"></div></section>
 <div class="notice">Market data and company information are embedded from TradingView. Quotes may be delayed or unavailable depending on the exchange and provider. This page does not generate or estimate prices.</div>
-<div class="grid">
 <section class="panel"><div class="head">Interactive price chart</div><div class="widget chart" id="chartWidget"></div></section>
-<section class="panel"><div class="head">Company / instrument profile</div><div class="widget profile" id="profileWidget"></div></section>
-</div>
+<section class="panel" style="margin-top:14px"><div class="head">Company / instrument profile</div><div class="widget profile" id="profileWidget"></div></section>
 <div class="lower">
 <section class="panel"><div class="head">Financials</div><div class="widget financials" id="financialWidget"></div></section>
 <section class="panel"><div class="head">Technical analysis</div><div class="widget technical" id="technicalWidget"></div></section>
@@ -36,12 +34,38 @@ const allowed=/^[A-Z0-9_.!:-]{1,40}$/.test(raw)?raw:'NSE:NIFTY';
 const names={'NSE:NIFTY':'NIFTY 50','NSE:BANKNIFTY':'NIFTY BANK','NSE:RELIANCE':'Reliance Industries','NSE:TCS':'Tata Consultancy Services','NSE:INFY':'Infosys','NSE:HDFCBANK':'HDFC Bank','NASDAQ:AAPL':'Apple Inc.','NASDAQ:GOOGL':'Alphabet Inc.','NASDAQ:NVDA':'NVIDIA','BITSTAMP:BTCUSD':'Bitcoin / US Dollar','TVC:GOLD':'Gold','FX:EURUSD':'Euro / US Dollar','BSE:SENSEX':'BSE SENSEX'};
 document.getElementById('instrumentName').textContent=names[allowed]||allowed.split(':').pop();
 document.getElementById('instrumentSymbol').textContent=allowed;
-function widget(id,file,config){const root=document.getElementById(id);const mount=document.createElement('div');mount.className='tradingview-widget-container__widget';mount.style.height='100%';mount.style.width='100%';root.appendChild(mount);const script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+file+'.js';script.async=true;script.textContent=JSON.stringify(config);root.appendChild(script);}
-widget('chartWidget','advanced-chart',{"autosize":true,"symbol":allowed,"interval":"D","timezone":"Asia/Kolkata","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"});
-widget('profileWidget','symbol-profile',{"width":"100%","height":"100%","colorTheme":"dark","isTransparent":true,"symbol":allowed,"locale":"en"});
-widget('financialWidget','financials',{"colorTheme":"dark","displayMode":"regular","isTransparent":true,"largeChartUrl":"","symbol":allowed,"width":"100%","height":"100%","locale":"en"});
-widget('technicalWidget','technical-analysis',{"interval":"1D","width":"100%","isTransparent":true,"height":"100%","symbol":allowed,"showIntervalTabs":true,"displayMode":"single","locale":"en","colorTheme":"dark"});
-widget('newsWidget','timeline',{"feedMode":"symbol","symbol":allowed,"isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"});
+function widget(id,file,config){
+ const root=document.getElementById(id);
+ if(!root || root.dataset.loaded==='1') return;
+ root.dataset.loaded='1';
+ const mount=document.createElement('div');
+ mount.className='tradingview-widget-container__widget';
+ mount.style.height='100%';mount.style.width='100%';
+ root.appendChild(mount);
+ const script=document.createElement('script');
+ script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+file+'.js';
+ script.async=true;script.textContent=JSON.stringify(config);
+ root.appendChild(script);
+}
+const chartConfig={"width":"100%","height":540,"symbol":allowed,"interval":"D","timezone":"Asia/Kolkata","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"};
+widget('chartWidget','advanced-chart',chartConfig);
+const deferred=[
+ ['profileWidget','symbol-profile',{"width":"100%","height":390,"colorTheme":"dark","isTransparent":true,"symbol":allowed,"locale":"en"}],
+ ['financialWidget','financials',{"colorTheme":"dark","displayMode":"regular","isTransparent":true,"largeChartUrl":"","symbol":allowed,"width":"100%","height":390,"locale":"en"}],
+ ['technicalWidget','technical-analysis',{"interval":"1D","width":"100%","isTransparent":true,"height":390,"symbol":allowed,"showIntervalTabs":true,"displayMode":"single","locale":"en","colorTheme":"dark"}],
+ ['newsWidget','timeline',{"feedMode":"symbol","symbol":allowed,"isTransparent":true,"displayMode":"regular","width":"100%","height":420,"colorTheme":"dark","locale":"en"}]
+];
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    const item=deferred.find(x=>x[0]===entry.target.id);
+    if(item){widget(item[0],item[1],item[2]);observer.unobserve(entry.target);}
+   }
+  });
+ },{rootMargin:'250px'});
+ deferred.forEach(item=>{const el=document.getElementById(item[0]);if(el)observer.observe(el);});
+}else{deferred.forEach(item=>widget(item[0],item[1],item[2]));}
 </script>
 </body>
 </html>
