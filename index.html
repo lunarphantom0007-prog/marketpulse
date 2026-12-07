@@ -84,7 +84,7 @@
 
 const symbolInput=document.getElementById('symbolSearch');
 const knownSymbols={RELIANCE:'NSE:RELIANCE',TCS:'NSE:TCS',INFY:'NSE:INFY',HDFCBANK:'NSE:HDFCBANK',ICICIBANK:'NSE:ICICIBANK',SBIN:'NSE:SBIN',ITC:'NSE:ITC',LT:'NSE:LT',BHARTIARTL:'NSE:BHARTIARTL',WIPRO:'NSE:WIPRO',NIFTY:'NSE:NIFTY',BANKNIFTY:'NSE:BANKNIFTY',SENSEX:'BSE:SENSEX',AAPL:'NASDAQ:AAPL',MSFT:'NASDAQ:MSFT',GOOGL:'NASDAQ:GOOGL',GOOG:'NASDAQ:GOOG',NVDA:'NASDAQ:NVDA',AMZN:'NASDAQ:AMZN',META:'NASDAQ:META',TSLA:'NASDAQ:TSLA',BTCUSD:'BITSTAMP:BTCUSD',ETHUSD:'BITSTAMP:ETHUSD',GOLD:'TVC:GOLD',SILVER:'TVC:SILVER',EURUSD:'FX:EURUSD',GBPUSD:'FX:GBPUSD',USDINR:'FX_IDC:USDINR'};
-function openInstrument(raw){const clean=raw.trim().toUpperCase().replace(/[^A-Z0-9._:-]/g,'');if(!clean)return;const symbol=knownSymbols[clean]||clean;window.open('https://www.tradingview.com/chart/?symbol='+encodeURIComponent(symbol),'_blank','noopener');}
+function openInstrument(raw){const clean=raw.trim().toUpperCase().replace(/[^A-Z0-9._:-]/g,'');if(!clean)return;const symbol=knownSymbols[clean]||clean;window.location.href='./stock.html?symbol='+encodeURIComponent(symbol);}
 document.getElementById('searchButton').addEventListener('click',()=>openInstrument(symbolInput.value));
 symbolInput.addEventListener('keydown',e=>{if(e.key==='Enter')openInstrument(symbolInput.value);});
 document.querySelectorAll('.instrument').forEach(button=>button.addEventListener('click',()=>{symbolInput.value=button.dataset.symbol.split(':').pop();openInstrument(button.dataset.symbol);}));
