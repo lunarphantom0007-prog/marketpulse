@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#080d16;--panel:#0e1623;--line:#1d2a3b;--muted:#8190a5;--text:#e8eef7;--green:#20d6a1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px Manrope,sans-serif}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:68px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:18px;font-weight:800;text-decoration:none;color:var(--text)}.brand span{color:var(--green)}.back{margin-left:auto;color:#aab8ca;text-decoration:none;border:1px solid var(--line);padding:9px 12px;border-radius:8px}.intro{padding:28px 0 18px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:800}.intro h1{font-size:28px;letter-spacing:-1px;margin:7px 0}.sub{color:var(--muted)}.symbol{font:12px 'DM Mono',monospace;color:var(--green)}.notice{margin:0 0 16px;padding:11px 13px;border:1px solid #26394a;border-radius:8px;color:#9aabc0;background:#0c1521;font-size:11px;line-height:1.6}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.head{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}.widget{width:100%;min-width:0}.chart{height:390px}.profile{height:320px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.financials,.technical{height:520px}.news{height:420px;margin-top:10px}.footer{padding:22px 0;color:#718198;font-size:10px}.footer a{color:#9eafc4}@media(max-width:850px){.profile{height:280px}.chart{height:360px}}@media(max-width:600px){.shell{padding:0 13px}.intro{padding:18px 0 12px}.intro h1{font-size:21px}.lower{grid-template-columns:1fr;gap:10px}.financials,.technical{height:520px}.chart{height:320px}.profile{height:290px}.news{height:360px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:13px Manrope,sans-serif}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:68px;display:flex;align-items:center;border-bottom:1px solid var(--line);gap:12px}.brand{font-size:18px;font-weight:800;text-decoration:none;color:var(--text)}.brand span{color:var(--green)}.back{margin-left:auto;color:#aab8ca;text-decoration:none;border:1px solid var(--line);padding:9px 12px;border-radius:8px}.intro{padding:28px 0 18px}.eyebrow{font-size:10px;letter-spacing:1.5px;color:var(--green);font-weight:800}.intro h1{font-size:28px;letter-spacing:-1px;margin:7px 0}.sub{color:var(--muted)}.symbol{font:12px 'DM Mono',monospace;color:var(--green)}.notice{margin:0 0 16px;padding:11px 13px;border:1px solid #26394a;border-radius:8px;color:#9aabc0;background:#0c1521;font-size:11px;line-height:1.6}.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}.head{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}.widget{width:100%;min-width:0}.chart{height:390px}.profile{height:320px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;align-items:stretch}.financials,.technical{height:auto;min-height:0}.native-panel{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:#111d2c;border:1px solid #213149;border-radius:8px;padding:12px;min-width:0}.metric-label{color:#8fa0b6;font-size:10px;margin-bottom:7px}.metric-value{font:600 16px "DM Mono",monospace;color:#e8eef7;overflow-wrap:anywhere}.metric-note{color:#718198;font-size:10px;margin-top:6px;line-height:1.45}.panel-note{padding:0 14px 14px;color:#8190a5;font-size:10px;line-height:1.5}.news{height:420px;margin-top:10px}.footer{padding:22px 0;color:#718198;font-size:10px}.footer a{color:#9eafc4}@media(max-width:850px){.profile{height:280px}.chart{height:360px}}@media(max-width:600px){.shell{padding:0 13px}.intro{padding:18px 0 12px}.intro h1{font-size:21px}.lower{grid-template-columns:1fr;gap:10px}.financials,.technical{height:auto}.native-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}.metric{padding:10px}.metric-value{font-size:14px}.chart{height:320px}.profile{height:290px}.news{height:360px}}
 </style>
 </head>
 <body>
@@ -32,8 +32,22 @@
 <section class="panel"><div class="head">Interactive price chart</div><div class="widget chart" id="chartWidget"><tv-advanced-chart id="tvAdvancedChart" symbol="NASDAQ:AAPL" interval="1D" theme="dark" autosize="true"></tv-advanced-chart></div></section>
 <section class="panel" style="margin-top:14px"><div class="head">Company / instrument profile</div><div class="widget profile tradingview-widget-container" id="profileWidget" style="background:#0e1623!important;color-scheme:dark"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-profile.js" async>{"width":"100%","height":"100%","colorTheme":"dark","isTransparent":true,"backgroundColor":"#0e1623","symbol":"NASDAQ:AAPL","locale":"en"}</script></div></section>
 <div class="lower">
-<section class="panel"><div class="head">Financials</div><div class="widget financials tradingview-widget-container" id="financialWidget" style="background:#0e1623!important;color-scheme:dark"><div class="tradingview-widget-container__widget" style="height:100%;width:100%;background:#0e1623"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-financials.js" async>{"colorTheme":"dark","displayMode":"compact","isTransparent":false,"largeChartUrl":"","symbol":"NASDAQ:AAPL","width":"100%","height":"100%","locale":"en"}</script></div></section>
-<section class="panel"><div class="head">Technical analysis</div><div class="widget technical tradingview-widget-container" id="technicalWidget" style="background:#0e1623!important;color-scheme:dark"><div class="tradingview-widget-container__widget" style="height:100%;width:100%;background:#0e1623"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js" async>{"interval":"15m","width":"100%","isTransparent":false,"height":"100%","symbol":"NASDAQ:AAPL","showIntervalTabs":true,"displayMode":"single","locale":"en","colorTheme":"dark"}</script></div></section>
+<section class="panel"><div class="head">Financial snapshot <span style="float:right;color:#8190a5;font-size:10px;font-weight:500">Fundamentals</span></div><div class="native-panel">
+<div class="metric"><div class="metric-label">REVENUE</div><div class="metric-value">Not available</div><div class="metric-note">Fundamentals data feed not connected</div></div>
+<div class="metric"><div class="metric-label">NET INCOME</div><div class="metric-value">Not available</div><div class="metric-note">No verified value loaded</div></div>
+<div class="metric"><div class="metric-label">EPS</div><div class="metric-value">Not available</div><div class="metric-note">No verified value loaded</div></div>
+<div class="metric"><div class="metric-label">P/E RATIO</div><div class="metric-value">Not available</div><div class="metric-note">No verified value loaded</div></div>
+<div class="metric"><div class="metric-label">MARKET CAP</div><div class="metric-value">Not available</div><div class="metric-note">No verified value loaded</div></div>
+<div class="metric"><div class="metric-label">DIVIDEND YIELD</div><div class="metric-value">Not available</div><div class="metric-note">No verified value loaded</div></div>
+</div><div class="panel-note">We show only verified figures. Company fundamentals are not yet available from the connected free data source.</div></section>
+<section class="panel"><div class="head">Technical snapshot <span id="techStatus" style="float:right;color:#8190a5;font-size:10px;font-weight:500">Waiting for market data</span></div><div class="native-panel">
+<div class="metric"><div class="metric-label">SESSION CHANGE</div><div class="metric-value" id="techChange">—</div><div class="metric-note">Latest trade vs previous close</div></div>
+<div class="metric"><div class="metric-label">DAY RANGE</div><div class="metric-value" id="techRange">—</div><div class="metric-note">Session high and low</div></div>
+<div class="metric"><div class="metric-label">RANGE POSITION</div><div class="metric-value" id="techPosition">—</div><div class="metric-note">Where price sits within today's range</div></div>
+<div class="metric"><div class="metric-label">TRADED VOLUME</div><div class="metric-value" id="techVolume">—</div><div class="metric-note">Reported session volume</div></div>
+<div class="metric"><div class="metric-label">LAST TRADE</div><div class="metric-value" id="techLast">—</div><div class="metric-note">Latest available snapshot price</div></div>
+<div class="metric"><div class="metric-label">SIGNAL</div><div class="metric-value" id="techSignal">Not enough data</div><div class="metric-note">No unsupported buy/sell recommendation</div></div>
+</div><div class="panel-note">Technical snapshot uses the connected Alpaca IEX snapshot for supported US-listed stocks only. Other instruments will show unavailable values.</div></section>
 </div>
 <section class="panel news"><div class="head">Related market news</div><div class="widget news tradingview-widget-container" id="newsWidget" style="background:#0e1623;color-scheme:dark"><div class="tradingview-widget-container__widget" style="height:100%;width:100%"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>{"feedMode":"symbol","symbol":"NASDAQ:AAPL","isTransparent":true,"backgroundColor":"#0e1623","displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"}</script></div></section>
 <div class="footer">Data by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · MarketPulse is an independent information interface, not investment advice.</div>
@@ -71,6 +85,48 @@ async function loadAlpacaSnapshot(){
   }else document.getElementById('quoteChange').textContent='—';
   document.getElementById('quoteRange').textContent=bar?'$'+Number(bar.h).toFixed(2)+' / $'+Number(bar.l).toFixed(2):'—';
   document.getElementById('quoteVolume').textContent=bar?Number(bar.v).toLocaleString('en-US'):'—';
+  const change=Number.isFinite(prior)&&prior>0?(price-prior)/prior*100:null;
+  const changeNode=document.getElementById('techChange');
+  changeNode.textContent=change===null?'—':(change>=0?'+':'')+change.toFixed(2)+'%';
+  changeNode.style.color=change===null?'#e8eef7':(change>=0?'#20d6a1':'#ff6b78');
+  const high=Number(bar?.h), low=Number(bar?.l);
+  document.getElementById('techRange').textContent=Number.isFinite(high)&&Number.isFinite(low)?'
+ }catch(error){status.textContent='Quote unavailable: '+error.message;}
+}
+loadAlpacaSnapshot();
+const chart=document.getElementById('tvAdvancedChart');
+if(chart) chart.setAttribute('symbol',allowed);
+
+</script>
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
+</body>
+</html>+low.toFixed(2)+' – 
+ }catch(error){status.textContent='Quote unavailable: '+error.message;}
+}
+loadAlpacaSnapshot();
+const chart=document.getElementById('tvAdvancedChart');
+if(chart) chart.setAttribute('symbol',allowed);
+
+</script>
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
+</body>
+</html>+high.toFixed(2):'—';
+  const pos=Number.isFinite(high)&&Number.isFinite(low)&&high>low?Math.max(0,Math.min(100,(price-low)/(high-low)*100)):null;
+  document.getElementById('techPosition').textContent=pos===null?'—':pos.toFixed(0)+'%';
+  document.getElementById('techVolume').textContent=bar?Number(bar.v).toLocaleString('en-US'):'—';
+  document.getElementById('techLast').textContent='
+ }catch(error){status.textContent='Quote unavailable: '+error.message;}
+}
+loadAlpacaSnapshot();
+const chart=document.getElementById('tvAdvancedChart');
+if(chart) chart.setAttribute('symbol',allowed);
+
+</script>
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
+</body>
+</html>+price.toFixed(2);
+  document.getElementById('techSignal').textContent='Neutral · limited data';
+  document.getElementById('techStatus').textContent='Snapshot loaded';
   status.textContent='Snapshot received · '+(trade.t?new Date(trade.t).toLocaleString():'time unavailable');
  }catch(error){status.textContent='Quote unavailable: '+error.message;}
 }
