@@ -143,6 +143,23 @@ a{color:#8ebcff}
   script.text=JSON.stringify(config);
   container.appendChild(script);
  }
+ // TradingView embeds create cross-origin iframes after their loader runs.
+ // Apply the dark conversion to the actual iframe element as soon as it appears.
+ function forceDarkEmbed(id){
+  const root=document.getElementById(id);
+  if(!root)return;
+  const apply=()=>{
+   root.querySelectorAll('iframe').forEach(frame=>{
+    frame.style.setProperty('filter','invert(0.92) hue-rotate(180deg) contrast(0.96)','important');
+    frame.style.setProperty('background-color','#0d1725','important');
+    frame.style.setProperty('color-scheme','dark','important');
+   });
+  };
+  apply();
+  new MutationObserver(apply).observe(root,{childList:true,subtree:true});
+ }
+ forceDarkEmbed('profileWidget');
+ forceDarkEmbed('newsWidget');
  mountTradingViewWidget('profileWidget','symbol-profile',{width:'100%',height:'100%',colorTheme:'dark',isTransparent:true,symbol:symbol,locale:'en'});
  mountTradingViewWidget('newsWidget','timeline',{feedMode:'symbol',symbol:symbol,isTransparent:true,displayMode:'regular',width:'100%',height:'100%',colorTheme:'dark',locale:'en'});
  async function loadSnapshot(){
