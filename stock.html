@@ -21,7 +21,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
 </head>
 <body>
 <div class="shell">
-<header class="top"><a class="brand" href="./">Market<span>Pulse</span></a><a class="back" href="./">← Market overview</a></header>
+<header class="top"><a class="brand" href="./">Market<span>Pulse</span></a><a class="back" id="aiLink" href="./assistant.html">✦ MarketPulse AI</a><a class="back" href="./">← Market overview</a></header>
 <section class="intro"><div class="eyebrow">INSTRUMENT RESEARCH</div><h1 id="instrumentName">Loading instrument…</h1><div class="symbol" id="instrumentSymbol"></div></section>
 <div class="notice">Market data and research widgets are supplied by TradingView and other named providers. Availability and delays depend on the exchange, instrument and provider. If a provider does not support an instrument, MarketPulse shows that limitation instead of inventing figures.</div>
 
@@ -78,7 +78,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   'AAPL':'NASDAQ:AAPL','MSFT':'NASDAQ:MSFT','GOOGL':'NASDAQ:GOOGL','GOOG':'NASDAQ:GOOG','NVDA':'NASDAQ:NVDA','AMZN':'NASDAQ:AMZN','META':'NASDAQ:META','TSLA':'NASDAQ:TSLA',
   'BTCUSD':'BITSTAMP:BTCUSD','ETHUSD':'BITSTAMP:ETHUSD','GOLD':'TVC:GOLD','SILVER':'TVC:SILVER','EURUSD':'FX:EURUSD','GBPUSD':'FX:GBPUSD','USDINR':'FX_IDC:USDINR'
  };
- const params=new URLSearchParams(location.search);
+ const params=new URLSearchParams(location.search);\n document.getElementById('aiLink').href='./assistant.html?symbol='+encodeURIComponent((params.get('symbol')||'').split(':').pop()||'');
  const raw=(params.get('symbol')||'NSE:NIFTY').trim().toUpperCase();
  const symbol=known[raw]||raw;
  if(!/^[A-Z0-9_.!:-]{1,45}$/.test(symbol)){document.getElementById('instrumentName').textContent='Invalid instrument';return;}
