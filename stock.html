@@ -66,50 +66,60 @@
 <div class="footer">Data by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · MarketPulse is an independent information interface, not investment advice.</div>
 </div>
 <script>
-const params=new URLSearchParams(location.search);
-const raw=(params.get('symbol')||'NSE:NIFTY').toUpperCase();
-const allowed=/^[A-Z0-9_.!:-]{1,40}$/.test(raw)?raw:'NSE:NIFTY';
-const names={'NSE:NIFTY':'NIFTY 50','NSE:BANKNIFTY':'NIFTY BANK','NSE:RELIANCE':'Reliance Industries','NSE:TCS':'Tata Consultancy Services','NSE:INFY':'Infosys','NSE:HDFCBANK':'HDFC Bank','NASDAQ:AAPL':'Apple Inc.','NASDAQ:GOOGL':'Alphabet Inc.','NASDAQ:NVDA':'NVIDIA','BITSTAMP:BTCUSD':'Bitcoin / US Dollar','TVC:GOLD':'Gold','FX:EURUSD':'Euro / US Dollar','BSE:SENSEX':'BSE SENSEX'};
-const nameNode=document.getElementById('instrumentName');
-const symbolNode=document.getElementById('instrumentSymbol');
-if(nameNode) nameNode.textContent=names[allowed]||allowed.split(':').pop();
-if(symbolNode) symbolNode.textContent=allowed;
-async function loadAlpacaSnapshot(){
- const match=allowed.match(/^(?:NASDAQ|NYSE|AMEX|ARCA):([A-Z0-9.-]+)$/);
- if(!match) return;
- const panel=document.getElementById('alpacaQuote');
- if(!panel) return;
- panel.style.display='block';
- const status=document.getElementById('quoteStatus');
- try{
-  const response=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/?symbols='+encodeURIComponent(match[1]));
-  const data=await response.json();
-  if(!response.ok||data.error) throw new Error(data.message||data.error||'Market data unavailable');
-  const snap=data[match[1]];
-  if(!snap) throw new Error('No snapshot available for this symbol');
-  const trade=snap.latestTrade, bar=snap.dailyBar, previous=snap.prevDailyBar;
-  if(!trade||!Number.isFinite(Number(trade.p))) throw new Error('No latest trade in the returned snapshot');
-  const price=Number(trade.p), prior=Number(previous?.c);
-  document.getElementById('quotePrice').textContent='$'+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  if(Number.isFinite(prior)&&prior>0){
-   const diff=price-prior, pct=diff/prior*100, el=document.getElementById('quoteChange');
-   el.textContent=(diff>=0?'+':'')+diff.toFixed(2)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
-   el.style.color=diff>=0?'#20d6a1':'#ff6b78';
-  }else document.getElementById('quoteChange').textContent='—';
-  document.getElementById('quoteRange').textContent=bar?'$'+Number(bar.h).toFixed(2)+' / $'+Number(bar.l).toFixed(2):'—';
-  document.getElementById('quoteVolume').textContent=bar?Number(bar.v).toLocaleString('en-US'):'—';
-  const change=Number.isFinite(prior)&&prior>0?(price-prior)/prior*100:null;
-  const changeNode=document.getElementById('techChange');
-  changeNode.textContent=change===null?'—':(change>=0?'+':'')+change.toFixed(2)+'%';
-  changeNode.style.color=change===null?'#e8eef7':(change>=0?'#20d6a1':'#ff6b78');
-  const high=Number(bar?.h), low=Number(bar?.l);
-  document.getElementById('techRange').textContent=Number.isFinite(high)&&Number.isFinite(low)?'
- }catch(error){status.textContent='Quote unavailable: '+error.message;}
+const params = new URLSearchParams(location.search);
+const raw = (params.get('symbol') || 'NSE:NIFTY').toUpperCase();
+const allowed = /^[A-Z0-9_.!:-]{1,40}$/.test(raw) ? raw : 'NSE:NIFTY';
+const names = {
+ 'NSE:NIFTY':'NIFTY 50','NSE:BANKNIFTY':'NIFTY BANK','NSE:RELIANCE':'Reliance Industries',
+ 'NSE:TCS':'Tata Consultancy Services','NSE:INFY':'Infosys','NSE:HDFCBANK':'HDFC Bank',
+ 'NASDAQ:AAPL':'Apple Inc.','NASDAQ:GOOGL':'Alphabet Inc.','NASDAQ:NVDA':'NVIDIA',
+ 'BITSTAMP:BTCUSD':'Bitcoin / US Dollar','TVC:GOLD':'Gold','FX:EURUSD':'Euro / US Dollar','BSE:SENSEX':'BSE SENSEX'
+};
+document.getElementById('instrumentName').textContent = names[allowed] || allowed.split(':').pop();
+document.getElementById('instrumentSymbol').textContent = allowed;
+
+async function loadAlpacaSnapshot() {
+ const match = allowed.match(/^(?:NASDAQ|NYSE|AMEX|ARCA):([A-Z0-9.-]+)$/);
+ if (!match) return;
+ const panel = document.getElementById('alpacaQuote');
+ panel.style.display = 'block';
+ const status = document.getElementById('quoteStatus');
+ try {
+  const response = await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/?symbols=' + encodeURIComponent(match[1]));
+  const data = await response.json();
+  if (!response.ok || data.error) throw new Error(data.message || data.error || 'Market data unavailable');
+  const snap = data[match[1]];
+  if (!snap) throw new Error('No snapshot available for this symbol');
+  const trade = snap.latestTrade, bar = snap.dailyBar, previous = snap.prevDailyBar;
+  if (!trade || !Number.isFinite(Number(trade.p))) throw new Error('No latest trade in returned snapshot');
+  const price = Number(trade.p), prior = Number(previous?.c);
+  document.getElementById('quotePrice').textContent = '$' + price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const change = Number.isFinite(prior) && prior > 0 ? (price-prior)/prior*100 : null;
+  const changeText = change === null ? '—' : (change >= 0 ? '+' : '') + (price-prior).toFixed(2) + ' (' + (change >= 0 ? '+' : '') + change.toFixed(2) + '%)';
+  const quoteChange = document.getElementById('quoteChange');
+  quoteChange.textContent = changeText;
+  quoteChange.style.color = change === null ? '#e8eef7' : change >= 0 ? '#20d6a1' : '#ff6b78';
+  const high = Number(bar?.h), low = Number(bar?.l);
+  document.getElementById('quoteRange').textContent = Number.isFinite(high) && Number.isFinite(low) ? '$'+high.toFixed(2)+' / $'+low.toFixed(2) : '—';
+  document.getElementById('quoteVolume').textContent = bar ? Number(bar.v).toLocaleString('en-US') : '—';
+  document.getElementById('techChange').textContent = change === null ? '—' : (change >= 0 ? '+' : '') + change.toFixed(2) + '%';
+  document.getElementById('techChange').style.color = change === null ? '#e8eef7' : change >= 0 ? '#20d6a1' : '#ff6b78';
+  document.getElementById('techRange').textContent = Number.isFinite(high) && Number.isFinite(low) ? '$'+low.toFixed(2)+' – $'+high.toFixed(2) : '—';
+  const pos = Number.isFinite(high) && Number.isFinite(low) && high > low ? Math.max(0,Math.min(100,(price-low)/(high-low)*100)) : null;
+  document.getElementById('techPosition').textContent = pos === null ? '—' : pos.toFixed(0)+'%';
+  document.getElementById('techVolume').textContent = bar ? Number(bar.v).toLocaleString('en-US') : '—';
+  document.getElementById('techLast').textContent = '$'+price.toFixed(2);
+  document.getElementById('techSignal').textContent = 'Neutral · limited data';
+  document.getElementById('techStatus').textContent = 'Snapshot loaded';
+  status.textContent = 'Snapshot received · ' + (trade.t ? new Date(trade.t).toLocaleString() : 'time unavailable');
+ } catch (error) {
+  status.textContent = 'Quote unavailable: ' + error.message;
+  document.getElementById('techStatus').textContent = 'Data unavailable';
+ }
 }
 loadAlpacaSnapshot();
-const chart=document.getElementById('tvAdvancedChart');
-if(chart) chart.setAttribute('symbol',allowed);
-
+const chart = document.getElementById('tvAdvancedChart');
+if (chart) chart.setAttribute('symbol', allowed);
 </script>
 <script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
 </body>
