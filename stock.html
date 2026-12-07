@@ -48,6 +48,7 @@ async function loadAlpacaSnapshot(){
  const match=allowed.match(/^(?:NASDAQ|NYSE|AMEX|ARCA):([A-Z0-9.-]+)$/);
  if(!match) return;
  const panel=document.getElementById('alpacaQuote');
+ if(!panel) return;
  panel.style.display='block';
  const status=document.getElementById('quoteStatus');
  try{
@@ -56,91 +57,19 @@ async function loadAlpacaSnapshot(){
   if(!response.ok||data.error) throw new Error(data.message||data.error||'Market data unavailable');
   const snap=data[match[1]];
   if(!snap) throw new Error('No snapshot available for this symbol');
-  const trade=snap.latestTrade;
-  const bar=snap.dailyBar;
-  const previous=snap.prevDailyBar;
+  const trade=snap.latestTrade, bar=snap.dailyBar, previous=snap.prevDailyBar;
   if(!trade||!Number.isFinite(Number(trade.p))) throw new Error('No latest trade in the returned snapshot');
-  const price=Number(trade.p);
-  const prior=Number(previous?.c);
-  document.getElementById('quotePrice').textContent='
-function widget(id,file,config){
- const root=document.getElementById(id);
- if(!root) return;
- const mount=document.createElement('div');
- mount.className='tradingview-widget-container__widget';
- mount.style.height='100%';mount.style.width='100%';
- root.appendChild(mount);
- const script=document.createElement('script');
- script.type='text/javascript';
- script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+file+'.js';
- script.async=true;
- script.text=JSON.stringify(config);
- root.appendChild(script);
-}
-widget('chartWidget','advanced-chart',{"autosize":true,"symbol":allowed,"interval":"D","timezone":"Asia/Kolkata","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"});
-widget('profileWidget','symbol-profile',{"width":"100%","height":"100%","colorTheme":"dark","isTransparent":true,"symbol":allowed,"locale":"en"});
-widget('financialWidget','financials',{"colorTheme":"dark","displayMode":"regular","isTransparent":true,"largeChartUrl":"","symbol":allowed,"width":"100%","height":"100%","locale":"en"});
-widget('technicalWidget','technical-analysis',{"interval":"1D","width":"100%","isTransparent":true,"height":"100%","symbol":allowed,"showIntervalTabs":true,"displayMode":"single","locale":"en","colorTheme":"dark"});
-widget('newsWidget','timeline',{"feedMode":"symbol","symbol":allowed,"isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"});
-</script>
-</body>
-</html>+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const price=Number(trade.p), prior=Number(previous?.c);
+  document.getElementById('quotePrice').textContent='$'+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   if(Number.isFinite(prior)&&prior>0){
    const diff=price-prior, pct=diff/prior*100, el=document.getElementById('quoteChange');
    el.textContent=(diff>=0?'+':'')+diff.toFixed(2)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
    el.style.color=diff>=0?'#20d6a1':'#ff6b78';
   }else document.getElementById('quoteChange').textContent='—';
-  document.getElementById('quoteRange').textContent=bar?'
-function widget(id,file,config){
- const root=document.getElementById(id);
- if(!root) return;
- const mount=document.createElement('div');
- mount.className='tradingview-widget-container__widget';
- mount.style.height='100%';mount.style.width='100%';
- root.appendChild(mount);
- const script=document.createElement('script');
- script.type='text/javascript';
- script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+file+'.js';
- script.async=true;
- script.text=JSON.stringify(config);
- root.appendChild(script);
-}
-widget('chartWidget','advanced-chart',{"autosize":true,"symbol":allowed,"interval":"D","timezone":"Asia/Kolkata","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"});
-widget('profileWidget','symbol-profile',{"width":"100%","height":"100%","colorTheme":"dark","isTransparent":true,"symbol":allowed,"locale":"en"});
-widget('financialWidget','financials',{"colorTheme":"dark","displayMode":"regular","isTransparent":true,"largeChartUrl":"","symbol":allowed,"width":"100%","height":"100%","locale":"en"});
-widget('technicalWidget','technical-analysis',{"interval":"1D","width":"100%","isTransparent":true,"height":"100%","symbol":allowed,"showIntervalTabs":true,"displayMode":"single","locale":"en","colorTheme":"dark"});
-widget('newsWidget','timeline',{"feedMode":"symbol","symbol":allowed,"isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"});
-</script>
-</body>
-</html>+Number(bar.h).toFixed(2)+' / 
-function widget(id,file,config){
- const root=document.getElementById(id);
- if(!root) return;
- const mount=document.createElement('div');
- mount.className='tradingview-widget-container__widget';
- mount.style.height='100%';mount.style.width='100%';
- root.appendChild(mount);
- const script=document.createElement('script');
- script.type='text/javascript';
- script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+file+'.js';
- script.async=true;
- script.text=JSON.stringify(config);
- root.appendChild(script);
-}
-widget('chartWidget','advanced-chart',{"autosize":true,"symbol":allowed,"interval":"D","timezone":"Asia/Kolkata","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"});
-widget('profileWidget','symbol-profile',{"width":"100%","height":"100%","colorTheme":"dark","isTransparent":true,"symbol":allowed,"locale":"en"});
-widget('financialWidget','financials',{"colorTheme":"dark","displayMode":"regular","isTransparent":true,"largeChartUrl":"","symbol":allowed,"width":"100%","height":"100%","locale":"en"});
-widget('technicalWidget','technical-analysis',{"interval":"1D","width":"100%","isTransparent":true,"height":"100%","symbol":allowed,"showIntervalTabs":true,"displayMode":"single","locale":"en","colorTheme":"dark"});
-widget('newsWidget','timeline',{"feedMode":"symbol","symbol":allowed,"isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"});
-</script>
-</body>
-</html>+Number(bar.l).toFixed(2):'—';
+  document.getElementById('quoteRange').textContent=bar?'$'+Number(bar.h).toFixed(2)+' / $'+Number(bar.l).toFixed(2):'—';
   document.getElementById('quoteVolume').textContent=bar?Number(bar.v).toLocaleString('en-US'):'—';
-  const stamp=trade.t?new Date(trade.t).toLocaleString():'time unavailable';
-  status.textContent='Snapshot received · '+stamp;
- }catch(error){
-  status.textContent='Quote unavailable: '+error.message;
- }
+  status.textContent='Snapshot received · '+(trade.t?new Date(trade.t).toLocaleString():'time unavailable');
+ }catch(error){status.textContent='Quote unavailable: '+error.message;}
 }
 loadAlpacaSnapshot();
 function widget(id,file,config){
