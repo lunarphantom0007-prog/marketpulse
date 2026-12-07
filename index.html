@@ -15,10 +15,11 @@
 @media(max-width:1050px){.grid4{grid-template-columns:repeat(2,1fr)}.main-grid{grid-template-columns:1fr}.chart-wrap{height:390px}.news-wrap{height:360px}.nav{gap:14px}.search{width:180px}}
 @media(max-width:700px){.topbar{height:60px;padding:0 15px;gap:12px}.nav{display:none}.brand{font-size:16px}.top-right{gap:8px}.status{display:none}.search{width:min(42vw,180px);padding:9px;font-size:11px}.layout{display:block}aside{display:none}.main{padding:20px 14px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:23px}.date{display:none}.grid4{gap:8px}.metric{padding:12px;min-height:95px}.metric-value{font-size:17px}.main-grid{display:block}.main-grid>.panel+ .panel{margin-top:12px}.chart-wrap{height:350px}.news-wrap{height:360px}.bottom-grid{grid-template-columns:1fr}.heat-wrap,.news-small{height:330px}.footer{flex-direction:column}.section-title{margin-top:20px}}
 
-.explorer{margin-top:18px}.explorer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.instrument{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 13px;text-align:left;color:var(--text);cursor:pointer;transition:border-color .15s,transform .15s}.instrument:hover{border-color:var(--green);transform:translateY(-2px)}.instrument-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.instrument-name{font-size:12px;font-weight:800}.instrument-type{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.instrument-quote{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font:11px "DM Mono",monospace;color:var(--green)}.instrument-quote.muted-quote{color:var(--muted);font:10px Manrope,sans-serif}.instrument-symbol{font-family:'DM Mono',monospace;color:var(--green);font-size:11px;margin-top:8px}.search-wrap{display:flex;gap:7px}.search-btn{background:var(--green);color:#06120f;border:0;border-radius:8px;padding:0 13px;font-size:11px;font-weight:800;cursor:pointer}.search-btn:hover{filter:brightness(1.08)}.search-help{font-size:10px;color:var(--muted);margin-top:6px}
+.explorer{margin-top:18px}.explorer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.instrument{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px 13px;text-align:left;color:var(--text);cursor:pointer;transition:border-color .15s,transform .15s}.instrument:hover{border-color:var(--green);transform:translateY(-2px)}.instrument-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.instrument-name{font-size:12px;font-weight:800}.instrument-type{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.instrument-symbol{font-family:'DM Mono',monospace;color:var(--green);font-size:11px;margin-top:8px}.search-wrap{display:flex;gap:7px}.search-btn{background:var(--green);color:#06120f;border:0;border-radius:8px;padding:0 13px;font-size:11px;font-weight:800;cursor:pointer}.search-btn:hover{filter:brightness(1.08)}.search-help{font-size:10px;color:var(--muted);margin-top:6px}
 @media(max-width:1050px){.explorer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.search-wrap{gap:5px}.search-btn{padding:0 9px;font-size:10px}}
 
+.market-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.market-group{min-width:0}.market-group .chart-wrap{min-width:0}@media(max-width:850px){.market-data-grid{grid-template-columns:1fr}}
 .live-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.live-coin{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px}.live-coin-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.live-coin-price{font:500 19px 'DM Mono',monospace;margin:11px 0 5px}.live-coin-change{font:11px 'DM Mono',monospace}.up{color:var(--green)}.down{color:var(--red)}.feed-status{font-size:10px;color:var(--muted)}.feed-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8492a6;margin-right:6px}.feed-status.connected i{background:var(--green);box-shadow:0 0 8px var(--green)}@media(max-width:700px){.live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.live-coin-price{font-size:16px}}
 .market-news-link{display:flex;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line);font-size:11px;font-weight:800;color:#b7d2f4;text-decoration:none}.market-news-link:hover{color:var(--green)}
 </style>
@@ -75,16 +76,45 @@
  </div>
 
 
- <div class="section-title"><h2>Market quotes</h2><span>Provider-supplied prices · May be delayed</span></div>
- <section class="panel" id="marketQuotes">
-  <div class="panel-head"><h3>Popular instruments · Price &amp; daily change</h3><span>TradingView market data</span></div>
-  <div class="chart-wrap" style="height:520px">
+ <div class="section-title"><h2>Market data</h2><span>Grouped by asset class · Prices from market-data providers</span></div>
+ <div class="market-data-grid">
+ <section class="panel market-group">
+  <div class="panel-head"><h3>India · Indices & Stocks</h3><span>TradingView · Exchange data may be delayed</span></div>
+  <div class="chart-wrap" style="height:360px">
    <div class="tradingview-widget-container tv-widget">
     <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"Popular markets","symbols":[{"name":"NSE:NIFTY","displayName":"NIFTY 50"},{"name":"NSE:BANKNIFTY","displayName":"NIFTY BANK"},{"name":"NSE:RELIANCE","displayName":"Reliance Industries"},{"name":"NSE:TCS","displayName":"TCS"},{"name":"NSE:INFY","displayName":"Infosys"},{"name":"NSE:HDFCBANK","displayName":"HDFC Bank"},{"name":"NASDAQ:AAPL","displayName":"Apple"},{"name":"NASDAQ:GOOGL","displayName":"Alphabet"},{"name":"NASDAQ:NVDA","displayName":"NVIDIA"},{"name":"BITSTAMP:BTCUSD","displayName":"Bitcoin / USD"},{"name":"TVC:GOLD","displayName":"Gold"},{"name":"FX:EURUSD","displayName":"EUR / USD"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"en"}</script>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"India · Indices & Stocks","symbols":[{"name":"NSE:NIFTY","displayName":"NIFTY 50"},{"name":"NSE:BANKNIFTY","displayName":"NIFTY BANK"},{"name":"NSE:RELIANCE","displayName":"Reliance Industries"},{"name":"NSE:TCS","displayName":"TCS"},{"name":"NSE:INFY","displayName":"Infosys"},{"name":"NSE:HDFCBANK","displayName":"HDFC Bank"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"en"}</script>
    </div>
   </div>
  </section>
+ <section class="panel market-group">
+  <div class="panel-head"><h3>United States · Stocks</h3><span>TradingView · Exchange data may be delayed</span></div>
+  <div class="chart-wrap" style="height:260px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"United States · Stocks","symbols":[{"name":"NASDAQ:AAPL","displayName":"Apple"},{"name":"NASDAQ:GOOGL","displayName":"Alphabet"},{"name":"NASDAQ:NVDA","displayName":"NVIDIA"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"en"}</script>
+   </div>
+  </div>
+ </section>
+ <section class="panel market-group">
+  <div class="panel-head"><h3>Crypto · Major Coins</h3><span>TradingView · Exchange data may be delayed</span></div>
+  <div class="chart-wrap" style="height:260px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"Crypto · Major Coins","symbols":[{"name":"BITSTAMP:BTCUSD","displayName":"Bitcoin / USD"},{"name":"BITSTAMP:ETHUSD","displayName":"Ethereum / USD"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"en"}</script>
+   </div>
+  </div>
+ </section>
+ <section class="panel market-group">
+  <div class="panel-head"><h3>Forex & Commodities</h3><span>TradingView · Exchange data may be delayed</span></div>
+  <div class="chart-wrap" style="height:320px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"Forex & Commodities","symbols":[{"name":"FX:EURUSD","displayName":"EUR / USD"},{"name":"FX:GBPUSD","displayName":"GBP / USD"},{"name":"FX_IDC:USDINR","displayName":"USD / INR"},{"name":"TVC:GOLD","displayName":"Gold"},{"name":"TVC:SILVER","displayName":"Silver"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"en"}</script>
+   </div>
+  </div>
+ </section>
+ </div>
 
  <div class="section-title" id="market-movers"><h2>Market movers</h2><span>Top gainers · Top losers · Most active</span></div>
  <section class="panel">
@@ -138,34 +168,6 @@ document.querySelectorAll('.instrument').forEach(button=>button.addEventListener
 
 
 
-const alpacaSymbols=['AAPL','GOOGL','NVDA'];
-const alpacaWorker='https://marketpulse-api.lunarphantom0007.workers.dev/';
-function money(value){return String.fromCharCode(36)+Number(value).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function addQuoteRows(){
- document.querySelectorAll('.instrument').forEach(card=>{
-  const ticker=card.dataset.symbol.split(':').pop();const row=document.createElement('div');
-  row.className='instrument-quote'+(['AAPL','GOOGL','NVDA'].includes(ticker)?'':' muted-quote');
-  if(['AAPL','GOOGL','NVDA'].includes(ticker)){row.dataset.alpacaQuote=ticker;row.textContent='Loading IEX quote…';}else{row.textContent='Open provider quote';}
-  card.appendChild(row);
- });
-}
-async function loadAlpacaQuotes(){
- const targets=[...document.querySelectorAll('[data-alpaca-quote]')];if(!targets.length)return;
- try{
-  const response=await fetch(alpacaWorker+'?symbols='+alpacaSymbols.join(','));if(!response.ok)throw new Error('Quote service unavailable');
-  const data=await response.json();
-  targets.forEach(row=>{
-   const item=data[row.dataset.alpacaQuote];
-   if(!item||!item.latestTrade||!Number.isFinite(Number(item.latestTrade.p))){row.textContent='IEX quote unavailable';return;}
-   const today=Number(item.dailyBar&&item.dailyBar.c),previous=Number(item.prevDailyBar&&item.prevDailyBar.c);
-   const change=Number.isFinite(today)&&Number.isFinite(previous)&&previous!==0?(today-previous)/previous*100:null;
-   row.textContent=money(item.latestTrade.p)+(change===null?' · IEX':' · '+(change>=0?'+':'')+change.toFixed(2)+'%');
-   row.classList.toggle('up',change!==null&&change>=0);row.classList.toggle('down',change!==null&&change<0);
-   row.title='Alpaca IEX latest trade; IEX is one US exchange, not the consolidated US market.';
-  });
- }catch(error){targets.forEach(row=>row.textContent='IEX quote unavailable');}
-}
-addQuoteRows();loadAlpacaQuotes();setInterval(loadAlpacaQuotes,30000);
 let cryptoSocket;
 function connectCryptoFeed(){
  try{
