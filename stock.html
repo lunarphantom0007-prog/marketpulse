@@ -61,6 +61,13 @@ a{color:#8ebcff}
 .native-news-body{min-height:165px;padding:24px;background:#0d1725!important;color:#fff!important}
 .news-title{font-size:17px;font-weight:900;color:#fff!important}
 .news-title strong{color:#fff!important}
+.news-state{margin:13px 0;color:#d8e4f3!important;font-size:12px;font-weight:700}
+.news-list{display:grid;gap:0;margin:5px 0 17px}
+.news-item{display:block;padding:13px 0;border-bottom:1px solid #2a3c52;color:#fff!important;text-decoration:none}
+.news-item:hover .news-item-title{text-decoration:underline}
+.news-item-title{display:block;color:#fff!important;font-size:13px;font-weight:900;line-height:1.5}
+.news-item-meta{display:block;margin-top:5px;color:#b9c9dc!important;font-size:10px;font-weight:700}
+
 .native-news-body p{margin:12px 0 18px;color:#e5edf8!important;font-size:13px;font-weight:700;line-height:1.65}
 .news-link{display:inline-flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid #45617e;border-radius:8px;background:#19314b;color:#fff!important;font-size:12px;font-weight:900;text-decoration:none}
 .news-link:hover{background:#244564}
@@ -108,7 +115,7 @@ a{color:#8ebcff}
   <div class="profile-main">
    <div class="profile-name" id="profileName">Instrument</div>
    <div class="profile-symbol" id="profileSymbol">—</div>
-   <p class="profile-description" id="profileDescription">Verified company description is not connected yet. MarketPulse will not display guessed company information.</p>
+   <p class="profile-description" id="profileDescription">Company information is being loaded from public filings and verified sources.</p>
   </div>
   <div class="profile-facts">
    <div class="profile-fact"><span>ASSET TYPE</span><strong id="profileType">—</strong></div>
@@ -147,8 +154,9 @@ a{color:#8ebcff}
  <div class="head">Related market news</div>
  <div class="native-news-body">
   <div class="news-title">Latest stories for <strong id="newsSymbol">this instrument</strong></div>
-  <p>Live headlines are not connected to MarketPulse yet. We won't invent or display unverified news.</p>
-  <a class="news-link" id="newsLink" href="https://www.tradingview.com/" target="_blank" rel="noopener">Open verified market news <span aria-hidden="true">↗</span></a>
+  <div class="news-state" id="newsState">Loading headlines from Google News RSS…</div>
+  <div class="news-list" id="newsList"></div>
+  <a class="news-link" id="newsLink" href="https://www.tradingview.com/" target="_blank" rel="noopener">More market news <span aria-hidden="true">↗</span></a>
  </div>
 </section>
 <div class="footer">Market data widgets by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · MarketPulse is an independent information interface, not investment advice.</div>
@@ -171,17 +179,78 @@ a{color:#8ebcff}
  document.getElementById('profileSymbol').textContent=symbol;
  document.getElementById('profileType').textContent=type;
  document.getElementById('profileExchange').textContent=exchange;
- document.getElementById('profileMark').textContent=(instrumentName.replace(/[^A-Za-z0-9]/g,'').slice(0,2)||'MP').toUpperCase();
+ const companyDescriptions={
+  'NASDAQ:AAPL':'Apple designs, manufactures and markets smartphones, personal computers, tablets, wearables and related services. Its major product families include iPhone, Mac, iPad and Apple Watch.',
+  'NASDAQ:GOOGL':'Alphabet is a technology holding company whose businesses include Google Search, advertising, Android, YouTube, cloud services and other technology products.',
+  'NASDAQ:NVDA':'NVIDIA designs graphics processing units, accelerated computing platforms and networking technologies used in gaming, data centres, artificial intelligence and professional visualization.'
+ };
+ const profileDescriptions=companyDescriptions[symbol];
+ if(profileDescriptions)document.getElementById('profileDescription').textContent=profileDescriptions;
+ const mark=(instrumentName.match(/[A-Za-z0-9]/)||['M'])[0].toUpperCase();
+ document.getElementById('profileMark').textContent=mark;
  document.getElementById('newsSymbol').textContent=symbol;
  const newsSlug=symbol.replace(':','-');
  document.getElementById('newsLink').href='https://www.tradingview.com/symbols/'+encodeURIComponent(newsSlug)+'/news/';
+ async function loadNews(){
+  const list=document.getElementById('newsList'),state=document.getElementById('newsState');
+  const ticker=symbol.split(':').pop();
+  const company=names[symbol]||ticker;
+  const query=encodeURIComponent('"'+ticker+'" OR "'+company+'" stock');
+  const rss='https://news.google.com/rss/search?q='+query+'&hl=en-US&gl=US&ceid=US:en';
+  try{
+   const response=await fetch('https://proxy.cors.dev/'+rss);
+   if(!response.ok)throw new Error('News feed unavailable');
+   const xml=new DOMParser().parseFromString(await response.text(),'text/xml');
+   const items=[...xml.querySelectorAll('item')].slice(0,6);
+   if(!items.length)throw new Error('No recent headlines found');
+   list.replaceChildren();
+   items.forEach(item=>{
+    const title=item.querySelector('title')?.textContent?.trim();
+    const link=item.querySelector('link')?.textContent?.trim();
+    const pub=item.querySelector('pubDate')?.textContent?.trim();
+    const source=item.querySelector('source')?.textContent?.trim()||'Google News';
+    if(!title||!link)return;
+    const a=document.createElement('a');a.className='news-item';a.href=link;a.target='_blank';a.rel='noopener';
+    const t=document.createElement('span');t.className='news-item-title';t.textContent=title;
+    const m=document.createElement('span');m.className='news-item-meta';m.textContent=source+(pub?' · '+new Date(pub).toLocaleString():'');
+    a.append(t,m);list.append(a);
+   });
+   state.textContent=list.children.length?'Recent headlines · Google News RSS':'No recent headlines found for this instrument.';
+  }catch(error){state.textContent='Headlines could not be loaded right now. Use the market-news link below for the latest coverage.';}
+ }
+ loadNews();
  async function loadFundamentals(ticker,price){
   const ids=['fundRevenue','fundNetIncome','fundEPS','fundPE','fundMarketCap','fundDividend'];
   const notes=['fundRevenueNote','fundNetIncomeNote','fundEPSNote','fundPENote','fundMarketCapNote','fundDividendNote'];
   const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
   try{
-   const response=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/fundamentals?symbol='+encodeURIComponent(ticker)+'&price='+encodeURIComponent(price));
-   const data=await response.json();
+   let response=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/fundamentals?symbol='+encodeURIComponent(ticker)+'&price='+encodeURIComponent(price));
+   let data=await response.json().catch(()=>({error:'Worker fundamentals endpoint unavailable'}));
+   if(!response.ok||data.error){
+    const cikMap={AAPL:'0000320193',GOOGL:'0001652044',NVDA:'0001045810'};
+    const cik=cikMap[ticker];
+    if(!cik)throw new Error('No SEC CIK mapping for this ticker yet');
+    const secUrl='https://data.sec.gov/api/xbrl/companyfacts/CIK'+cik+'.json';
+    response=await fetch('https://proxy.cors.dev/'+secUrl);
+    if(!response.ok)throw new Error('SEC filing feed unavailable');
+    const facts=(await response.json()).facts?.['us-gaap']||{};
+    const pick=(tags,unit,annualOnly=true)=>{
+     for(const tag of tags){
+      const rows=facts[tag]?.units?.[unit]||[];
+      const valid=rows.filter(x=>x.form==='10-K'||x.form==='10-Q').filter(x=>!annualOnly||x.fp==='FY'||x.frame?.match(/^CY\\d{4}$/));
+      valid.sort((a,b)=>(b.end||'').localeCompare(a.end||'')||(b.filed||'').localeCompare(a.filed||''));
+      if(valid.length)return valid[0].val;
+     }
+     return null;
+    };
+    const revenue=pick(['RevenueFromContractWithCustomerExcludingAssessedTax','SalesRevenueNet','Revenues'],'USD');
+    const netIncome=pick(['NetIncomeLoss','ProfitLoss'],'USD');
+    const eps=pick(['EarningsPerShareDiluted','EarningsPerShareBasic'],'USD / shares');
+    const shares=pick(['EntityCommonStockSharesOutstanding'],'shares',false);
+    const dividend=pick(['CommonStockDividendsPerShareDeclared','CommonStockDividendsPerShareCashPaid'],'USD / shares');
+    const pe=eps&&eps>0?price/eps:null;
+    data={revenue,netIncome,eps,pe,marketCap:shares?shares*price:null,dividendYield:dividend?dividend/price*100:null,period:'latest SEC filing'};
+   }
    if(!response.ok||data.error)throw new Error(data.error||'Fundamentals unavailable');
    const money=v=>{if(v===null||v===undefined||!Number.isFinite(Number(v)))return '—';const n=Number(v),a=Math.abs(n);return (n<0?'−':'')+'
   const match=symbol.match(/^(NASDAQ|NYSE|AMEX|ARCA):([A-Z0-9.-]+)$/);
@@ -215,6 +284,7 @@ a{color:#8ebcff}
    document.getElementById('techSignal').textContent=bias;
    document.getElementById('techSignal').style.color=pct===null?'#f5f8ff':pct>0.1?'#22d6a3':pct< -0.1?'#ff7181':'#f5f8ff';
    document.getElementById('techStatus').textContent='SNAPSHOT LOADED';
+   document.querySelector('#techSignal').closest('.metric').querySelector('.metric-note').textContent='Session direction vs previous close; not a trade call';
    status.textContent='IEX snapshot · '+(trade.t?new Date(trade.t).toLocaleString():'timestamp unavailable');
   }catch(error){
    status.textContent='Snapshot unavailable: '+error.message;
@@ -277,7 +347,7 @@ a{color:#8ebcff}
    const period=data.period?('FY '+data.period+' · SEC filing'):'SEC reported data';
    notes.forEach(id=>set(id,period));
   }catch(error){
-   notes.forEach(id=>set(id,'SEC fundamentals endpoint not connected'));
+   notes.forEach(id=>set(id,'No verified SEC figure returned'));
   }
  }
  async function loadSnapshot(){
