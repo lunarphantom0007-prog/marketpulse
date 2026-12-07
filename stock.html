@@ -39,7 +39,7 @@ document.getElementById('instrumentSymbol').textContent=allowed;
 function widget(id,file,config){const root=document.getElementById(id);const mount=document.createElement('div');mount.className='tradingview-widget-container__widget';mount.style.height='100%';mount.style.width='100%';root.appendChild(mount);const script=document.createElement('script');script.src='https://s3.tradingview.com/external-embedding/embed-widget-'+file+'.js';script.async=true;script.textContent=JSON.stringify(config);root.appendChild(script);}
 widget('chartWidget','advanced-chart',{"autosize":true,"symbol":allowed,"interval":"D","timezone":"Asia/Kolkata","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"});
 widget('profileWidget','symbol-profile',{"width":"100%","height":"100%","colorTheme":"dark","isTransparent":true,"symbol":allowed,"locale":"en"});
-widget('financialWidget','financials',{"colorTheme":"dark","displayMode":"regular","isTransparent":true,"largeChartUrl":"","symbol":allowed,"width":"100%","height":"100%","揩locale":"en"});
+widget('financialWidget','financials',{"colorTheme":"dark","displayMode":"regular","isTransparent":true,"largeChartUrl":"","symbol":allowed,"width":"100%","height":"100%","locale":"en"});
 widget('technicalWidget','technical-analysis',{"interval":"1D","width":"100%","isTransparent":true,"height":"100%","symbol":allowed,"showIntervalTabs":true,"displayMode":"single","locale":"en","colorTheme":"dark"});
 widget('newsWidget','timeline',{"feedMode":"symbol","symbol":allowed,"isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"});
 </script>
