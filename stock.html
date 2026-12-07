@@ -224,9 +224,12 @@ a{color:#8ebcff}
   const notes=['fundRevenueNote','fundNetIncomeNote','fundEPSNote','fundPENote','fundMarketCapNote','fundDividendNote'];
   const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
   try{
-   let response=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/fundamentals?symbol='+encodeURIComponent(ticker)+'&price='+encodeURIComponent(price));
-   let data=await response.json().catch(()=>({error:'Worker fundamentals endpoint unavailable'}));
-   if(!response.ok||data.error){
+   let response=null,data={error:'Worker fundamentals endpoint unavailable'};
+   try{
+    response=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/fundamentals?symbol='+encodeURIComponent(ticker)+'&price='+encodeURIComponent(price));
+    data=await response.json().catch(()=>({error:'Worker fundamentals endpoint unavailable'}));
+   }catch(workerError){}
+   if(!response?.ok||data.error){
     const cikMap={AAPL:'0000320193',GOOGL:'0001652044',NVDA:'0001045810'};
     const cik=cikMap[ticker];
     if(!cik)throw new Error('No SEC CIK mapping for this ticker yet');
