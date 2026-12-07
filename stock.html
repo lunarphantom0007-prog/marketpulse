@@ -17,7 +17,7 @@
 <body>
 <div class="shell">
 <header class="top"><a class="brand" href="./">Market<span>Pulse</span></a><a class="back" href="./">← Market overview</a></header>
-<section class="intro"><div class="eyebrow">INSTRUMENT RESEARCH</div><h1 id="instrumentName">Loading instrument…</h1><div class="symbol" id="instrumentSymbol"></div></section>
+<section class="intro"><div class="eyebrow">INSTRUMENT RESEARCH</div><h1 id="instrumentName">Instrument overview</h1><div class="symbol" id="instrumentSymbol"></div></section>
 <div class="notice">Market data and company information are embedded from TradingView. Quotes may be delayed or unavailable depending on the exchange and provider. This page does not generate or estimate prices.</div>
 <section class="panel" id="alpacaQuote" style="margin-bottom:14px;display:none">
  <div class="head">Latest US stock quote <span id="quoteStatus" style="float:right;color:#8190a5;font-size:10px;font-weight:500">Loading snapshot…</span></div>
@@ -43,8 +43,10 @@ const params=new URLSearchParams(location.search);
 const raw=(params.get('symbol')||'NSE:NIFTY').toUpperCase();
 const allowed=/^[A-Z0-9_.!:-]{1,40}$/.test(raw)?raw:'NSE:NIFTY';
 const names={'NSE:NIFTY':'NIFTY 50','NSE:BANKNIFTY':'NIFTY BANK','NSE:RELIANCE':'Reliance Industries','NSE:TCS':'Tata Consultancy Services','NSE:INFY':'Infosys','NSE:HDFCBANK':'HDFC Bank','NASDAQ:AAPL':'Apple Inc.','NASDAQ:GOOGL':'Alphabet Inc.','NASDAQ:NVDA':'NVIDIA','BITSTAMP:BTCUSD':'Bitcoin / US Dollar','TVC:GOLD':'Gold','FX:EURUSD':'Euro / US Dollar','BSE:SENSEX':'BSE SENSEX'};
-document.getElementById('instrumentName').textContent=names[allowed]||allowed.split(':').pop();
-document.getElementById('instrumentSymbol').textContent=allowed;
+const nameNode=document.getElementById('instrumentName');
+const symbolNode=document.getElementById('instrumentSymbol');
+if(nameNode) nameNode.textContent=names[allowed]||allowed.split(':').pop();
+if(symbolNode) symbolNode.textContent=allowed;
 async function loadAlpacaSnapshot(){
  const match=allowed.match(/^(?:NASDAQ|NYSE|AMEX|ARCA):([A-Z0-9.-]+)$/);
  if(!match) return;
@@ -74,8 +76,9 @@ async function loadAlpacaSnapshot(){
 }
 loadAlpacaSnapshot();
 const chart=document.getElementById('tvAdvancedChart');
-chart.setAttribute('symbol',allowed);
+if(chart) chart.setAttribute('symbol',allowed);
 
 </script>
-<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>\n</body>
+<script type="module" src="https://widgets.tradingview-widget.com/w/en/tv-advanced-chart.js"></script>
+</body>
 </html>
