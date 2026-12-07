@@ -78,7 +78,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   'AAPL':'NASDAQ:AAPL','MSFT':'NASDAQ:MSFT','GOOGL':'NASDAQ:GOOGL','GOOG':'NASDAQ:GOOG','NVDA':'NASDAQ:NVDA','AMZN':'NASDAQ:AMZN','META':'NASDAQ:META','TSLA':'NASDAQ:TSLA',
   'BTCUSD':'BITSTAMP:BTCUSD','ETHUSD':'BITSTAMP:ETHUSD','GOLD':'TVC:GOLD','SILVER':'TVC:SILVER','EURUSD':'FX:EURUSD','GBPUSD':'FX:GBPUSD','USDINR':'FX_IDC:USDINR'
  };
- const params=new URLSearchParams(location.search);\n document.getElementById('aiLink').href='./assistant.html?symbol='+encodeURIComponent((params.get('symbol')||'').split(':').pop()||'');
+ const params=new URLSearchParams(location.search);
  const raw=(params.get('symbol')||'NSE:NIFTY').trim().toUpperCase();
  const symbol=known[raw]||raw;
  if(!/^[A-Z0-9_.!:-]{1,45}$/.test(symbol)){document.getElementById('instrumentName').textContent='Invalid instrument';return;}
