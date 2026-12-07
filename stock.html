@@ -292,6 +292,7 @@ a{color:#8ebcff}
    if(!snap||!snap.latestTrade)throw new Error('No latest trade returned');
    const trade=snap.latestTrade,bar=snap.dailyBar,prev=snap.prevDailyBar;
    const price=Number(trade.p),prior=Number(prev&&prev.c),high=Number(bar&&bar.h),low=Number(bar&&bar.l);
+   loadFundamentals(match[2],price);
    document.getElementById('quotePrice').textContent='$'+price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
    const pct=Number.isFinite(prior)&&prior>0?(price-prior)/prior*100:null;
    const changeEl=document.getElementById('quoteChange');
