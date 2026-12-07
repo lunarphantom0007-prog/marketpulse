@@ -45,6 +45,16 @@ a{color:#8ebcff}
 .status{float:right;color:var(--green);font-size:10px;font-weight:700}
 .news{height:470px;margin-top:14px;background:#0d1725!important}
 .news .widget{height:420px;background:#0d1725!important}
+/* TradingView's legacy iframe can ignore transparent-theme settings. Force
+   these two text-heavy embeds into a dark appearance without affecting charts. */
+#profileWidget iframe,#newsWidget iframe{
+ filter:invert(1) hue-rotate(180deg)!important;
+ background:#0d1725!important;
+ color-scheme:dark!important;
+}
+#profileWidget,#newsWidget{background:#0d1725!important;--tv-widget-background-color:transparent}
+#profileWidget .tradingview-widget-container__widget,
+#newsWidget .tradingview-widget-container__widget{background:#0d1725!important;color-scheme:dark!important}
 .footer{padding:23px 0 30px;color:#9aabc0;font-size:10px}
 .footer a{color:#b7d2f4}
 @media(max-width:850px){.shell{padding:0 17px}.chart{height:440px}.profile{height:460px}.news{height:450px}.news .widget{height:400px}}
