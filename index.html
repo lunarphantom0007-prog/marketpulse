@@ -37,6 +37,8 @@
  <a class="side-link" href="#markets"><span class="side-icon">◈</span>Global markets</a>
  <a class="side-link" href="#chart"><span class="side-icon">⌁</span>Advanced charts</a>
  <a class="side-link" href="#heatmap"><span class="side-icon">▧</span>Stock heatmap</a>
+ <a class="side-link" href="#market-movers"><span class="side-icon">↗</span>Market movers</a>
+ <a class="side-link" href="#economic-calendar"><span class="side-icon">▦</span>Economic calendar</a>
  <a class="side-link" href="#news"><span class="side-icon">◷</span>Market news</a>
 <div class="side-label" style="margin-top:30px">ASSET CLASSES</div>
  <a class="side-link" href="#markets"><span class="side-icon">▤</span>Stocks & indices</a>
@@ -83,6 +85,28 @@
    </div>
   </div>
  </section>
+
+ <div class="section-title" id="market-movers"><h2>Market movers</h2><span>Top gainers · Top losers · Most active</span></div>
+ <section class="panel">
+  <div class="panel-head"><h3>US stock market movers</h3><span>TradingView · Provider data</span></div>
+  <div class="chart-wrap" style="height:500px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js" async>{"colorTheme":"dark","dateRange":"1D","exchange":"US","showChart":true,"locale":"en","isTransparent":true,"showSymbolLogo":true,"width":"100%","height":"100%"}</script>
+   </div>
+  </div>
+ </section>
+ <div class="section-title" id="economic-calendar"><h2>Economic calendar</h2><span>Upcoming global economic events</span></div>
+ <section class="panel">
+  <div class="panel-head"><h3>Global macro events</h3><span>TradingView · Event times may vary by timezone</span></div>
+  <div class="chart-wrap" style="height:480px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>{"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us,eu,gb,jp,cn,in,au,ca,ch"}</script>
+   </div>
+  </div>
+ </section>
+
  <div class="section-title" id="live-crypto"><h2>Live crypto prices</h2><span class="feed-status" id="cryptoStatus"><i></i>Connecting to Binance market stream…</span></div>
  <div class="live-grid">
   <div class="live-coin" data-coin="BTCUSDT"><div class="live-coin-top"><b>BITCOIN</b><span>BTC / USDT</span></div><div class="live-coin-price" data-price>Connecting…</div><div class="live-coin-change" data-change>Waiting for live feed</div></div>
