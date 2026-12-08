@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d16">
-<meta name="description" content="Explore stock prices, interactive charts, technical indicators and financial news for Indian and global markets on MarketPulse.">
-<meta name="keywords" content="stock analysis, share price, stock price today, NSE stocks, BSE stocks, Indian shares, global stocks, stock chart, technical analysis, company financials, Nifty, Sensex, forex rates, Bitcoin price, gold price, silver price, MarketPulse">
+<meta name="description" content="Explore stock prices, interactive charts, technical indicators and financial news for Indian and global markets on FinPulseX.">
+<meta name="keywords" content="stock analysis, share price, stock price today, NSE stocks, BSE stocks, Indian shares, global stocks, stock chart, technical analysis, company financials, Nifty, Sensex, forex rates, Bitcoin price, gold price, silver price, FinPulseX">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://marketpulse-iwhb.netlify.app/stock.html">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="MarketPulse">
-<meta property="og:title" content="Stock Research, Charts & News | MarketPulse">
+<meta property="og:site_name" content="FinPulseX">
+<meta property="og:title" content="Stock Research, Charts & News | FinPulseX">
 <meta property="og:description" content="Explore market quotes, interactive charts, technical indicators and financial news.">
 <meta name="twitter:card" content="summary">
-<title>Stock Research, Charts & News | MarketPulse</title>
+<title>Stock Research, Charts & News | FinPulseX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
 <div class="shell">
 <header class="top"><a class="brand" href="./">Market<span>Pulse</span></a><a class="back" href="./">← Market overview</a></header>
 <section class="intro"><div class="eyebrow">INSTRUMENT RESEARCH</div><h1 id="instrumentName">Loading instrument…</h1><div class="symbol" id="instrumentSymbol"></div></section>
-<div class="notice">Market data and research widgets are supplied by TradingView and other named providers. Availability and delays depend on the exchange, instrument and provider. If a provider does not support an instrument, MarketPulse shows that limitation instead of inventing figures.</div>
+<div class="notice">Market data and research widgets are supplied by TradingView and other named providers. Availability and delays depend on the exchange, instrument and provider. If a provider does not support an instrument, FinPulseX shows that limitation instead of inventing figures.</div>
 
 <section class="panel">
  <div class="head">Instrument overview <small id="overviewStatus">Loading provider data…</small></div>
@@ -75,7 +75,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
  <div class="widget-note">Headlines are displayed by TradingView. If the feed is unavailable, use the direct provider link below.</div>
  <div class="asset-message"><a id="directNews" href="https://www.tradingview.com/markets/" target="_blank" rel="noopener">Open this instrument’s market news ↗</a></div>
 </section>
-<div class="footer"><span>MarketPulse · Independent market information interface</span><span>Market widgets by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · Not investment advice</span></div>
+<div class="footer"><span>FinPulseX · Independent market information interface</span><span>Market widgets by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · Not investment advice</span></div>
 </div>
 
 <script>
@@ -131,8 +131,8 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
  const type=({NSE:'Indian equity / index',BSE:'Indian equity index',NASDAQ:'US-listed equity',NYSE:'US-listed equity',AMEX:'US-listed equity',ARCA:'US-listed security',BITSTAMP:'Cryptocurrency',BINANCE:'Cryptocurrency',COINBASE:'Cryptocurrency',FX:'Forex pair',FX_IDC:'Forex pair',TVC:'Commodity / market index'})[exchange]||'Market instrument';
  const isEquity=['NSE','BSE','NASDAQ','NYSE','AMEX','ARCA'].includes(exchange)&&!['NIFTY','BANKNIFTY','SENSEX'].includes(ticker);
  const name=names[symbol]||ticker;
- document.title=name+' ('+ticker+') — MarketPulse';
- const pageDescription='Explore '+name+' ('+symbol+') market data, interactive price charts, technical analysis and related financial news on MarketPulse. Provider data availability and delays may vary.';
+ document.title=name+' ('+ticker+') — FinPulseX';
+ const pageDescription='Explore '+name+' ('+symbol+') market data, interactive price charts, technical analysis and related financial news on FinPulseX. Provider data availability and delays may vary.';
  const descriptionTag=document.querySelector('meta[name="description"]');
  if(descriptionTag)descriptionTag.setAttribute('content',pageDescription);
  const canonicalUrl='https://marketpulse-iwhb.netlify.app/stock.html?symbol='+encodeURIComponent(symbol);
@@ -146,7 +146,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   name:name+' ('+ticker+') market data and analysis',
   description:pageDescription,
   url:canonicalUrl,
-  isPartOf:{'@type':'WebSite',name:'MarketPulse',url:'https://marketpulse-iwhb.netlify.app/'},
+  isPartOf:{'@type':'WebSite',name:'FinPulseX',url:'https://marketpulse-iwhb.netlify.app/'},
   about:{'@type':'Thing',name:name,alternateName:symbol}
  });
  document.head.appendChild(structuredData);
