@@ -19,6 +19,14 @@ let htmlCount = 0;
 for (const file of files.filter((name) => name.toLowerCase().endsWith(".html"))) {
   let html = fs.readFileSync(file, "utf8");
   html = html.replaceAll(OLD_ORIGIN, ORIGIN + BASE_PATH);
+  const rel = path.relative(ROOT, file).split(path.sep).join("/");
+  const route = rel === "index.html" ? "/" :
+    rel === "investors/index.html" ? "/investors/" :
+    rel === "articles/index.html" ? "/articles/" : "/" + rel;
+  const expectedCanonical = ORIGIN + BASE_PATH + route;
+  // Force canonical and social URL tags to the actual GitHub Pages URL.
+  html = html.replace(/(<link\s+rel=["']canonical["']\s+href=["'])[^"']*(["'][^>]*>)/i, "$1" + expectedCanonical + "$2");
+  html = html.replace(/(<meta\s+property=["']og:url["']\s+content=["'])[^"']*(["'][^>]*>)/i, "$1" + expectedCanonical + "$2");
   // GitHub project sites live below /marketpulse/, so root-relative assets and links need that prefix.
   html = html.replace(/(\b(?:href|src|action|poster)=["'])\/(?!\/|marketpulse\/)/gi, "$1" + BASE_PATH + "/");
   html = html.replace(/url\((["']?)\/(?!\/|marketpulse\/)/gi, "url($1" + BASE_PATH + "/");
