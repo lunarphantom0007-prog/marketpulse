@@ -7,7 +7,7 @@
 <meta name="description" content="Explore stock prices, interactive charts, technical indicators and financial news for Indian and global markets on Rooke Markets.">
 <meta name="keywords" content="stock analysis, share price, stock price today, NSE stocks, BSE stocks, Indian shares, global stocks, stock chart, technical analysis, company financials, Nifty, Sensex, forex rates, Bitcoin price, gold price, silver price, Rooke Markets">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://marketpulse-iwhb.netlify.app/stock.html">
+<link rel="canonical" href="https://rooke-markets.netlify.app/stock.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Rooke Markets">
 <meta property="og:title" content="Stock Research, Charts & News | Rooke Markets">
@@ -135,7 +135,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
  const pageDescription='Explore '+name+' ('+symbol+') market data, interactive price charts, technical analysis and related financial news on Rooke Markets. Provider data availability and delays may vary.';
  const descriptionTag=document.querySelector('meta[name="description"]');
  if(descriptionTag)descriptionTag.setAttribute('content',pageDescription);
- const canonicalUrl='https://marketpulse-iwhb.netlify.app/stock.html?symbol='+encodeURIComponent(symbol);
+ const canonicalUrl='https://rooke-markets.netlify.app/stock.html?symbol='+encodeURIComponent(symbol);
  const canonicalTag=document.querySelector('link[rel="canonical"]');
  if(canonicalTag)canonicalTag.setAttribute('href',canonicalUrl);
  const structuredData=document.createElement('script');
@@ -146,7 +146,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   name:name+' ('+ticker+') market data and analysis',
   description:pageDescription,
   url:canonicalUrl,
-  isPartOf:{'@type':'WebSite',name:'Rooke Markets',url:'https://marketpulse-iwhb.netlify.app/'},
+  isPartOf:{'@type':'WebSite',name:'Rooke Markets',url:'https://rooke-markets.netlify.app/'},
   about:{'@type':'Thing',name:name,alternateName:symbol}
  });
  document.head.appendChild(structuredData);
