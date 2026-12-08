@@ -291,7 +291,8 @@ const bmNum=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
 const bmEsc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bmNorm=s=>String(s||'').toUpperCase().replace(/\b(THE|INCORPORATED|INC|CORPORATION|CORP|COMPANY|CO|LTD|LIMITED|PLC|CLASS|CL A|CL B|CL C)\b/g,'').replace(/[^A-Z0-9]/g,'');
 async function bmReadFiling(cik,acc){
- const base='https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+acc.replace(/-/g,'')+'/';
+ const api='https://marketpulse-api.lunarphantom0007.workers.dev';
+ const base=api+'/sec/archives/edgar/data/'+Number(cik)+'/'+acc.replace(/-/g,'')+'/';
  const ir=await fetch(base+'index.json');if(!ir.ok)throw new Error('SEC filing index unavailable ('+ir.status+').');
  const files=((await ir.json()).directory||{}).item||[];
  const file=files.find(x=>/infotable.*\.xml$/i.test(x.name))||files.find(x=>/information.*table.*\.xml$/i.test(x.name))||files.find(x=>x.name.toLowerCase().endsWith('.xml'));
@@ -308,7 +309,7 @@ async function bmReadFiling(cik,acc){
 async function loadBigMoney(){
  bmLoad.disabled=true;bmLoad.textContent='Loading…';bmStatus.textContent='Getting SEC holdings and latest IEX quotes…';bmRows.innerHTML='<tr><td colspan="12" class="bm-empty">Loading official filings and prices…</td></tr>';bmSummary.hidden=true;
  try{
-  const cik=bmInvestor.value.padStart(10,'0'),sr=await fetch('https://data.sec.gov/submissions/CIK'+cik+'.json');
+  const cik=bmInvestor.value.padStart(10,'0'),sr=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/sec/submissions/CIK'+cik+'.json');
   if(!sr.ok)throw new Error('SEC filing history unavailable ('+sr.status+').');
   const sub=await sr.json(),rec=sub.filings&&sub.filings.recent;if(!rec)throw new Error('SEC returned no filing history for this investor.');
   const filings=[];for(let i=0;i<rec.form.length;i++){if(rec.form[i]==='13F-HR'||rec.form[i]==='13F-HR/A')filings.push({acc:rec.accessionNumber[i],date:rec.filingDate[i],period:rec.reportDate[i],form:rec.form[i]});}
@@ -318,7 +319,7 @@ async function loadBigMoney(){
   const priorMap=new Map(previous.map(x=>[x.cusip+'|'+(x.putCall||''),x]));
   const total=current.reduce((a,x)=>a+x.value,0),priorTotal=previous.reduce((a,x)=>a+x.value,0);
   let tickerMap={};
-  try{const tr=await fetch('https://www.sec.gov/files/company_tickers.json');if(tr.ok){const td=await tr.json();Object.values(td).forEach(v=>{if(v.ticker&&v.title)tickerMap[bmNorm(v.title)]=v.ticker;});}}catch(e){}
+  try{const tr=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/sec/tickers');if(tr.ok){const td=await tr.json();Object.values(td).forEach(v=>{if(v.ticker&&v.title)tickerMap[bmNorm(v.title)]=v.ticker;});}}catch(e){}
   const aliases={'APPLEINC':'AAPL','ALPHABETINC':'GOOGL','MICROSOFTCORP':'MSFT','NVIDIA CORP':'NVDA','NVIDIA CORPORATION':'NVDA','AMAZONCOMINC':'AMZN','METAPLATFORM INC':'META','METAPLATFORM SINC':'META','BERKSHIREHATHAWAYINC':'BRK.B','VISA INC':'V','MASTERCARD INC':'MA','COCACOLACO':'KO','AMERICANEXPRESSCO':'AXP','BANKOFAMERICACORP':'BAC','WELLSFARGOCOMPANY':'WFC','JPMORGANCHASECO':'JPM','ELILILLYCO':'LLY','BROADCOMINC':'AVGO','TESLA INC':'TSLA','TAIWANSEMICONDUCTORSPON':'TSM'};
   const rows=current.map(x=>{const k=x.cusip+'|'+(x.putCall||''),p=priorMap.get(k);return {...x,priorShares:p?p.shares:0,delta:p?x.shares-p.shares:null,ticker:aliases[bmNorm(x.name)]||tickerMap[bmNorm(x.name)]||''};}).sort((a,b)=>b.value-a.value);
   const symbols=[...new Set(rows.filter(x=>x.ticker&&!x.putCall).slice(0,100).map(x=>x.ticker))];let snapshots={};
@@ -339,6 +340,7 @@ async function loadBigMoney(){
  finally{bmLoad.disabled=false;bmLoad.textContent='Load portfolio';}
 }
 bmLoad.addEventListener('click',loadBigMoney);bmInvestor.addEventListener('change',loadBigMoney);
+loadBigMoney();
 const symbolInput=document.getElementById('symbolSearch');
 const knownSymbols={RELIANCE:'NSE:RELIANCE',TCS:'NSE:TCS',INFY:'NSE:INFY',HDFCBANK:'NSE:HDFCBANK',ICICIBANK:'NSE:ICICIBANK',SBIN:'NSE:SBIN',ITC:'NSE:ITC',LT:'NSE:LT',BHARTIARTL:'NSE:BHARTIARTL',WIPRO:'NSE:WIPRO',NIFTY:'NSE:NIFTY',BANKNIFTY:'NSE:BANKNIFTY',SENSEX:'BSE:SENSEX',AAPL:'NASDAQ:AAPL',MSFT:'NASDAQ:MSFT',GOOGL:'NASDAQ:GOOGL',GOOG:'NASDAQ:GOOG',NVDA:'NASDAQ:NVDA',AMZN:'NASDAQ:AMZN',META:'NASDAQ:META',TSLA:'NASDAQ:TSLA',BTCUSD:'BITSTAMP:BTCUSD',ETHUSD:'BITSTAMP:ETHUSD',GOLD:'TVC:GOLD',SILVER:'TVC:SILVER',EURUSD:'FX:EURUSD',GBPUSD:'FX:GBPUSD',USDINR:'FX_IDC:USDINR'};
 function openInstrument(raw){const clean=raw.trim().toUpperCase().replace(/[^A-Z0-9._:-]/g,'');if(!clean)return;const symbol=knownSymbols[clean]||clean;window.location.href='./stock.html?symbol='+encodeURIComponent(symbol);}
