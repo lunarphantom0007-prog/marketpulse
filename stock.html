@@ -34,12 +34,12 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
 <div class="notice">Market data and research widgets are supplied by TradingView and other named providers. Availability and delays depend on the exchange, instrument and provider. If a provider does not support an instrument, Rooke Markets shows that limitation instead of inventing figures.</div>
 
 <section class="panel">
- <div class="head">Instrument overview <small id="overviewStatus">Loading provider data…</small></div>
+ <div class="head">Instrument overview <small id="overviewStatus">TradingView · exchange delay varies; real-time is not guaranteed</small></div>
  <div class="widget" id="quoteWidget"><div class="fallback" id="quoteFallback">Loading market quote…</div></div>
 </section>
 
 <section class="panel">
- <div class="head">Interactive price chart <small>TradingView · Select timeframe and indicators</small></div>
+ <div class="head">Interactive price chart <small>TradingView · exchange delay varies; real-time is not guaranteed</small></div>
  <div class="widget" id="chartWidget"><div class="fallback">Loading interactive chart…</div></div>
 </section>
 
@@ -159,13 +159,13 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
  document.getElementById('instrumentSymbol').textContent=symbol;
  document.getElementById('profileName').textContent=name;
  document.getElementById('profileSymbol').textContent=symbol;
- document.getElementById('profileDescription').textContent=descriptions[symbol]||'Market information for '+name+'. Live quote, chart, technical analysis and related market headlines are provided where supported by the selected exchange and data provider.';
+ document.getElementById('profileDescription').textContent=descriptions[symbol]||'Market information for '+name+'. Latest available quote, chart, technical analysis and related market headlines are provided where supported by the selected exchange and data provider.';
  document.getElementById('profileType').textContent=type;
  document.getElementById('profileExchange').textContent=exchange;
  document.getElementById('profileCode').textContent=ticker;
  document.getElementById('profileMark').textContent=(name.match(/[A-Za-z0-9]/)||['M'])[0].toUpperCase();
  document.getElementById('directNews').href='https://www.tradingview.com/symbols/'+encodeURIComponent(symbol.replace(':','-'))+'/news/';
- document.getElementById('overviewStatus').textContent='Symbol: '+symbol;
+ document.getElementById('overviewStatus').textContent='TradingView · '+symbol+' · exchange delay varies; real-time is not guaranteed';
 
  function widget(id,file,config,frameClass){
   const host=document.getElementById(id);
