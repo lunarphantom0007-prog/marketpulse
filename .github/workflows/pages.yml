@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Prepare GitHub Pages URLs
+        run: node scripts/prepare-github-pages.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
