@@ -291,7 +291,7 @@ const bmMoney=n=>{const v=Number(n);if(!Number.isFinite(v))return '—';const a=
 const bmNum=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
 const bmEsc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bmNorm=s=>String(s||'').toUpperCase().replace(/\b(THE|INCORPORATED|INC|CORPORATION|CORP|COMPANY|CO|LTD|LIMITED|PLC|CLASS|CL A|CL B|CL C)\b/g,'').replace(/[^A-Z0-9]/g,'');
-async function bmReadFiling(cik,acc){
+async function bmReadFiling(cik,acc,period){
  const api='https://marketpulse-api.lunarphantom0007.workers.dev';
  const base=api+'/sec/archives/edgar/data/'+Number(cik)+'/'+acc.replace(/-/g,'')+'/';
  const ir=await fetch(base+'index.json');if(!ir.ok)throw new Error('SEC filing index unavailable ('+ir.status+').');
@@ -302,7 +302,7 @@ async function bmReadFiling(cik,acc){
  const doc=new DOMParser().parseFromString(await xr.text(),'application/xml');if(doc.querySelector('parsererror'))throw new Error('SEC holdings XML could not be parsed.');
  const items=Array.from(doc.getElementsByTagNameNS('*','infoTable')).map(el=>{
   const get=t=>{const n=el.getElementsByTagNameNS('*',t)[0];return n?n.textContent.trim():'';};
-  return {name:get('nameOfIssuer'),cusip:get('cusip').replace(/\s/g,'').toUpperCase(),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*1000,putCall:get('putCall'),shareType:get('sshPrnamtType')};
+  return {name:get('nameOfIssuer'),cusip:get('cusip').replace(/\s/g,'').toUpperCase(),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*(period<'2023-01-03'?1000:1),putCall:get('putCall'),shareType:get('sshPrnamtType')};
  }).filter(x=>x.name&&(x.shares>0||x.value>0));
  const merged=new Map();items.forEach(x=>{const key=x.cusip+'|'+(x.putCall||'')+'|'+(x.shareType||'');const v=merged.get(key)||{...x,shares:0,value:0};v.shares+=x.shares;v.value+=x.value;merged.set(key,v);});
  return Array.from(merged.values());
@@ -319,7 +319,7 @@ async function loadBigMoney(){
   const periods=[...new Set(filings.map(x=>x.period))].sort((a,b)=>b.localeCompare(a));
   const latest=filings.find(x=>x.period===periods[0]);
   const prior=periods[1]?filings.find(x=>x.period===periods[1]):null;
-  const [current,previous]=await Promise.all([bmReadFiling(cik,latest.acc),prior?bmReadFiling(cik,prior.acc):Promise.resolve([])]);
+  const [current,previous]=await Promise.all([bmReadFiling(cik,latest.acc,latest.period),prior?bmReadFiling(cik,prior.acc,prior.period):Promise.resolve([])]);
   const priorMap=new Map(previous.map(x=>[x.cusip+'|'+(x.putCall||'')+'|'+(x.shareType||''),x]));
   const total=current.reduce((a,x)=>a+x.value,0),priorTotal=previous.reduce((a,x)=>a+x.value,0);
   let tickerMap={};
