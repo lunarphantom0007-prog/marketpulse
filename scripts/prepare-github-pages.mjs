@@ -63,10 +63,10 @@ for (const file of files.filter((name) => name.toLowerCase().endsWith(".html")))
   html = html.replace(/(<link\s+rel=["']canonical["']\s+href=["'])[^"']*(["'][^>]*>)/i, "$1" + expectedCanonical + "$2");
   html = html.replace(/(<meta\s+property=["']og:url["']\s+content=["'])[^"']*(["'][^>]*>)/i, "$1" + expectedCanonical + "$2");
   if (TITLE_OVERRIDES[rel]) {
-    html = html.replace(/<title[^>]*>[\\s\\S]*?<\\/title>/i, "<title>" + TITLE_OVERRIDES[rel] + "</title>");
+    html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, "<title>" + TITLE_OVERRIDES[rel] + "</title>");
   }
   if (DESCRIPTION_OVERRIDES[rel]) {
-    html = html.replace(/(<meta\\s+name=["']description["']\\s+content=["'])[^"']*(["'][^>]*>)/i, "$1" + DESCRIPTION_OVERRIDES[rel] + "$2");
+    html = html.replace(/(<meta\s+name=["']description["']\s+content=["'])[^"']*(["'][^>]*>)/i, "$1" + DESCRIPTION_OVERRIDES[rel] + "$2");
   }
   // GitHub project sites live below /marketpulse/, so root-relative assets and links need that prefix.
   html = html.replace(/(\b(?:href|src|action|poster)=["'])\/(?!\/|marketpulse\/)/gi, "$1" + BASE_PATH + "/");
