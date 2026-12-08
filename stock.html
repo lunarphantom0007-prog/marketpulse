@@ -185,23 +185,27 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   box.appendChild(script);
   window.setTimeout(()=>{
    if(!host.querySelector('iframe')){
-    host.innerHTML='<div class="fallback">The market-data widget did not load in time. This may be a provider or symbol-availability issue. <a href="https://www.tradingview.com/symbols/'+encodeURIComponent(symbol.replace(':','-'))+'/" target="_blank" rel="noopener">Open '+name+' directly on TradingView ↗</a></div>';
+    const isNews=id==='newsWidget';
+    const isFinancial=id==='financialWidget';
+    const reason=isNews?'No symbol-specific headlines were returned by the provider for this instrument.':isFinancial?'The provider has no financial statements for this symbol, or its financial-data feed is unavailable.':'The provider did not return an embedded widget for this symbol.';
+    const destination=isNews?'https://www.tradingview.com/symbols/'+encodeURIComponent(symbol.replace(':','-'))+'/news/':'https://www.tradingview.com/symbols/'+encodeURIComponent(symbol.replace(':','-'))+'/';
+    host.innerHTML='<div class="fallback">'+reason+' <a href="'+destination+'" target="_blank" rel="noopener">Open '+name+' on TradingView ↗</a></div>';
    }
-  },18000);
+  },25000);
  }
  const base={colorTheme:'dark',isTransparent:false,backgroundColor:'#0d1725',locale:'en'};
  widget('quoteWidget','symbol-info',{...base,symbol:symbol,width:'100%',height:180},'info-frame');
  widget('chartWidget','advanced-chart',{autosize:true,symbol:symbol,interval:'D',timezone:'Asia/Kolkata',theme:'dark',style:'1',locale:'en',allow_symbol_change:true,calendar:false,support_host:'https://www.tradingview.com'},'chart-frame');
  if(isEquity){
   widget('profileWidget','symbol-profile',{...base,symbol:symbol,width:'100%',height:400},'profile-frame');
-  widget('financialWidget','financials',{...base,symbol:symbol,width:'100%',height:540},'financial-frame');
+  widget('financialWidget','financials',{colorTheme:'dark',isTransparent:false,largeChartUrl:'',displayMode:'adaptive',width:'100%',height:540,symbol:symbol,locale:'en'},'financial-frame');
  }else{
   document.getElementById('profileWidget').innerHTML='<div class="asset-message">A company profile is not applicable to this '+type.toLowerCase()+'. The instrument details above describe the selected market.</div>';
   document.getElementById('financialWidget').innerHTML='<div class="asset-message"><strong>Company financial statements are not applicable to this instrument.</strong><br>Financial statements are available for operating companies, not currency pairs, commodities or broad market indices.</div>';
   document.getElementById('financialStatus').textContent='Not applicable to this asset';
  }
  widget('technicalWidget','technical-analysis',{...base,symbol:symbol,interval:'1D',width:'100%',height:420},'technical-frame');
- widget('newsWidget','timeline',{...base,feedMode:'symbol',symbol:symbol,displayMode:'regular',width:'100%',height:580},'news-frame');
+ widget('newsWidget','timeline',{feedMode:'symbol',symbol:symbol,displayMode:'regular',colorTheme:'dark',isTransparent:false,locale:'en',width:'100%',height:580},'news-frame');
 })();
 </script>
 </body>
