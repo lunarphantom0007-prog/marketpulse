@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d16">
-<meta name="description" content="MarketPulse instrument research with market quotes, interactive charts, company profiles, financials, technical analysis and market news.">
+<meta name="description" content="Explore instrument prices, interactive charts, company information, financial data, technical analysis and related market news on MarketPulse.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://lunarphantom0007-prog.github.io/marketpulse/stock.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MarketPulse">
+<meta property="og:title" content="MarketPulse — Stock and Market Instrument Research">
+<meta property="og:description" content="Market quotes, interactive charts, instrument profiles, financial data and market news.">
+<meta name="twitter:card" content="summary">
 <title>MarketPulse — Instrument Research</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,6 +131,24 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
  const isEquity=['NSE','BSE','NASDAQ','NYSE','AMEX','ARCA'].includes(exchange)&&!['NIFTY','BANKNIFTY','SENSEX'].includes(ticker);
  const name=names[symbol]||ticker;
  document.title=name+' ('+ticker+') — MarketPulse';
+ const pageDescription='Explore '+name+' ('+symbol+') market data, interactive price charts, technical analysis and related financial news on MarketPulse. Provider data availability and delays may vary.';
+ const descriptionTag=document.querySelector('meta[name="description"]');
+ if(descriptionTag)descriptionTag.setAttribute('content',pageDescription);
+ const canonicalUrl='https://lunarphantom0007-prog.github.io/marketpulse/stock.html?symbol='+encodeURIComponent(symbol);
+ const canonicalTag=document.querySelector('link[rel="canonical"]');
+ if(canonicalTag)canonicalTag.setAttribute('href',canonicalUrl);
+ const structuredData=document.createElement('script');
+ structuredData.type='application/ld+json';
+ structuredData.textContent=JSON.stringify({
+  '@context':'https://schema.org',
+  '@type':'WebPage',
+  name:name+' ('+ticker+') market data and analysis',
+  description:pageDescription,
+  url:canonicalUrl,
+  isPartOf:{'@type':'WebSite',name:'MarketPulse',url:'https://lunarphantom0007-prog.github.io/marketpulse/'},
+  about:{'@type':'Thing',name:name,alternateName:symbol}
+ });
+ document.head.appendChild(structuredData);
  document.getElementById('instrumentName').textContent=name;
  document.getElementById('instrumentSymbol').textContent=symbol;
  document.getElementById('profileName').textContent=name;
