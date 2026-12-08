@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lunarphantom0007-prog.github.io/marketpulse/sitemap.xml
+Sitemap: https://marketpulse-iwhb.netlify.app/sitemap.xml
