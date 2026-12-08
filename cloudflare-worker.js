@@ -1,9 +1,9 @@
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const allowedOrigin = "https://lunarphantom0007-prog.github.io";
+    const allowedOrigins = new Set(["https://lunarphantom0007-prog.github.io", "https://marketpulse-iwhb.netlify.app"]);
     const cors = {
-      "Access-Control-Allow-Origin": origin === allowedOrigin ? allowedOrigin : "null",
+      "Access-Control-Allow-Origin": allowedOrigins.has(origin) ? origin : "null",
       "Access-Control-Allow-Methods": "GET, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Vary": "Origin"
