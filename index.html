@@ -83,6 +83,29 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
  #overview,#markets,#chart,#heatmap,#market-movers,#economic-calendar,#news,#live-crypto{scroll-margin-top:112px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+.big-money-intro{border:1px solid #2b4058;border-radius:12px;padding:20px;background:linear-gradient(145deg,#142236,#0d1725);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.big-money-lead h2{font-size:20px;letter-spacing:-.55px;color:#f2f6fc;margin:7px 0}
+.big-money-lead>p{max-width:850px;color:#c3cfdf;font-size:12px;line-height:1.75;margin:0}
+.big-money-note{margin-top:14px;padding:11px 13px;border-left:3px solid #e7b86e;background:#1c2633;color:#c7d1df;border-radius:0 7px 7px 0;font-size:11px;line-height:1.7}
+.big-money-note strong{color:#f1ca8b}
+.big-money-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:17px}
+.big-money-card{min-width:0;padding:16px;border:1px solid #30445d;border-radius:10px;background:linear-gradient(145deg,#17263a,#101b2a);display:flex;flex-direction:column;align-items:flex-start}
+.big-money-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;margin-bottom:11px}
+.bm-region{font-size:9px;letter-spacing:1px;font-weight:800;color:#55dfb6}
+.bm-icon{font-size:18px;color:#8db7ff}
+.big-money-card h3{font-size:13px;color:#f1f5fb;margin:0 0 7px}
+.big-money-card p{font-size:11px;color:#b9c7d8;line-height:1.7;margin:0 0 14px}
+.big-money-card>a{margin-top:auto;color:#62e4bd;font-size:11px;font-weight:800;text-decoration:none}
+.big-money-card>a:hover,.bm-manager-links a:hover,.big-money-foot a:hover{text-decoration:underline;color:#a0f2d9}
+.bm-manager-links{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 13px}
+.bm-manager-links a{padding:5px 7px;border:1px solid #354c67;border-radius:6px;color:#c7d7eb;text-decoration:none;font-size:10px}
+.big-money-card>a.bm-primary-link{margin-top:0}
+.big-money-foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:15px;color:#aab9cc;font-size:10px}
+.big-money-foot a{color:#9dbdff;text-decoration:none}
+#big-money{scroll-margin-top:90px}
+@media(max-width:950px){.big-money-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.big-money-intro{padding:14px}.big-money-grid{grid-template-columns:1fr}.big-money-lead h2{font-size:17px}#big-money{scroll-margin-top:112px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MarketPulse","url":"https://lunarphantom0007-prog.github.io/marketpulse/","description":"Indian and global market overview with stock charts, indices, forex, crypto, commodities and financial news."}</script>
 </head>
@@ -90,7 +113,7 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
 <div class="shell">
 <header class="topbar">
  <div class="brand"><div class="logo">M</div>Market<span>Pulse</span></div>
- <nav class="nav"><a class="active" href="#overview">Overview</a><a href="#markets">Markets</a><a href="#chart">Charts</a><a href="#news">News</a></nav>
+ <nav class="nav"><a class="active" href="#overview">Overview</a><a href="#markets">Markets</a><a href="#chart">Charts</a><a href="#big-money">Big Money</a><a href="#news">News</a></nav>
  <div class="top-right"><div class="status"><i class="dot"></i> MARKET WIDGETS</div><div class="search-wrap"><input id="symbolSearch" class="search" list="symbolSuggestions" placeholder="Search symbol (e.g. RELIANCE)" aria-label="Search symbol"><datalist id="symbolSuggestions"><option value="RELIANCE"><option value="TCS"><option value="INFY"><option value="HDFCBANK"><option value="ICICIBANK"><option value="AAPL"><option value="MSFT"><option value="GOOGL"><option value="NVDA"><option value="BTCUSD"><option value="GOLD"><option value="EURUSD"></datalist><button class="search-btn" id="searchButton" type="button">OPEN</button></div></div>
 </header>
 <div class="layout">
@@ -101,6 +124,7 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
  <a class="side-link" href="#chart"><span class="side-icon">⌁</span>Advanced charts</a>
  <a class="side-link" href="#heatmap"><span class="side-icon">▧</span>Stock heatmap</a>
  <a class="side-link" href="#market-movers"><span class="side-icon">↗</span>Market movers</a>
+ <a class="side-link" href="#big-money"><span class="side-icon">◎</span>Big Money Moves</a>
  <a class="side-link" href="#economic-calendar"><span class="side-icon">▦</span>Economic calendar</a>
  <a class="side-link" href="#news"><span class="side-icon">◷</span>Market news</a>
 <div class="side-label" style="margin-top:30px">ASSET CLASSES</div>
@@ -186,6 +210,64 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
     <div class="tradingview-widget-container__widget"></div>
     <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js" async>{"colorTheme":"dark","dateRange":"1D","exchange":"US","showChart":true,"locale":"en","isTransparent":true,"showSymbolLogo":true,"width":"100%","height":"100%"}</script>
    </div>
+  </div>
+ </section>
+ <div class="section-title" id="big-money"><h2>Big Money Moves</h2><span>Insiders · Institutions · Promoters · Famous investors</span></div>
+ <section class="big-money-intro">
+  <div class="big-money-lead">
+   <div class="eyebrow">FOLLOW THE DISCLOSURES</div>
+   <h2>See what major investors and company insiders report</h2>
+   <p>Track disclosed insider transactions, promoter and shareholder changes, large negotiated deals, institutional holdings and public filings from well-known investment managers.</p>
+   <div class="big-money-note"><strong>Important:</strong> These are reported disclosures, not a live feed of every trade. US 13F portfolios are quarterly snapshots and can be filed up to 45 days after quarter-end. A reported holding does not mean the investor still owns it today.</div>
+  </div>
+  <div class="big-money-grid">
+   <article class="big-money-card">
+    <div class="big-money-card-top"><span class="bm-region">INDIA · NSE</span><span class="bm-icon">↗</span></div>
+    <h3>Insider transactions</h3>
+    <p>Promoter, director and designated-person buy/sell disclosures under SEBI insider-trading rules.</p>
+    <a href="https://www.nseindia.com/companies-listing/corporate-filings-insider-trading" target="_blank" rel="noopener">View NSE disclosures ↗</a>
+   </article>
+   <article class="big-money-card">
+    <div class="big-money-card-top"><span class="bm-region">INDIA · NSE / BSE</span><span class="bm-icon">◉</span></div>
+    <h3>Promoter & shareholder changes</h3>
+    <p>Quarterly shareholding patterns, promoter holdings and public-shareholder ownership.</p>
+    <a href="https://www.nseindia.com/companies-listing/corporate-filings-shareholding-pattern/" target="_blank" rel="noopener">View shareholding patterns ↗</a>
+   </article>
+   <article class="big-money-card">
+    <div class="big-money-card-top"><span class="bm-region">INDIA · LARGE DEALS</span><span class="bm-icon">⇄</span></div>
+    <h3>Bulk & block deals</h3>
+    <p>Disclosed large transactions with company, client name, buy/sell side, quantity and traded price.</p>
+    <a href="https://www.nseindia.com/market-data/all-reports" target="_blank" rel="noopener">Open NSE deal reports ↗</a>
+   </article>
+   <article class="big-money-card">
+    <div class="big-money-card-top"><span class="bm-region">UNITED STATES · SEC</span><span class="bm-icon">▤</span></div>
+    <h3>Insider trades · Form 4</h3>
+    <p>Reported stock transactions by company officers, directors and major beneficial owners.</p>
+    <a href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">Search SEC Form 4 filings ↗</a>
+   </article>
+   <article class="big-money-card">
+    <div class="big-money-card-top"><span class="bm-region">UNITED STATES · SEC 13F</span><span class="bm-icon">◎</span></div>
+    <h3>Famous investors & fund portfolios</h3>
+    <p>Look up reported holdings for Berkshire Hathaway, Pershing Square, Scion Asset Management, Bridgewater and other institutional managers.</p>
+    <div class="bm-manager-links">
+     <a href="https://www.sec.gov/edgar/search/#/q=Berkshire%20Hathaway&forms=13F-HR" target="_blank" rel="noopener">Berkshire Hathaway ↗</a>
+     <a href="https://www.sec.gov/edgar/search/#/q=Pershing%20Square&forms=13F-HR" target="_blank" rel="noopener">Pershing Square ↗</a>
+     <a href="https://www.sec.gov/edgar/search/#/q=Scion%20Asset%20Management&forms=13F-HR" target="_blank" rel="noopener">Scion Asset Management ↗</a>
+     <a href="https://www.sec.gov/edgar/search/#/q=Bridgewater%20Associates&forms=13F-HR" target="_blank" rel="noopener">Bridgewater ↗</a>
+    </div>
+    <a class="bm-primary-link" href="https://www.sec.gov/edgar/search/" target="_blank" rel="noopener">Search all 13F filings ↗</a>
+   </article>
+   <article class="big-money-card">
+    <div class="big-money-card-top"><span class="bm-region">INDIA · INSTITUTIONAL FLOWS</span><span class="bm-icon">▥</span></div>
+    <h3>FII / DII activity</h3>
+    <p>Exchange market snapshot with foreign and domestic institutional investor net-value data.</p>
+    <a href="https://www.nseindia.com/market-data/analysis-and-tools-capital-market-snapshot" target="_blank" rel="noopener">View NSE market snapshot ↗</a>
+   </article>
+  </div>
+  <div class="big-money-foot">
+   <span>Primary sources: NSE India and US Securities and Exchange Commission (SEC).</span>
+   <a href="https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f" target="_blank" rel="noopener">How 13F reporting works ↗</a>
+   <a href="https://www.sebi.gov.in/curation/corporate_filings.html" target="_blank" rel="noopener">SEBI corporate filing directory ↗</a>
   </div>
  </section>
  <div class="section-title" id="economic-calendar"><h2>Economic calendar</h2><span>Upcoming global economic events</span></div>
