@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lunarphantom0007-prog.github.io/marketpulse/sitemap.xml
