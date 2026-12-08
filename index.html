@@ -136,83 +136,7 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
 </aside>
 <main class="main" id="overview">
  <div class="heading"><div><div class="eyebrow">GLOBAL FINANCIAL TERMINAL</div><h1>Market overview</h1><div class="sub">Your world, in market context.</div></div><div class="date">MARKETPULSE · GLOBAL EDITION</div></div>
- <div class="ticker"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols":[{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"NASDAQ:NDX","title":"NASDAQ 100"},{"proName":"NSE:NIFTY","title":"NIFTY 50"},{"proName":"BSE:SENSEX","title":"SENSEX"},{"proName":"BITSTAMP:BTCUSD","title":"BITCOIN"},{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"TVC:GOLD","title":"GOLD"}],"showSymbolLogo":true,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}</script></div></div>
- <div class="section-title" id="markets"><h2>Global market snapshot</h2><span>Live / delayed data · Provider-labelled</span></div>
- <div class="grid4">
-  <div class="metric"><div class="metric-head"><span class="metric-symbol">NIFTY 50</span><span class="live-tag">INDEX</span></div><a class="metric-value snapshot-link" href="#marketQuotes">View quote ↓</a><div class="metric-foot">NSE · Provider quote below</div></div>
-  <div class="metric"><div class="metric-head"><span class="metric-symbol">S&amp;P 500</span><span class="live-tag">INDEX</span></div><a class="metric-value snapshot-link" href="#marketQuotes">View quote ↓</a><div class="metric-foot">US market · Provider quote below</div></div>
-  <div class="metric"><div class="metric-head"><span class="metric-symbol">BITCOIN</span><span class="live-tag">CRYPTO</span></div><div class="metric-value" id="btcSnapshotValue">Connecting…</div><div class="metric-foot">BTC/USDT · Binance public stream</div></div>
-  <div class="metric"><div class="metric-head"><span class="metric-symbol">GOLD</span><span class="live-tag">COMMODITY</span></div><a class="metric-value snapshot-link" href="#marketQuotes">View quote ↓</a><div class="metric-foot">Gold spot · Provider quote below</div></div>
- </div>
-
- <div class="section-title explorer" id="explore"><h2>Explore popular markets</h2><span>Select an instrument to open its chart</span></div>
- <div class="explorer-grid">
-  <a class="instrument" href="./stock.html?symbol=NSE%3ANIFTY" data-symbol="NSE:NIFTY"><span class="instrument-top"><span class="instrument-name">NIFTY 50</span><span class="instrument-type">India index</span></span><div class="instrument-symbol">NSE:NIFTY</div></a>
-  <a class="instrument" href="./stock.html?symbol=NSE%3ABANKNIFTY" data-symbol="NSE:BANKNIFTY"><span class="instrument-top"><span class="instrument-name">NIFTY BANK</span><span class="instrument-type">India index</span></span><div class="instrument-symbol">NSE:BANKNIFTY</div></a>
-  <a class="instrument" href="./stock.html?symbol=NSE%3ARELIANCE" data-symbol="NSE:RELIANCE"><span class="instrument-top"><span class="instrument-name">Reliance Industries</span><span class="instrument-type">India stock</span></span><div class="instrument-symbol">NSE:RELIANCE</div></a>
-  <a class="instrument" href="./stock.html?symbol=NSE%3ATCS" data-symbol="NSE:TCS"><span class="instrument-top"><span class="instrument-name">Tata Consultancy</span><span class="instrument-type">India stock</span></span><div class="instrument-symbol">NSE:TCS</div></a>
-  <a class="instrument" href="./stock.html?symbol=NSE%3AINFY" data-symbol="NSE:INFY"><span class="instrument-top"><span class="instrument-name">Infosys</span><span class="instrument-type">India stock</span></span><div class="instrument-symbol">NSE:INFY</div></a>
-  <a class="instrument" href="./stock.html?symbol=NSE%3AHDFCBANK" data-symbol="NSE:HDFCBANK"><span class="instrument-top"><span class="instrument-name">HDFC Bank</span><span class="instrument-type">India stock</span></span><div class="instrument-symbol">NSE:HDFCBANK</div></a>
-  <a class="instrument" href="./stock.html?symbol=NASDAQ%3AAAPL" data-symbol="NASDAQ:AAPL"><span class="instrument-top"><span class="instrument-name">Apple</span><span class="instrument-type">US stock</span></span><div class="instrument-symbol">NASDAQ:AAPL</div></a>
-  <a class="instrument" href="./stock.html?symbol=NASDAQ%3AGOOGL" data-symbol="NASDAQ:GOOGL"><span class="instrument-top"><span class="instrument-name">Alphabet</span><span class="instrument-type">US stock</span></span><div class="instrument-symbol">NASDAQ:GOOGL</div></a>
-  <a class="instrument" href="./stock.html?symbol=NASDAQ%3ANVDA" data-symbol="NASDAQ:NVDA"><span class="instrument-top"><span class="instrument-name">NVIDIA</span><span class="instrument-type">US stock</span></span><div class="instrument-symbol">NASDAQ:NVDA</div></a>
-  <a class="instrument" href="./stock.html?symbol=BITSTAMP%3ABTCUSD" data-symbol="BITSTAMP:BTCUSD"><span class="instrument-top"><span class="instrument-name">Bitcoin / USD</span><span class="instrument-type">Crypto</span></span><div class="instrument-symbol">BITSTAMP:BTCUSD</div></a>
-  <a class="instrument" href="./stock.html?symbol=TVC%3AGOLD" data-symbol="TVC:GOLD"><span class="instrument-top"><span class="instrument-name">Gold</span><span class="instrument-type">Commodity</span></span><div class="instrument-symbol">TVC:GOLD</div></a>
-  <a class="instrument" href="./stock.html?symbol=FX%3AEURUSD" data-symbol="FX:EURUSD"><span class="instrument-top"><span class="instrument-name">EUR / USD</span><span class="instrument-type">Forex</span></span><div class="instrument-symbol">FX:EURUSD</div></a>
- </div>
-
-
- <div class="section-title" id="marketQuotes"><h2>Market data</h2><span>Grouped by asset class · Prices from market-data providers</span></div>
- <div class="market-data-grid">
- <section class="panel market-group">
-  <div class="panel-head"><h3>India · Indices & Stocks</h3><span>TradingView · Exchange data may be delayed</span></div>
-  <div class="chart-wrap" style="height:360px">
-   <div class="tradingview-widget-container tv-widget">
-    <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"India · Indices & Stocks","symbols":[{"name":"NSE:NIFTY","displayName":"NIFTY 50"},{"name":"NSE:BANKNIFTY","displayName":"NIFTY BANK"},{"name":"NSE:RELIANCE","displayName":"Reliance Industries"},{"name":"NSE:TCS","displayName":"TCS"},{"name":"NSE:INFY","displayName":"Infosys"},{"name":"NSE:HDFCBANK","displayName":"HDFC Bank"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"en"}</script>
-   </div>
-  </div>
- </section>
- <section class="panel market-group">
-  <div class="panel-head"><h3>United States · Stocks</h3><span>TradingView · Exchange data may be delayed</span></div>
-  <div class="chart-wrap" style="height:260px">
-   <div class="tradingview-widget-container tv-widget">
-    <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"United States · Stocks","symbols":[{"name":"NASDAQ:AAPL","displayName":"Apple"},{"name":"NASDAQ:GOOGL","displayName":"Alphabet"},{"name":"NASDAQ:NVDA","displayName":"NVIDIA"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"en"}</script>
-   </div>
-  </div>
- </section>
- <section class="panel market-group">
-  <div class="panel-head"><h3>Crypto · Major Coins</h3><span>TradingView · Exchange data may be delayed</span></div>
-  <div class="chart-wrap" style="height:260px">
-   <div class="tradingview-widget-container tv-widget">
-    <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"Crypto · Major Coins","symbols":[{"name":"BITSTAMP:BTCUSD","displayName":"Bitcoin / USD"},{"name":"BITSTAMP:ETHUSD","displayName":"Ethereum / USD"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"en"}</script>
-   </div>
-  </div>
- </section>
- <section class="panel market-group">
-  <div class="panel-head"><h3>Forex & Commodities</h3><span>TradingView · Exchange data may be delayed</span></div>
-  <div class="chart-wrap" style="height:320px">
-   <div class="tradingview-widget-container tv-widget">
-    <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"Forex & Commodities","symbols":[{"name":"FX:EURUSD","displayName":"EUR / USD"},{"name":"FX:GBPUSD","displayName":"GBP / USD"},{"name":"FX_IDC:USDINR","displayName":"USD / INR"},{"name":"TVC:GOLD","displayName":"Gold"},{"name":"TVC:SILVER","displayName":"Silver"}]}],"showSymbolLogo":true,"isTransparent":true,"colorTheme":"dark","locale":"en"}</script>
-   </div>
-  </div>
- </section>
- </div>
-
- <div class="section-title" id="market-movers"><h2>Market movers</h2><span>Top gainers · Top losers · Most active</span></div>
- <section class="panel">
-  <div class="panel-head"><h3>US stock market movers</h3><span>TradingView · Provider data</span></div>
-  <div class="chart-wrap" style="height:500px">
-   <div class="tradingview-widget-container tv-widget">
-    <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js" async>{"colorTheme":"dark","dateRange":"1D","exchange":"US","showChart":true,"locale":"en","isTransparent":true,"showSymbolLogo":true,"width":"100%","height":"100%"}</script>
-   </div>
-  </div>
- </section>
- <div class="section-title" id="big-money"><h2>Big Money Moves</h2><span>Insiders · Institutions · Promoters · Famous investors</span></div>
+<div class="section-title" id="big-money"><h2>Big Money Moves</h2><span>Insiders · Institutions · Promoters · Famous investors</span></div>
  <section class="big-money-intro">
   <div class="big-money-lead">
    <div class="eyebrow">FOLLOW THE DISCLOSURES</div>
@@ -270,13 +194,90 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
    <a href="https://www.sebi.gov.in/curation/corporate_filings.html" target="_blank" rel="noopener">SEBI corporate filing directory ↗</a>
   </div>
  </section>
+ <div class="ticker"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols":[{"proName":"FOREXCOM:SPXUSD","title":"S&P 500"},{"proName":"NASDAQ:NDX","title":"NASDAQ 100"},{"proName":"NSE:NIFTY","title":"NIFTY 50"},{"proName":"BSE:SENSEX","title":"SENSEX"},{"proName":"BITSTAMP:BTCUSD","title":"BITCOIN"},{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"TVC:GOLD","title":"GOLD"}],"showSymbolLogo":true,"isTransparent":false,"displayMode":"adaptive","colorTheme":"dark","locale":"en"}</script></div></div>
+ <div class="section-title" id="markets"><h2>Global market snapshot</h2><span>Live / delayed data · Provider-labelled</span></div>
+ <div class="grid4">
+  <div class="metric"><div class="metric-head"><span class="metric-symbol">NIFTY 50</span><span class="live-tag">INDEX</span></div><a class="metric-value snapshot-link" href="#marketQuotes">View quote ↓</a><div class="metric-foot">NSE · Provider quote below</div></div>
+  <div class="metric"><div class="metric-head"><span class="metric-symbol">S&amp;P 500</span><span class="live-tag">INDEX</span></div><a class="metric-value snapshot-link" href="#marketQuotes">View quote ↓</a><div class="metric-foot">US market · Provider quote below</div></div>
+  <div class="metric"><div class="metric-head"><span class="metric-symbol">BITCOIN</span><span class="live-tag">CRYPTO</span></div><div class="metric-value" id="btcSnapshotValue">Connecting…</div><div class="metric-foot">BTC/USDT · Binance public stream</div></div>
+  <div class="metric"><div class="metric-head"><span class="metric-symbol">GOLD</span><span class="live-tag">COMMODITY</span></div><a class="metric-value snapshot-link" href="#marketQuotes">View quote ↓</a><div class="metric-foot">Gold spot · Provider quote below</div></div>
+ </div>
+
+ <div class="section-title explorer" id="explore"><h2>Explore popular markets</h2><span>Select an instrument to open its chart</span></div>
+ <div class="explorer-grid">
+  <a class="instrument" href="./stock.html?symbol=NSE%3ANIFTY" data-symbol="NSE:NIFTY"><span class="instrument-top"><span class="instrument-name">NIFTY 50</span><span class="instrument-type">India index</span></span><div class="instrument-symbol">NSE:NIFTY</div></a>
+  <a class="instrument" href="./stock.html?symbol=NSE%3ABANKNIFTY" data-symbol="NSE:BANKNIFTY"><span class="instrument-top"><span class="instrument-name">NIFTY BANK</span><span class="instrument-type">India index</span></span><div class="instrument-symbol">NSE:BANKNIFTY</div></a>
+  <a class="instrument" href="./stock.html?symbol=NSE%3ARELIANCE" data-symbol="NSE:RELIANCE"><span class="instrument-top"><span class="instrument-name">Reliance Industries</span><span class="instrument-type">India stock</span></span><div class="instrument-symbol">NSE:RELIANCE</div></a>
+  <a class="instrument" href="./stock.html?symbol=NSE%3ATCS" data-symbol="NSE:TCS"><span class="instrument-top"><span class="instrument-name">Tata Consultancy</span><span class="instrument-type">India stock</span></span><div class="instrument-symbol">NSE:TCS</div></a>
+  <a class="instrument" href="./stock.html?symbol=NSE%3AINFY" data-symbol="NSE:INFY"><span class="instrument-top"><span class="instrument-name">Infosys</span><span class="instrument-type">India stock</span></span><div class="instrument-symbol">NSE:INFY</div></a>
+  <a class="instrument" href="./stock.html?symbol=NSE%3AHDFCBANK" data-symbol="NSE:HDFCBANK"><span class="instrument-top"><span class="instrument-name">HDFC Bank</span><span class="instrument-type">India stock</span></span><div class="instrument-symbol">NSE:HDFCBANK</div></a>
+  <a class="instrument" href="./stock.html?symbol=NASDAQ%3AAAPL" data-symbol="NASDAQ:AAPL"><span class="instrument-top"><span class="instrument-name">Apple</span><span class="instrument-type">US stock</span></span><div class="instrument-symbol">NASDAQ:AAPL</div></a>
+  <a class="instrument" href="./stock.html?symbol=NASDAQ%3AGOOGL" data-symbol="NASDAQ:GOOGL"><span class="instrument-top"><span class="instrument-name">Alphabet</span><span class="instrument-type">US stock</span></span><div class="instrument-symbol">NASDAQ:GOOGL</div></a>
+  <a class="instrument" href="./stock.html?symbol=NASDAQ%3ANVDA" data-symbol="NASDAQ:NVDA"><span class="instrument-top"><span class="instrument-name">NVIDIA</span><span class="instrument-type">US stock</span></span><div class="instrument-symbol">NASDAQ:NVDA</div></a>
+  <a class="instrument" href="./stock.html?symbol=BITSTAMP%3ABTCUSD" data-symbol="BITSTAMP:BTCUSD"><span class="instrument-top"><span class="instrument-name">Bitcoin / USD</span><span class="instrument-type">Crypto</span></span><div class="instrument-symbol">BITSTAMP:BTCUSD</div></a>
+  <a class="instrument" href="./stock.html?symbol=TVC%3AGOLD" data-symbol="TVC:GOLD"><span class="instrument-top"><span class="instrument-name">Gold</span><span class="instrument-type">Commodity</span></span><div class="instrument-symbol">TVC:GOLD</div></a>
+  <a class="instrument" href="./stock.html?symbol=FX%3AEURUSD" data-symbol="FX:EURUSD"><span class="instrument-top"><span class="instrument-name">EUR / USD</span><span class="instrument-type">Forex</span></span><div class="instrument-symbol">FX:EURUSD</div></a>
+ </div>
+
+
+ <div class="section-title" id="marketQuotes"><h2>Market data</h2><span>Grouped by asset class · Prices from market-data providers</span></div>
+ <div class="market-data-grid">
+ <section class="panel market-group">
+  <div class="panel-head"><h3>India · Indices & Stocks</h3><span>TradingView · Exchange data may be delayed</span></div>
+  <div class="chart-wrap" style="height:360px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"India · Indices & Stocks","symbols":[{"name":"NSE:NIFTY","displayName":"NIFTY 50"},{"name":"NSE:BANKNIFTY","displayName":"NIFTY BANK"},{"name":"NSE:RELIANCE","displayName":"Reliance Industries"},{"name":"NSE:TCS","displayName":"TCS"},{"name":"NSE:INFY","displayName":"Infosys"},{"name":"NSE:HDFCBANK","displayName":"HDFC Bank"}]}],"showSymbolLogo":true,"isTransparent":false,"colorTheme":"dark","locale":"en"}</script>
+   </div>
+  </div>
+ </section>
+ <section class="panel market-group">
+  <div class="panel-head"><h3>United States · Stocks</h3><span>TradingView · Exchange data may be delayed</span></div>
+  <div class="chart-wrap" style="height:260px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"United States · Stocks","symbols":[{"name":"NASDAQ:AAPL","displayName":"Apple"},{"name":"NASDAQ:GOOGL","displayName":"Alphabet"},{"name":"NASDAQ:NVDA","displayName":"NVIDIA"}]}],"showSymbolLogo":true,"isTransparent":false,"colorTheme":"dark","locale":"en"}</script>
+   </div>
+  </div>
+ </section>
+ <section class="panel market-group">
+  <div class="panel-head"><h3>Crypto · Major Coins</h3><span>TradingView · Exchange data may be delayed</span></div>
+  <div class="chart-wrap" style="height:260px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"Crypto · Major Coins","symbols":[{"name":"BITSTAMP:BTCUSD","displayName":"Bitcoin / USD"},{"name":"BITSTAMP:ETHUSD","displayName":"Ethereum / USD"}]}],"showSymbolLogo":true,"isTransparent":false,"colorTheme":"dark","locale":"en"}</script>
+   </div>
+  </div>
+ </section>
+ <section class="panel market-group">
+  <div class="panel-head"><h3>Forex & Commodities</h3><span>TradingView · Exchange data may be delayed</span></div>
+  <div class="chart-wrap" style="height:320px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"width":"100%","height":"100%","symbolsGroups":[{"name":"Forex & Commodities","symbols":[{"name":"FX:EURUSD","displayName":"EUR / USD"},{"name":"FX:GBPUSD","displayName":"GBP / USD"},{"name":"FX_IDC:USDINR","displayName":"USD / INR"},{"name":"TVC:GOLD","displayName":"Gold"},{"name":"TVC:SILVER","displayName":"Silver"}]}],"showSymbolLogo":true,"isTransparent":false,"colorTheme":"dark","locale":"en"}</script>
+   </div>
+  </div>
+ </section>
+ </div>
+
+ <div class="section-title" id="market-movers"><h2>Market movers</h2><span>Top gainers · Top losers · Most active</span></div>
+ <section class="panel">
+  <div class="panel-head"><h3>US stock market movers</h3><span>TradingView · Provider data</span></div>
+  <div class="chart-wrap" style="height:500px">
+   <div class="tradingview-widget-container tv-widget">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js" async>{"colorTheme":"dark","dateRange":"1D","exchange":"US","showChart":true,"locale":"en","isTransparent":false,"showSymbolLogo":true,"width":"100%","height":"100%"}</script>
+   </div>
+  </div>
+ </section>
+ 
  <div class="section-title" id="economic-calendar"><h2>Economic calendar</h2><span>Upcoming global economic events</span></div>
  <section class="panel">
   <div class="panel-head"><h3>Global macro events</h3><span>TradingView · Event times may vary by timezone</span></div>
   <div class="chart-wrap" style="height:480px">
    <div class="tradingview-widget-container tv-widget">
     <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>{"colorTheme":"dark","isTransparent":true,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us,eu,gb,jp,cn,in,au,ca,ch"}</script>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>{"colorTheme":"dark","isTransparent":false,"width":"100%","height":"100%","locale":"en","importanceFilter":"-1,0,1","countryFilter":"us,eu,gb,jp,cn,in,au,ca,ch"}</script>
    </div>
   </div>
  </section>
@@ -291,11 +292,11 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
  <div class="search-help">Streaming spot prices from Binance public market data. Prices are in USDT and update as trades arrive.</div>
  <div class="main-grid">
   <section class="panel" id="chart"><div class="panel-head"><h3>Market chart · S&amp;P 500</h3><span>Interactive · Powered by TradingView</span></div><div class="chart-wrap"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"FOREXCOM:SPXUSD","interval":"D","timezone":"Etc/UTC","theme":"dark","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com"}</script></div></div></section>
-  <section class="panel" id="news"><div class="panel-head"><h3>Market news</h3><span>Global headlines</span></div><div class="news-wrap"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>{"feedMode":"market","market":"stock","isTransparent":true,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"}</script></div></div><a class="market-news-link" href="https://www.tradingview.com/markets/" target="_blank" rel="noopener">Open global market headlines ↗</a></section>
+  <section class="panel" id="news"><div class="panel-head"><h3>Market news</h3><span>Global headlines</span></div><div class="news-wrap"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-timeline.js" async>{"feedMode":"market","market":"stock","isTransparent":false,"displayMode":"regular","width":"100%","height":"100%","colorTheme":"dark","locale":"en"}</script></div></div><a class="market-news-link" href="https://www.tradingview.com/markets/" target="_blank" rel="noopener">Open global market headlines ↗</a></section>
  </div>
  <div class="bottom-grid">
-  <section class="panel" id="heatmap"><div class="panel-head"><h3>Stock market heatmap</h3><span>US equities</span></div><div class="heat-wrap"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>{"exchanges":[],"dataSource":"SPX500","grouping":"sector","blockSize":"market_cap_basic","blockColor":"change","locale":"en","symbolUrl":"","colorTheme":"dark","hasTopBar":false,"isDataSetEnabled":false,"isZoomEnabled":true,"hasSymbolTooltip":true,"isTransparent":true,"width":"100%","height":"100%"}</script></div></div></section>
-  <section class="panel"><div class="panel-head"><h3>Forex &amp; commodities</h3><span>Cross-asset view</span></div><div class="news-small"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme":"dark","dateRange":"12M","showChart":true,"locale":"en","width":"100%","height":"100%","isTransparent":true,"showSymbolLogo":true,"tabs":[{"title":"Forex","symbols":[{"s":"FX:EURUSD","d":"EUR / USD"},{"s":"FX:GBPUSD","d":"GBP / USD"},{"s":"FX:USDJPY","d":"USD / JPY"}]},{"title":"Commodities","symbols":[{"s":"TVC:GOLD","d":"Gold"},{"s":"TVC:SILVER","d":"Silver"},{"s":"NYMEX:CL1!","d":"Crude Oil"}]},{"title":"Crypto","symbols":[{"s":"BITSTAMP:BTCUSD","d":"Bitcoin"},{"s":"BITSTAMP:ETHUSD","d":"Ethereum"}]}]}</script></div></div></section>
+  <section class="panel" id="heatmap"><div class="panel-head"><h3>Stock market heatmap</h3><span>US equities</span></div><div class="heat-wrap"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>{"exchanges":[],"dataSource":"SPX500","grouping":"sector","blockSize":"market_cap_basic","blockColor":"change","locale":"en","symbolUrl":"","colorTheme":"dark","hasTopBar":false,"isDataSetEnabled":false,"isZoomEnabled":true,"hasSymbolTooltip":true,"isTransparent":false,"width":"100%","height":"100%"}</script></div></div></section>
+  <section class="panel"><div class="panel-head"><h3>Forex &amp; commodities</h3><span>Cross-asset view</span></div><div class="news-small"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme":"dark","dateRange":"12M","showChart":true,"locale":"en","width":"100%","height":"100%","isTransparent":false,"showSymbolLogo":true,"tabs":[{"title":"Forex","symbols":[{"s":"FX:EURUSD","d":"EUR / USD"},{"s":"FX:GBPUSD","d":"GBP / USD"},{"s":"FX:USDJPY","d":"USD / JPY"}]},{"title":"Commodities","symbols":[{"s":"TVC:GOLD","d":"Gold"},{"s":"TVC:SILVER","d":"Silver"},{"s":"NYMEX:CL1!","d":"Crude Oil"}]},{"title":"Crypto","symbols":[{"s":"BITSTAMP:BTCUSD","d":"Bitcoin"},{"s":"BITSTAMP:ETHUSD","d":"Ethereum"}]}]}</script></div></div></section>
  </div>
   <section class="seo-content" aria-labelledby="market-guide-title">
   <div class="eyebrow">MARKETPULSE MARKET GUIDE</div>
