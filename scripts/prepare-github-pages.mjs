@@ -44,4 +44,4 @@ if (fs.existsSync(robotsPath)) {
   fs.writeFileSync(robotsPath, robots.endsWith("\n") ? robots : robots + "\n");
 }
 
-console.log(\`Prepared \${htmlCount} HTML pages for \${ORIGIN + BASE_PATH}/\`);
+console.log("Prepared " + htmlCount + " HTML pages for " + ORIGIN + BASE_PATH + "/");
