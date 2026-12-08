@@ -179,8 +179,8 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
  <section class="big-money-intro" aria-label="Institutional investor holdings dashboard">
   <div class="big-money-lead"><h2>What major investors own — and how those holdings have moved</h2><p>Compare the latest reported holdings with the prior quarter, then mark the reported shares against the latest available market quote.</p><div class="big-money-note"><strong>Important:</strong> 13F reports show quarter-end shares and market values, not each share's actual purchase price. “Quarter-end → now” is only the price change since the report date, not the investor's true profit. Exact buy prices are shown only where a separate transaction filing discloses them.</div></div>
   <div class="bm-controls"><label for="bmInvestor">Investor / fund</label><select id="bmInvestor"><option value="1067983">Berkshire Hathaway</option><option value="1336528">Pershing Square Capital Management</option><option value="1649339">Scion Asset Management</option><option value="1350694">Bridgewater Associates</option><option value="1423053">Citadel Advisors</option><option value="1167483">Tiger Global Management</option><option value="1037389">Renaissance Technologies</option><option value="1061768">Baupost Group</option><option value="1656456">Appaloosa Management</option><option value="1536411">Duquesne Family Office</option></select><button id="bmLoad" type="button">Load portfolio</button><span id="bmStatus" role="status">Choose an investor to load the latest available public filing.</span></div>
-  <div class="bm-summary" id="bmSummary" hidden><div><span>REPORTING PERIOD</span><strong id="bmPeriod">—</strong></div><div><span>FILED ON</span><strong id="bmFiled">—</strong></div><div><span>REPORTED HOLDINGS</span><strong id="bmCount">—</strong></div><div><span>QUARTER-END VALUE</span><strong id="bmTotal">—</strong></div><div><span>PRIOR PERIOD VALUE</span><strong id="bmPriorTotal">—</strong></div><div><span>VALUE CHANGE Q/Q</span><strong id="bmQuarterChange">—</strong></div><div><span>LIVE-MAPPED VALUE</span><strong id="bmLiveTotal">—</strong></div><div><span>Q-END → NOW CHANGE</span><strong id="bmLiveChange">—</strong></div></div>
-  <div class="bm-table-wrap"><table class="bm-table"><thead><tr><th>#</th><th>Stock</th><th>Ticker</th><th>Shares held</th><th>Shares change Q/Q</th><th>Q-end value</th><th>Current price</th><th>Current value</th><th>Q-end → now</th><th>Portfolio %</th></tr></thead><tbody id="bmRows"><tr><td colspan="10" class="bm-empty">Portfolio data will appear here after loading.</td></tr></tbody></table></div>
+  <div class="bm-summary" id="bmSummary" hidden><div><span>REPORTING PERIOD</span><strong id="bmPeriod">—</strong></div><div><span>FILED ON</span><strong id="bmFiled">—</strong></div><div><span>REPORTED HOLDINGS</span><strong id="bmCount">—</strong></div><div><span>QUARTER-END VALUE</span><strong id="bmTotal">—</strong></div><div><span>PRIOR PERIOD VALUE</span><strong id="bmPriorTotal">—</strong></div><div><span>VALUE CHANGE Q/Q</span><strong id="bmQuarterChange">—</strong></div><div><span>LIVE-MAPPED VALUE</span><strong id="bmLiveTotal">—</strong></div><div><span>Q-END → NOW CHANGE</span><strong id="bmLiveChange">—</strong></div><div><span>ESTIMATED CHANGE %</span><strong id="bmLivePct">—</strong></div><div><span>QUOTE COVERAGE</span><strong id="bmCoverage">—</strong></div></div>
+  <div class="bm-table-wrap"><table class="bm-table"><thead><tr><th>#</th><th>Stock</th><th>Ticker</th><th>Shares held</th><th>Shares change Q/Q</th><th>Q-end value</th><th>Q-end implied price</th><th>Latest IEX price</th><th>Current value</th><th>Est. change $</th><th>Est. change %</th><th>Portfolio %</th></tr></thead><tbody id="bmRows"><tr><td colspan="12" class="bm-empty">Portfolio data will appear here after loading.</td></tr></tbody></table></div>
   <div class="big-money-foot"><span>Sources: SEC EDGAR 13F filings + MarketPulse Alpaca IEX quote feed.</span><span>Some securities may not map to a ticker or have a current quote. Options are not treated as ordinary shares.</span></div>
  </section>
  <div class="section-title" id="markets"><h2>Global market snapshot</h2><span>Live / delayed data · Provider-labelled</span></div>
@@ -286,76 +286,59 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
   <section class="panel" id="heatmap"><div class="panel-head"><h3>Stock market heatmap</h3><span>US equities</span></div><div class="heat-wrap"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>{"exchanges":[],"dataSource":"SPX500","grouping":"sector","blockSize":"market_cap_basic","blockColor":"change","locale":"en","symbolUrl":"","colorTheme":"dark","hasTopBar":false,"isDataSetEnabled":false,"isZoomEnabled":true,"hasSymbolTooltip":true,"isTransparent":false,"width":"100%","height":"100%"}</script></div></div></section>
   <section class="panel"><div class="panel-head"><h3>Forex &amp; commodities</h3><span>Cross-asset view</span></div><div class="news-small"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com
 const bmInvestor=document.getElementById('bmInvestor'),bmLoad=document.getElementById('bmLoad'),bmStatus=document.getElementById('bmStatus'),bmRows=document.getElementById('bmRows'),bmSummary=document.getElementById('bmSummary');
-const bmMoney=n=>{const v=Number(n);if(!Number.isFinite(v))return '—';if(Math.abs(v)>=1e9)return (v<0?'−':'')+'$'+(Math.abs(v)/1e9).toFixed(2)+'B';if(Math.abs(v)>=1e6)return (v<0?'−':'')+'$'+(Math.abs(v)/1e6).toFixed(2)+'M';if(Math.abs(v)>=1e3)return (v<0?'−':'')+'$'+(Math.abs(v)/1e3).toFixed(1)+'K';return (v<0?'−':'')+'$'+Math.abs(v).toFixed(2);};
+const bmMoney=n=>{const v=Number(n);if(!Number.isFinite(v))return '—';const a=Math.abs(v),p=v<0?'−':'';if(a>=1e9)return p+'$'+(a/1e9).toFixed(2)+'B';if(a>=1e6)return p+'$'+(a/1e6).toFixed(2)+'M';if(a>=1e3)return p+'$'+(a/1e3).toFixed(1)+'K';return p+'$'+a.toFixed(2);};
 const bmNum=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
 const bmEsc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bmNorm=s=>String(s||'').toUpperCase().replace(/\b(THE|INCORPORATED|INC|CORPORATION|CORP|COMPANY|CO|LTD|LIMITED|PLC|CLASS|CL A|CL B|CL C)\b/g,'').replace(/[^A-Z0-9]/g,'');
 async function bmReadFiling(cik,acc){
- const path=acc.replace(/-/g,''),base='https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+path+'/';
- const ix=await fetch(base+'index.json');if(!ix.ok)throw new Error('SEC filing index unavailable ('+ix.status+').');
- const index=await ix.json(),items=(index.directory&&index.directory.item)||[];
- const file=items.find(x=>/infotable.*\.xml$/i.test(x.name))||items.find(x=>/information.*table.*\.xml$/i.test(x.name))||items.find(x=>x.name.toLowerCase().endsWith('.xml'));
- if(!file)throw new Error('No machine-readable information table in this filing.');
- const res=await fetch(base+file.name);if(!res.ok)throw new Error('SEC holdings XML unavailable ('+res.status+').');
- const doc=new DOMParser().parseFromString(await res.text(),'application/xml');if(doc.querySelector('parsererror'))throw new Error('SEC XML could not be parsed.');
- const rows=Array.from(doc.getElementsByTagNameNS('*','infoTable')).map(el=>{const get=t=>{const n=el.getElementsByTagNameNS('*',t)[0];return n?n.textContent.trim():'';};return {name:get('nameOfIssuer'),cusip:get('cusip'),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*1000,putCall:get('putCall')};}).filter(x=>x.name&&(x.shares>0||x.value>0));
- const merged=new Map();rows.forEach(x=>{const key=x.cusip+'|'+(x.putCall||'');const p=merged.get(key)||{...x,shares:0,value:0};p.shares+=x.shares;p.value+=x.value;merged.set(key,p);});return Array.from(merged.values());
+ const base='https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+acc.replace(/-/g,'')+'/';
+ const ir=await fetch(base+'index.json');if(!ir.ok)throw new Error('SEC filing index unavailable ('+ir.status+').');
+ const files=((await ir.json()).directory||{}).item||[];
+ const file=files.find(x=>/infotable.*\.xml$/i.test(x.name))||files.find(x=>/information.*table.*\.xml$/i.test(x.name))||files.find(x=>x.name.toLowerCase().endsWith('.xml'));
+ if(!file)throw new Error('No machine-readable holdings table found in this filing.');
+ const xr=await fetch(base+file.name);if(!xr.ok)throw new Error('SEC holdings file unavailable ('+xr.status+').');
+ const doc=new DOMParser().parseFromString(await xr.text(),'application/xml');if(doc.querySelector('parsererror'))throw new Error('SEC holdings XML could not be parsed.');
+ const items=Array.from(doc.getElementsByTagNameNS('*','infoTable')).map(el=>{
+  const get=t=>{const n=el.getElementsByTagNameNS('*',t)[0];return n?n.textContent.trim():'';};
+  return {name:get('nameOfIssuer'),cusip:get('cusip'),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*1000,putCall:get('putCall')};
+ }).filter(x=>x.name&&(x.shares>0||x.value>0));
+ const merged=new Map();items.forEach(x=>{const key=x.cusip+'|'+(x.putCall||'');const v=merged.get(key)||{...x,shares:0,value:0};v.shares+=x.shares;v.value+=x.value;merged.set(key,v);});
+ return Array.from(merged.values());
 }
 async function loadBigMoney(){
- const cik=bmInvestor.value.padStart(10,'0');bmLoad.disabled=true;bmLoad.textContent='Loading…';bmStatus.textContent='Fetching current and prior SEC filings…';bmRows.innerHTML='<tr><td colspan="10" class="bm-empty">Loading portfolio and market quotes…</td></tr>';bmSummary.hidden=true;
+ bmLoad.disabled=true;bmLoad.textContent='Loading…';bmStatus.textContent='Getting SEC holdings and latest IEX quotes…';bmRows.innerHTML='<tr><td colspan="12" class="bm-empty">Loading official filings and prices…</td></tr>';bmSummary.hidden=true;
  try{
-  const sr=await fetch('https://data.sec.gov/submissions/CIK'+cik+'.json');if(!sr.ok)throw new Error('SEC submissions unavailable ('+sr.status+').');
-  const sub=await sr.json(),rec=sub.filings&&sub.filings.recent;if(!rec)throw new Error('No filing history found.');
+  const cik=bmInvestor.value.padStart(10,'0'),sr=await fetch('https://data.sec.gov/submissions/CIK'+cik+'.json');
+  if(!sr.ok)throw new Error('SEC filing history unavailable ('+sr.status+').');
+  const sub=await sr.json(),rec=sub.filings&&sub.filings.recent;if(!rec)throw new Error('SEC returned no filing history for this investor.');
   const filings=[];for(let i=0;i<rec.form.length;i++){if(rec.form[i]==='13F-HR'||rec.form[i]==='13F-HR/A')filings.push({acc:rec.accessionNumber[i],date:rec.filingDate[i],period:rec.reportDate[i],form:rec.form[i]});}
-  if(!filings.length)throw new Error('No 13F holdings report found for this manager.');
+  if(!filings.length)throw new Error('No 13F holdings report found for this investor.');
   const latest=filings[0],prior=filings.find(x=>x.period<latest.period&&x.form==='13F-HR');
   const current=await bmReadFiling(cik,latest.acc),previous=prior?await bmReadFiling(cik,prior.acc):[];
   const priorMap=new Map(previous.map(x=>[x.cusip+'|'+(x.putCall||''),x]));
-  const currentTotal=current.reduce((a,x)=>a+x.value,0),priorTotal=previous.reduce((a,x)=>a+x.value,0);
-  let tickers={};try{const tr=await fetch('https://www.sec.gov/files/company_tickers.json');if(tr.ok){const td=await tr.json();Object.values(td).forEach(v=>{if(v.ticker&&v.title)tickers[bmNorm(v.title)]=v.ticker;});}}catch(e){}
-  const rows=current.map(x=>{const p=priorMap.get(x.cusip+'|'+(x.putCall||''));return {...x,priorShares:p?p.shares:0,priorValue:p?p.value:0,delta:p?x.shares-p.shares:x.shares,ticker:tickers[bmNorm(x.name)]||''};}).sort((a,b)=>b.value-a.value);
-  const quoteRows=rows.filter(x=>x.ticker&&!x.putCall).slice(0,100),symbols=[...new Set(quoteRows.map(x=>x.ticker))];let snapshots={};
-  if(symbols.length){try{const qr=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/?symbols='+encodeURIComponent(symbols.join(',')));if(qr.ok)snapshots=await qr.json();}catch(e){}}
-  let liveTotal=0,liveBase=0,liveCount=0;
-  rows.forEach(x=>{const snap=snapshots[x.ticker],price=snap&&snap.latestTrade&&Number(snap.latestTrade.p);x.currentPrice=Number.isFinite(price)&&price>0?price:null;if(x.currentPrice!==null&&!x.putCall){x.currentValue=x.currentPrice*x.shares;x.change=x.currentValue-x.value;liveTotal+=x.currentValue;liveBase+=x.value;liveCount++;}});
-  const qChange=currentTotal-priorTotal;
-  document.getElementById('bmPeriod').textContent=latest.period||'—';document.getElementById('bmFiled').textContent=latest.date||'—';document.getElementById('bmCount').textContent=bmNum(current.length);document.getElementById('bmTotal').textContent=bmMoney(currentTotal);document.getElementById('bmPriorTotal').textContent=prior?bmMoney(priorTotal):'Not available';
-  const qc=document.getElementById('bmQuarterChange');qc.textContent=prior?bmMoney(qChange):'—';qc.className=prior?(qChange>=0?'bm-up':'bm-down'):'';
-  document.getElementById('bmLiveTotal').textContent=liveCount?bmMoney(liveTotal):'No mapped quotes';const lc=document.getElementById('bmLiveChange');lc.textContent=liveCount?bmMoney(liveTotal-liveBase):'—';lc.className=liveCount?(liveTotal>=liveBase?'bm-up':'bm-down'):'';
+  const total=current.reduce((a,x)=>a+x.value,0),priorTotal=previous.reduce((a,x)=>a+x.value,0);
+  let tickerMap={};
+  try{const tr=await fetch('https://www.sec.gov/files/company_tickers.json');if(tr.ok){const td=await tr.json();Object.values(td).forEach(v=>{if(v.ticker&&v.title)tickerMap[bmNorm(v.title)]=v.ticker;});}}catch(e){}
+  const aliases={'APPLEINC':'AAPL','ALPHABETINC':'GOOGL','MICROSOFTCORP':'MSFT','NVIDIA CORP':'NVDA','NVIDIA CORPORATION':'NVDA','AMAZONCOMINC':'AMZN','METAPLATFORM INC':'META','METAPLATFORM SINC':'META','BERKSHIREHATHAWAYINC':'BRK.B','VISA INC':'V','MASTERCARD INC':'MA','COCACOLACO':'KO','AMERICANEXPRESSCO':'AXP','BANKOFAMERICACORP':'BAC','WELLSFARGOCOMPANY':'WFC','JPMORGANCHASECO':'JPM','ELILILLYCO':'LLY','BROADCOMINC':'AVGO','TESLA INC':'TSLA','TAIWANSEMICONDUCTORSPON':'TSM'};
+  const rows=current.map(x=>{const k=x.cusip+'|'+(x.putCall||''),p=priorMap.get(k);return {...x,priorShares:p?p.shares:0,delta:p?x.shares-p.shares:null,ticker:aliases[bmNorm(x.name)]||tickerMap[bmNorm(x.name)]||''};}).sort((a,b)=>b.value-a.value);
+  const symbols=[...new Set(rows.filter(x=>x.ticker&&!x.putCall).slice(0,100).map(x=>x.ticker))];let snapshots={};
+  if(symbols.length){const qr=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/?symbols='+encodeURIComponent(symbols.join(',')));if(qr.ok)snapshots=await qr.json();}
+  let liveValue=0,baseValue=0,matched=0,quoteTime='';
+  rows.forEach(x=>{const snap=snapshots[x.ticker],trade=snap&&snap.latestTrade,price=trade&&Number(trade.p);x.qEndPrice=x.shares>0?x.value/x.shares:null;x.currentPrice=Number.isFinite(price)&&price>0?price:null;x.quoteTime=trade&&trade.t?trade.t:'';if(x.currentPrice!==null&&!x.putCall){x.currentValue=x.currentPrice*x.shares;x.change=x.currentValue-x.value;x.changePct=x.qEndPrice?(x.currentPrice/x.qEndPrice-1)*100:null;liveValue+=x.currentValue;baseValue+=x.value;matched++;if(x.quoteTime>quoteTime)quoteTime=x.quoteTime;}});
+  const change=liveValue-baseValue,pct=baseValue?change/baseValue*100:null;
+  document.getElementById('bmPeriod').textContent=latest.period||'—';document.getElementById('bmFiled').textContent=latest.date||'—';document.getElementById('bmCount').textContent=bmNum(current.length);document.getElementById('bmTotal').textContent=bmMoney(total);document.getElementById('bmPriorTotal').textContent=prior?bmMoney(priorTotal):'Unavailable';
+  const qc=document.getElementById('bmQuarterChange');qc.textContent=prior?bmMoney(total-priorTotal):'—';qc.className=prior?(total>=priorTotal?'bm-up':'bm-down'):'';
+  document.getElementById('bmLiveTotal').textContent=matched?bmMoney(liveValue):'No quotes matched';const lc=document.getElementById('bmLiveChange');lc.textContent=matched?bmMoney(change):'—';lc.className=matched?(change>=0?'bm-up':'bm-down'):'';
+  const lp=document.getElementById('bmLivePct');lp.textContent=pct===null?'—':(pct>=0?'+':'')+pct.toFixed(2)+'%';lp.className=pct===null?'':pct>=0?'bm-up':'bm-down';
+  document.getElementById('bmCoverage').textContent=matched+' / '+rows.filter(x=>!x.putCall).length;
   bmSummary.hidden=false;
-  bmRows.innerHTML=rows.slice(0,100).map((x,i)=>{const pc=x.priorShares?x.shares-x.priorShares:x.delta,pct=x.value&&currentTotal?x.value/currentTotal*100:0;return '<tr><td>'+(i+1)+'</td><td>'+bmEsc(x.name)+(x.putCall?' · '+bmEsc(x.putCall):'')+'</td><td>'+bmEsc(x.ticker||'—')+'</td><td>'+bmNum(x.shares)+'</td><td class="'+(pc>=0?'bm-up':'bm-down')+'">'+(x.priorShares?(pc>0?'+':'')+bmNum(pc):'New / no prior match')+'</td><td>'+bmMoney(x.value)+'</td><td>'+(x.currentPrice!==null?bmMoney(x.currentPrice):'—')+'</td><td>'+(x.currentValue?bmMoney(x.currentValue):'—')+'</td><td class="'+(x.change>=0?'bm-up':'bm-down')+'">'+(x.change!==undefined?bmMoney(x.change):'—')+'</td><td>'+pct.toFixed(2)+'%</td></tr>';}).join('');
-  bmStatus.textContent='Latest filing: '+latest.period+' · '+latest.date+'. Live quotes matched for '+liveCount+' of '+rows.length+' positions. Quarter-end comparison is not investor profit.';
- }catch(err){bmRows.innerHTML='<tr><td colspan="10" class="bm-empty">'+bmEsc(err.message||err)+'</td></tr>';bmStatus.textContent='Portfolio data could not be loaded; SEC or quote provider may be temporarily unavailable.';}
+  bmRows.innerHTML=rows.slice(0,100).map((x,i)=>{const shareChange=x.delta===null?'—':(x.delta>0?'+':'')+bmNum(x.delta),portPct=total?x.value/total*100:0,chg=x.change===undefined?'—':bmMoney(x.change),chgPct=x.changePct===null||x.changePct===undefined?'—':(x.changePct>=0?'+':'')+x.changePct.toFixed(2)+'%';return '<tr><td>'+(i+1)+'</td><td>'+bmEsc(x.name)+(x.putCall?' · '+bmEsc(x.putCall):'')+'</td><td>'+bmEsc(x.ticker||'—')+'</td><td>'+bmNum(x.shares)+'</td><td class="'+(x.delta===null?'':x.delta>=0?'bm-up':'bm-down')+'">'+shareChange+'</td><td>'+bmMoney(x.value)+'</td><td>'+(x.qEndPrice?bmMoney(x.qEndPrice):'—')+'</td><td>'+(x.currentPrice!==null?bmMoney(x.currentPrice):'—')+'</td><td>'+(x.currentValue?bmMoney(x.currentValue):'—')+'</td><td class="'+(x.change===undefined?'':x.change>=0?'bm-up':'bm-down')+'">'+chg+'</td><td class="'+(x.changePct===undefined||x.changePct===null?'':x.changePct>=0?'bm-up':'bm-down')+'">'+chgPct+'</td><td>'+portPct.toFixed(2)+'%</td></tr>';}).join('');
+  const stamp=quoteTime?new Date(quoteTime).toLocaleString('en-US',{timeZone:'America/New_York'}):'timestamp unavailable';
+  bmStatus.textContent='SEC filing '+latest.period+' (filed '+latest.date+'). IEX latest-trade quotes matched for '+matched+' positions. Latest quote timestamp: '+stamp+' ET. Estimated change compares the same reported share count at quarter-end and latest quote; it is not the fund’s actual realised or total return.';
+ }catch(err){bmRows.innerHTML='<tr><td colspan="12" class="bm-empty">'+bmEsc(err.message||err)+'</td></tr>';bmStatus.textContent='Data request failed: '+(err.message||'Provider unavailable')+'. Try again shortly.';}
  finally{bmLoad.disabled=false;bmLoad.textContent='Load portfolio';}
 }
 bmLoad.addEventListener('click',loadBigMoney);bmInvestor.addEventListener('change',loadBigMoney);
- if(!xml)throw new Error('The latest filing did not expose a machine-readable holdings table.');
-  const xmlRes=await fetch('https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+accessionPath+'/'+xml.name);
-  if(!xmlRes.ok)throw new Error('Could not download the holdings table ('+xmlRes.status+').');
-  const doc=new DOMParser().parseFromString(await xmlRes.text(),'application/xml');
-  if(doc.querySelector('parsererror'))throw new Error('The SEC holdings file could not be parsed.');
-  const entries=Array.from(doc.getElementsByTagNameNS('*','infoTable'));
-  if(!entries.length)throw new Error('No holdings were listed in the latest filing.');
-  const holdings=entries.map(el=>{
-   const get=tag=>{const n=el.getElementsByTagNameNS('*',tag)[0];return n?n.textContent.trim():'';};
-   const shares=Number(get('sshPrnamt')||0),value=Number(get('value')||0)*1000;
-   return {name:get('nameOfIssuer')||'Unknown issuer',cusip:get('cusip'),shares,value,putCall:get('putCall')};
-  }).filter(x=>x.shares>0||x.value>0).sort((a,b)=>b.value-a.value);
-  const total=holdings.reduce((sum,x)=>sum+x.value,0);
-  document.getElementById('bmPeriod').textContent=period;
-  document.getElementById('bmFiled').textContent=filed;
-  document.getElementById('bmCount').textContent=bmNum(holdings.length);
-  document.getElementById('bmTotal').textContent=bmMoney(total);
-  bmSummary.hidden=false;
-  bmRows.innerHTML=holdings.slice(0,100).map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+x.name.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+(x.putCall?' · '+x.putCall:'')+'</td><td>'+x.cusip+'</td><td>'+bmNum(x.shares)+'</td><td>'+bmMoney(x.value)+'</td><td>'+(total?(x.value/total*100).toFixed(2)+'%':'—')+'</td><td>'+(x.shares?bmMoney(x.value/x.shares):'—')+'</td></tr>').join('');
-  bmStatus.textContent='Showing top '+Math.min(100,holdings.length)+' positions from '+(sub.name||'this manager')+' · latest 13F-HR.';
- }catch(err){
-  bmRows.innerHTML='<tr><td colspan="7" class="bm-empty">'+String(err.message||err).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</td></tr>';
-  bmStatus.textContent='Holdings could not be loaded. SEC may temporarily block browser requests or the filing may not contain a standard information table.';
- }finally{bmLoad.disabled=false;bmLoad.textContent='Load holdings';}
-}
-bmLoad.addEventListener('click',loadBigMoney);
-bmInvestor.addEventListener('change',loadBigMoney);
 const symbolInput=document.getElementById('symbolSearch');
 const knownSymbols={RELIANCE:'NSE:RELIANCE',TCS:'NSE:TCS',INFY:'NSE:INFY',HDFCBANK:'NSE:HDFCBANK',ICICIBANK:'NSE:ICICIBANK',SBIN:'NSE:SBIN',ITC:'NSE:ITC',LT:'NSE:LT',BHARTIARTL:'NSE:BHARTIARTL',WIPRO:'NSE:WIPRO',NIFTY:'NSE:NIFTY',BANKNIFTY:'NSE:BANKNIFTY',SENSEX:'BSE:SENSEX',AAPL:'NASDAQ:AAPL',MSFT:'NASDAQ:MSFT',GOOGL:'NASDAQ:GOOGL',GOOG:'NASDAQ:GOOG',NVDA:'NASDAQ:NVDA',AMZN:'NASDAQ:AMZN',META:'NASDAQ:META',TSLA:'NASDAQ:TSLA',BTCUSD:'BITSTAMP:BTCUSD',ETHUSD:'BITSTAMP:ETHUSD',GOLD:'TVC:GOLD',SILVER:'TVC:SILVER',EURUSD:'FX:EURUSD',GBPUSD:'FX:GBPUSD',USDINR:'FX_IDC:USDINR'};
 function openInstrument(raw){const clean=raw.trim().toUpperCase().replace(/[^A-Z0-9._:-]/g,'');if(!clean)return;const symbol=knownSymbols[clean]||clean;window.location.href='./stock.html?symbol='+encodeURIComponent(symbol);}
