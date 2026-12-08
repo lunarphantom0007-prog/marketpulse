@@ -6,6 +6,41 @@ const ORIGIN = "https://lunarphantom0007-prog.github.io";
 const BASE_PATH = "/marketpulse";
 const OLD_ORIGIN = "https://rooke-markets.netlify.app";
 
+const TITLE_OVERRIDES = {
+  "articles/index.html": "US Stock Market Research and Analysis | Rooke Markets",
+  "articles/federal-reserve-interest-rates.html": "Federal Reserve Rates: Effects on US Stocks",
+  "articles/forex-trading-basics-us.html": "Forex Trading for Beginners: Pairs, Pips and Risk",
+  "articles/nvidia-stock-price-moves.html": "Why NVIDIA Stock Moves: Earnings and AI Demand",
+  "articles/sp500-weekly-analysis.html": "S&P 500 Weekly Analysis: Five Signals to Watch",
+  "articles/warren-buffett-latest-13f.html": "Warren Buffett's Latest 13F: What It Reveals",
+  "forex-trading.html": "Forex Trading: Major Currency Pairs and USD",
+  "investors/appaloosa-management.html": "David Tepper Portfolio: Appaloosa 13F Holdings",
+  "investors/baupost-group.html": "Seth Klarman Portfolio: Baupost 13F Holdings",
+  "investors/berkshire-hathaway.html": "Warren Buffett Portfolio: Berkshire 13F Holdings",
+  "investors/bridgewater-associates.html": "Ray Dalio Portfolio: Bridgewater 13F Holdings",
+  "investors/citadel-advisors.html": "Ken Griffin Portfolio: Citadel 13F Holdings",
+  "investors/coatue-management.html": "Philippe Laffont Portfolio: Coatue 13F Holdings",
+  "investors/d-e-shaw.html": "D. E. Shaw Portfolio: 13F Holdings",
+  "investors/duquesne-family-office.html": "Stanley Druckenmiller: Duquesne 13F Portfolio",
+  "investors/elliott-investment-management.html": "Paul Singer Portfolio: Elliott 13F Holdings",
+  "investors/pershing-square.html": "Bill Ackman Portfolio: Pershing Square 13F",
+  "investors/renaissance-technologies.html": "Jim Simons Portfolio: Renaissance 13F Holdings",
+  "investors/scion-asset-management.html": "Michael Burry Portfolio: Scion 13F Holdings",
+  "investors/tiger-global.html": "Chase Coleman Portfolio: Tiger Global 13F",
+  "investors/two-sigma.html": "Two Sigma Portfolio: 13F Holdings",
+  "investors/viking-global.html": "Andreas Halvorsen Portfolio: Viking 13F",
+  "us-markets.html": "US Stock Market Today: S&P 500, Nasdaq and Dow"
+};
+
+const DESCRIPTION_OVERRIDES = {
+  "stock.html": "Explore US stock charts, market quotes, technical indicators and company research for S&P 500, Nasdaq and NYSE-listed shares.",
+  "forex-trading.html": "Major forex pairs, EUR/USD, GBP/USD and USD/JPY charts, US dollar trends, Eastern Time trading hours and beginner guides.",
+  "investors/index.html": "Compare SEC 13F filings from 24 hedge funds and institutions. Review reported stock holdings, quarterly changes and filing dates.",
+  "investors/duquesne-family-office.html": "Review Stanley Druckenmiller's reported Duquesne 13F holdings, filing dates, share counts and quarter-to-quarter changes.",
+  "investors/elliott-investment-management.html": "Review Paul Singer's reported Elliott 13F holdings, filing dates, share counts and quarter-to-quarter changes.",
+  "investors/renaissance-technologies.html": "Review Renaissance Technologies' reported 13F holdings, filing dates, share counts and quarter-to-quarter changes."
+};
+
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     if ([".git", "node_modules", ".github"].includes(entry.name)) return [];
@@ -27,6 +62,12 @@ for (const file of files.filter((name) => name.toLowerCase().endsWith(".html")))
   // Force canonical and social URL tags to the actual GitHub Pages URL.
   html = html.replace(/(<link\s+rel=["']canonical["']\s+href=["'])[^"']*(["'][^>]*>)/i, "$1" + expectedCanonical + "$2");
   html = html.replace(/(<meta\s+property=["']og:url["']\s+content=["'])[^"']*(["'][^>]*>)/i, "$1" + expectedCanonical + "$2");
+  if (TITLE_OVERRIDES[rel]) {
+    html = html.replace(/<title[^>]*>[\\s\\S]*?<\\/title>/i, "<title>" + TITLE_OVERRIDES[rel] + "</title>");
+  }
+  if (DESCRIPTION_OVERRIDES[rel]) {
+    html = html.replace(/(<meta\\s+name=["']description["']\\s+content=["'])[^"']*(["'][^>]*>)/i, "$1" + DESCRIPTION_OVERRIDES[rel] + "$2");
+  }
   // GitHub project sites live below /marketpulse/, so root-relative assets and links need that prefix.
   html = html.replace(/(\b(?:href|src|action|poster)=["'])\/(?!\/|marketpulse\/)/gi, "$1" + BASE_PATH + "/");
   html = html.replace(/url\((["']?)\/(?!\/|marketpulse\/)/gi, "url($1" + BASE_PATH + "/");
