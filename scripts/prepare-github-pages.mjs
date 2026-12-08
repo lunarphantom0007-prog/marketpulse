@@ -68,6 +68,19 @@ for (const file of files.filter((name) => name.toLowerCase().endsWith(".html")))
   if (DESCRIPTION_OVERRIDES[rel]) {
     html = html.replace(/(<meta\s+name=["']description["']\s+content=["'])[^"']*(["'][^>]*>)/i, "$1" + DESCRIPTION_OVERRIDES[rel] + "$2");
   }
+  let titleText = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/&amp;/g, "&").trim();
+  if (titleText && titleText.length > 60) {
+    let compactTitle = titleText.replace(/\s*\|\s*Rooke Markets$/i, "").replace(/\s+Holdings$/i, "");
+    compactTitle = compactTitle.replace(/\s+Investment Management/gi, "").replace(/\s+Family Office/gi, "");
+    if (compactTitle.length > 60) compactTitle = compactTitle.slice(0, 59).replace(/\s+\S*$/, "").trim();
+    html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, "<title>" + compactTitle + "</title>");
+  }
+  let descriptionText = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1];
+  if (descriptionText && descriptionText.length > 160) {
+    let compactDescription = descriptionText.replace(/\s+on Rooke Markets\.?$/i, "");
+    if (compactDescription.length > 160) compactDescription = compactDescription.slice(0, 157).replace(/\s+\S*$/, "").trim() + "...";
+    html = html.replace(/(<meta\s+name=["']description["']\s+content=["'])[^"']*(["'][^>]*>)/i, "$1" + compactDescription + "$2");
+  }
   // GitHub project sites live below /marketpulse/, so root-relative assets and links need that prefix.
   html = html.replace(/(\b(?:href|src|action|poster)=["'])\/(?!\/|marketpulse\/)/gi, "$1" + BASE_PATH + "/");
   html = html.replace(/url\((["']?)\/(?!\/|marketpulse\/)/gi, "url($1" + BASE_PATH + "/");
