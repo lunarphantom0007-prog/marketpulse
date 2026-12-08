@@ -29,6 +29,15 @@ html{background:#080d16;color-scheme:dark}*{box-sizing:border-box}input,button,s
 @media(max-width:1050px){.explorer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.search-wrap{gap:5px}.search-btn{padding:0 9px;font-size:10px}}
 
+
+.india-quotes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+.india-quote-card{min-width:0;overflow:hidden;border:1px solid #293b51;border-radius:9px;background:#0d1725;padding:9px 10px 7px}
+.india-quote-label{font-size:11px;font-weight:800;color:#eaf1fa;padding:2px 2px 7px}
+.india-quote-card .tradingview-widget-container{width:100%;min-height:105px}
+.india-quote-link{display:block;text-align:right;font-size:10px;color:#91baff;text-decoration:none;padding:3px 2px 1px}
+.india-quote-link:hover{color:#45dfb2}
+@media(max-width:520px){.india-quotes-grid{grid-template-columns:1fr}}
+
 .market-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.market-group{min-width:0}.market-group .chart-wrap{min-width:0}@media(max-width:850px){.market-data-grid{grid-template-columns:1fr}}
 .live-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.live-coin{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:13px}.live-coin-top{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.live-coin-price{font:500 19px 'DM Mono',monospace;margin:11px 0 5px}.live-coin-change{font:11px 'DM Mono',monospace}.up{color:var(--green)}.down{color:var(--red)}.feed-status{font-size:10px;color:var(--muted)}.feed-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8492a6;margin-right:6px}.feed-status.connected i{background:var(--green);box-shadow:0 0 8px var(--green)}@media(max-width:700px){.live-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.live-coin-price{font-size:16px}}
 .market-news-link{display:flex;justify-content:flex-end;padding:10px 14px;border-top:1px solid var(--line);font-size:11px;font-weight:800;color:#b7d2f4;text-decoration:none}.market-news-link:hover{color:var(--green)}
@@ -213,15 +222,103 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
  <div class="market-data-grid">
  <section class="panel market-group">
   <div class="panel-head"><h3>India · Indices & Stocks</h3><span>TradingView · Exchange data may be delayed</span></div>
-  <div class="chart-wrap" style="height:390px">
-   <div class="tradingview-widget-container tv-widget">
+  <div class="india-quotes-grid">
+  <div class="india-quote-card">
+   <div class="india-quote-label">SENSEX</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
     <div class="tradingview-widget-container__widget"></div>
-    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-quotes.js" async>{"title":"India Market","width":"100%","height":"100%","locale":"en","showSymbolLogo":true,"isTransparent":false,"colorTheme":"dark","symbolsGroups":[{"name":"India Indices","symbols":[{"name":"BSE:SENSEX","displayName":"SENSEX"},{"name":"NSE:INDIAVIX","displayName":"INDIA VIX"}]},{"name":"India Stocks","symbols":[{"name":"NSE:RELIANCE","displayName":"Reliance Industries"},{"name":"NSE:TCS","displayName":"TCS"},{"name":"NSE:INFY","displayName":"Infosys"},{"name":"NSE:HDFCBANK","displayName":"HDFC Bank"},{"name":"NSE:ICICIBANK","displayName":"ICICI Bank"},{"name":"NSE:SBIN","displayName":"State Bank of India"},{"name":"NSE:BHARTIARTL","displayName":"Bharti Airtel"},{"name":"NSE:ITC","displayName":"ITC"}]}]}</script>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"BSE:SENSEX","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
    </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/BSE-SENSEX/" target="_blank" rel="noopener">Open SENSEX chart ↗</a>
   </div>
-  <div class="market-index-links" style="display:flex;gap:14px;flex-wrap:wrap;padding:0 16px 14px;font-size:11px">
-   <a href="https://www.tradingview.com/symbols/NSE-NIFTY/" target="_blank" rel="noopener" style="color:#8ea0b7">NIFTY 50 chart ↗</a>
-   <a href="https://www.tradingview.com/symbols/NSE-BANKNIFTY/" target="_blank" rel="noopener" style="color:#8ea0b7">NIFTY BANK chart ↗</a>
+  <div class="india-quote-card">
+   <div class="india-quote-label">INDIA VIX</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:INDIAVIX","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-INDIAVIX/" target="_blank" rel="noopener">Open INDIA VIX chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">NIFTY 50</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:NIFTY","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-NIFTY/" target="_blank" rel="noopener">Open NIFTY 50 chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">NIFTY BANK</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:BANKNIFTY","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-BANKNIFTY/" target="_blank" rel="noopener">Open NIFTY BANK chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">Reliance Industries</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:RELIANCE","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-RELIANCE/" target="_blank" rel="noopener">Open Reliance Industries chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">TCS</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:TCS","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-TCS/" target="_blank" rel="noopener">Open TCS chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">Infosys</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:INFY","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-INFY/" target="_blank" rel="noopener">Open Infosys chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">HDFC Bank</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:HDFCBANK","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-HDFCBANK/" target="_blank" rel="noopener">Open HDFC Bank chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">ICICI Bank</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:ICICIBANK","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-ICICIBANK/" target="_blank" rel="noopener">Open ICICI Bank chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">State Bank of India</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:SBIN","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-SBIN/" target="_blank" rel="noopener">Open State Bank of India chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">Bharti Airtel</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:BHARTIARTL","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-BHARTIARTL/" target="_blank" rel="noopener">Open Bharti Airtel chart ↗</a>
+  </div>
+  <div class="india-quote-card">
+   <div class="india-quote-label">ITC</div>
+   <div class="tradingview-widget-container tv-widget" style="height:145px">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js" async>{"symbol":"NSE:ITC","width":"100%","locale":"en","colorTheme":"dark","isTransparent":true}</script>
+   </div>
+   <a class="india-quote-link" href="https://www.tradingview.com/symbols/NSE-ITC/" target="_blank" rel="noopener">Open ITC chart ↗</a>
+  </div>
   </div>
  </section>
  <section class="panel market-group">
