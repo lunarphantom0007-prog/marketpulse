@@ -108,6 +108,10 @@ for (const file of files.filter((name) => name.toLowerCase().endsWith(".html")))
   if (html.includes(OLD_ORIGIN)) throw new Error("Old Netlify hostname remains in " + rel);
   const ogUrls = [...html.matchAll(/<meta\s+property=["']og:url["']\s+content=["']([^"']+)["'][^>]*>/gi)];
   if (ogUrls.some((match) => match[1] !== expected)) throw new Error("Open Graph URL mismatch in " + rel);
+  const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/&amp;/g, "&").trim();
+  const description = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i)?.[1];
+  if (!title || title.length > 60) throw new Error("Title validation failed for " + rel + ": " + (title || "missing"));
+  if (!description || description.length > 160) throw new Error("Meta description validation failed for " + rel + ": " + (description || "missing"));
   if (/\b(?:href|src|action|poster)=["']\/(?!\/|marketpulse\/)/i.test(html)) {
     throw new Error("Unprefixed root-relative URL remains in " + rel);
   }
