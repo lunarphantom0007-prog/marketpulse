@@ -39,6 +39,9 @@ export default {
 
     // Existing Alpaca IEX snapshots endpoint.
     if (url.pathname === "/" ) {
+      if (!env.ALPACA_API_KEY || !env.ALPACA_API_SECRET) {
+        return Response.json({ error: "Market-data credentials are not configured." }, { status: 503, headers: cors });
+      }
       const symbols = (url.searchParams.get("symbols") || "AAPL").toUpperCase();
       if (!/^[A-Z0-9,.-]{1,200}$/.test(symbols)) {
         return Response.json({ error: "Invalid symbols" }, { status: 400, headers: cors });
