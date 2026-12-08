@@ -1,7 +1,7 @@
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const allowedOrigins = new Set(["https://lunarphantom0007-prog.github.io", "https://marketpulse-iwhb.netlify.app"]);
+    const allowedOrigins = new Set(["https://lunarphantom0007-prog.github.io", "https://rooke-markets.netlify.app"]);
     const cors = {
       "Access-Control-Allow-Origin": allowedOrigins.has(origin) ? origin : "null",
       "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -13,7 +13,7 @@ export default {
     if (request.method !== "GET") return Response.json({ error: "Method not allowed" }, { status: 405, headers: cors });
 
     const url = new URL(request.url);
-    const secHeaders = { "User-Agent": env.SEC_USER_AGENT || "MarketPulse/1.0", "Accept-Encoding": "gzip, deflate" };
+    const secHeaders = { "User-Agent": env.SEC_USER_AGENT || "RookeMarkets/1.0", "Accept-Encoding": "gzip, deflate" };
 
     // SEC submissions API: data.sec.gov blocks browser CORS, so requests are proxied server-side.
     if (url.pathname.startsWith("/sec/submissions/")) {
