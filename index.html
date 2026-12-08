@@ -125,6 +125,26 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
 .bm-table td:nth-child(3){color:#91a6bf;font-family:monospace}
 .bm-empty{text-align:center!important;color:#a9b8cb!important;padding:24px!important}
 @media(max-width:700px){.bm-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-controls select{width:100%;min-width:0}.bm-controls button{width:100%}}
+
+.bm-controls{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin-top:18px}
+.bm-controls label{display:block;width:100%;font-size:10px;font-weight:800;letter-spacing:.8px;color:#9eb2ca;text-transform:uppercase}
+.bm-controls select{min-width:260px;max-width:100%;padding:11px 13px;border:1px solid #3a526e;border-radius:8px;background:#0b1522;color:#f2f6fc;font:inherit;font-size:12px}
+.bm-controls button{padding:11px 16px;border:1px solid #45dfb2;border-radius:8px;background:#123b37;color:#9af2d7;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+#bmStatus{flex-basis:100%;font-size:11px;color:#a9b8cb;min-height:16px}
+.bm-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+.bm-summary>div{padding:12px;border:1px solid #2d435c;border-radius:8px;background:#0e1a29;min-width:0}
+.bm-summary span{display:block;font-size:9px;letter-spacing:.8px;color:#8fa4bd;font-weight:800;margin-bottom:7px}
+.bm-summary strong{font-size:13px;color:#f2f6fc;overflow-wrap:anywhere}
+.bm-table-wrap{width:100%;overflow:auto;border:1px solid #2d435c;border-radius:9px;margin-top:14px}
+.bm-table{width:100%;border-collapse:collapse;min-width:1150px;background:#0c1725;font-size:11px}
+.bm-table th{position:sticky;top:0;background:#17263a;color:#aebfd3;text-align:right;padding:12px 10px;white-space:nowrap;font-size:9px;letter-spacing:.45px}
+.bm-table th:nth-child(2),.bm-table td:nth-child(2),.bm-table th:nth-child(3),.bm-table td:nth-child(3){text-align:left}
+.bm-table td{padding:11px 10px;border-top:1px solid #22364c;color:#d9e3ef;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bm-table td:nth-child(2){font-weight:750;color:#f4f7fc;white-space:normal;min-width:175px}
+.bm-table td:nth-child(3){color:#91baff;font-family:monospace}
+.bm-empty{text-align:center!important;color:#a9b8cb!important;padding:24px!important}
+.bm-up{color:#45dfb2!important}.bm-down{color:#ff8793!important}
+@media(max-width:700px){.bm-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-controls select{width:100%;min-width:0}.bm-controls button{width:100%}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"MarketPulse","url":"https://lunarphantom0007-prog.github.io/marketpulse/","description":"Indian and global market overview with stock charts, indices, forex, crypto, commodities and financial news."}</script>
 </head>
@@ -155,43 +175,13 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
 </aside>
 <main class="main" id="overview">
  <div class="heading"><div><div class="eyebrow">GLOBAL FINANCIAL TERMINAL</div><h1>Market overview</h1><div class="sub">Your world, in market context.</div></div><div class="date">MARKETPULSE · GLOBAL EDITION</div></div>
-<div class="section-title" id="big-money"><h2>Big Money Moves</h2><span>Reported institutional portfolios · SEC 13F</span></div>
+<div class="section-title" id="big-money"><h2>Big Money Moves</h2><span>Institutional portfolios · reported changes · current quotes</span></div>
  <section class="big-money-intro" aria-label="Institutional investor holdings dashboard">
-  <div class="big-money-lead">
-   <h2>Track what major investors are holding</h2>
-   <p>Choose an investor to see their latest publicly reported US stock portfolio, ranked by reported position value.</p>
-   <div class="big-money-note"><strong>Read this correctly:</strong> US 13F filings are quarterly snapshots, not live trades. They show reported shares and quarter-end value, not exact purchase dates or today's market prices. “Implied value/share” is the reported position value divided by shares, not the investor's buy price.</div>
-  </div>
-  <div class="bm-controls">
-   <label for="bmInvestor">Investor / fund</label>
-   <select id="bmInvestor">
-    <option value="1067983">Berkshire Hathaway</option>
-    <option value="1336528">Pershing Square Capital Management</option>
-    <option value="1649339">Scion Asset Management</option>
-    <option value="1350694">Bridgewater Associates</option>
-    <option value="1423053">Citadel Advisors</option>
-    <option value="1167483">Tiger Global Management</option>
-    <option value="1037389">Renaissance Technologies</option>
-    <option value="1061768">Baupost Group</option>
-    <option value="1656456">Appaloosa Management</option>
-    <option value="1536411">Duquesne Family Office</option>
-   </select>
-   <button id="bmLoad" type="button">Load holdings</button>
-   <span id="bmStatus" role="status">Select an investor to load its latest SEC filing.</span>
-  </div>
-  <div class="bm-summary" id="bmSummary" hidden>
-   <div><span>REPORTING PERIOD</span><strong id="bmPeriod">—</strong></div>
-   <div><span>FILED ON</span><strong id="bmFiled">—</strong></div>
-   <div><span>POSITIONS FOUND</span><strong id="bmCount">—</strong></div>
-   <div><span>REPORTED PORTFOLIO VALUE</span><strong id="bmTotal">—</strong></div>
-  </div>
-  <div class="bm-table-wrap">
-   <table class="bm-table">
-    <thead><tr><th>#</th><th>Stock / issuer</th><th>CUSIP</th><th>Shares held</th><th>Reported value</th><th>Portfolio share</th><th>Implied value / share</th></tr></thead>
-    <tbody id="bmRows"><tr><td colspan="7" class="bm-empty">Holdings will appear here after loading an investor.</td></tr></tbody>
-   </table>
-  </div>
-  <div class="big-money-foot"><span>Source: SEC EDGAR Form 13F filings. Values are reported in USD and may be rounded.</span><span>Exact trade dates and current ownership are not disclosed by 13F.</span></div>
+  <div class="big-money-lead"><h2>What major investors own — and how those holdings have moved</h2><p>Compare the latest reported holdings with the prior quarter, then mark the reported shares against the latest available market quote.</p><div class="big-money-note"><strong>Important:</strong> 13F reports show quarter-end shares and market values, not each share's actual purchase price. “Quarter-end → now” is only the price change since the report date, not the investor's true profit. Exact buy prices are shown only where a separate transaction filing discloses them.</div></div>
+  <div class="bm-controls"><label for="bmInvestor">Investor / fund</label><select id="bmInvestor"><option value="1067983">Berkshire Hathaway</option><option value="1336528">Pershing Square Capital Management</option><option value="1649339">Scion Asset Management</option><option value="1350694">Bridgewater Associates</option><option value="1423053">Citadel Advisors</option><option value="1167483">Tiger Global Management</option><option value="1037389">Renaissance Technologies</option><option value="1061768">Baupost Group</option><option value="1656456">Appaloosa Management</option><option value="1536411">Duquesne Family Office</option></select><button id="bmLoad" type="button">Load portfolio</button><span id="bmStatus" role="status">Choose an investor to load the latest available public filing.</span></div>
+  <div class="bm-summary" id="bmSummary" hidden><div><span>REPORTING PERIOD</span><strong id="bmPeriod">—</strong></div><div><span>FILED ON</span><strong id="bmFiled">—</strong></div><div><span>REPORTED HOLDINGS</span><strong id="bmCount">—</strong></div><div><span>QUARTER-END VALUE</span><strong id="bmTotal">—</strong></div><div><span>PRIOR PERIOD VALUE</span><strong id="bmPriorTotal">—</strong></div><div><span>VALUE CHANGE Q/Q</span><strong id="bmQuarterChange">—</strong></div><div><span>LIVE-MAPPED VALUE</span><strong id="bmLiveTotal">—</strong></div><div><span>Q-END → NOW CHANGE</span><strong id="bmLiveChange">—</strong></div></div>
+  <div class="bm-table-wrap"><table class="bm-table"><thead><tr><th>#</th><th>Stock</th><th>Ticker</th><th>Shares held</th><th>Shares change Q/Q</th><th>Q-end value</th><th>Current price</th><th>Current value</th><th>Q-end → now</th><th>Portfolio %</th></tr></thead><tbody id="bmRows"><tr><td colspan="10" class="bm-empty">Portfolio data will appear here after loading.</td></tr></tbody></table></div>
+  <div class="big-money-foot"><span>Sources: SEC EDGAR 13F filings + MarketPulse Alpaca IEX quote feed.</span><span>Some securities may not map to a ticker or have a current quote. Options are not treated as ordinary shares.</span></div>
  </section>
  <div class="section-title" id="markets"><h2>Global market snapshot</h2><span>Live / delayed data · Provider-labelled</span></div>
  <div class="grid4">
@@ -294,53 +284,52 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
  </div>
  <div class="bottom-grid">
   <section class="panel" id="heatmap"><div class="panel-head"><h3>Stock market heatmap</h3><span>US equities</span></div><div class="heat-wrap"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>{"exchanges":[],"dataSource":"SPX500","grouping":"sector","blockSize":"market_cap_basic","blockColor":"change","locale":"en","symbolUrl":"","colorTheme":"dark","hasTopBar":false,"isDataSetEnabled":false,"isZoomEnabled":true,"hasSymbolTooltip":true,"isTransparent":false,"width":"100%","height":"100%"}</script></div></div></section>
-  <section class="panel"><div class="panel-head"><h3>Forex &amp; commodities</h3><span>Cross-asset view</span></div><div class="news-small"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>{"colorTheme":"dark","dateRange":"12M","showChart":true,"locale":"en","width":"100%","height":"100%","isTransparent":false,"showSymbolLogo":true,"tabs":[{"title":"Forex","symbols":[{"s":"FX:EURUSD","d":"EUR / USD"},{"s":"FX:GBPUSD","d":"GBP / USD"},{"s":"FX:USDJPY","d":"USD / JPY"}]},{"title":"Commodities","symbols":[{"s":"TVC:GOLD","d":"Gold"},{"s":"TVC:SILVER","d":"Silver"},{"s":"NYMEX:CL1!","d":"Crude Oil"}]},{"title":"Crypto","symbols":[{"s":"BITSTAMP:BTCUSD","d":"Bitcoin"},{"s":"BITSTAMP:ETHUSD","d":"Ethereum"}]}]}</script></div></div></section>
- </div>
-  <section class="seo-content" aria-labelledby="market-guide-title">
-  <div class="eyebrow">MARKETPULSE MARKET GUIDE</div>
-  <h2 id="market-guide-title">Indian and global financial markets, in one view</h2>
-  <p>MarketPulse brings market information and research tools together for people following the Indian stock market and major international assets. Explore NIFTY 50, NIFTY Bank, Sensex and selected NSE shares, alongside US-listed companies, currency pairs, cryptocurrencies and precious metals.</p>
-  <div class="seo-topics">
-   <div><h3>India stock market</h3><p>Explore NIFTY 50 and Bank NIFTY charts, Sensex context, and selected Indian shares including Reliance Industries, TCS, Infosys and HDFC Bank.</p></div>
-   <div><h3>Global stocks and indices</h3><p>Follow selected US stocks such as Apple, Alphabet and NVIDIA, with market charts and instrument research where provider data is available.</p></div>
-   <div><h3>Forex, crypto and commodities</h3><p>Review EUR/USD, GBP/USD and USD/INR currency pairs, Bitcoin and Ethereum, plus gold and silver market data.</p></div>
-   <div><h3>Charts, market news and events</h3><p>Use interactive stock charts, market heatmaps, market movers, an economic calendar and financial news to explore market activity.</p></div>
-  </div>
-  <p class="seo-disclaimer">Quotes and embedded charts are supplied by third-party providers and may be delayed or unavailable for some exchanges and instruments. MarketPulse is an independent information interface, not a broker or investment adviser.</p>
- </section>
- <div class="footer"><span>© 2026 MarketPulse · Independent market information interface</span><span>Data by <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView</a> · Not investment advice</span></div>
-</main>
-</div>
-</div>
-<script>
-
-
-const bmInvestor=document.getElementById('bmInvestor');
-const bmLoad=document.getElementById('bmLoad');
-const bmStatus=document.getElementById('bmStatus');
-const bmRows=document.getElementById('bmRows');
-const bmSummary=document.getElementById('bmSummary');
-const bmMoney=n=>{const v=Number(n);if(!Number.isFinite(v))return '—';if(v>=1e9)return '$'+(v/1e9).toFixed(2)+'B';if(v>=1e6)return '$'+(v/1e6).toFixed(2)+'M';if(v>=1e3)return '$'+(v/1e3).toFixed(1)+'K';return '$'+v.toFixed(2);};
+  <section class="panel"><div class="panel-head"><h3>Forex &amp; commodities</h3><span>Cross-asset view</span></div><div class="news-small"><div class="tradingview-widget-container tv-widget"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com
+const bmInvestor=document.getElementById('bmInvestor'),bmLoad=document.getElementById('bmLoad'),bmStatus=document.getElementById('bmStatus'),bmRows=document.getElementById('bmRows'),bmSummary=document.getElementById('bmSummary');
+const bmMoney=n=>{const v=Number(n);if(!Number.isFinite(v))return '—';if(Math.abs(v)>=1e9)return (v<0?'−':'')+'$'+(Math.abs(v)/1e9).toFixed(2)+'B';if(Math.abs(v)>=1e6)return (v<0?'−':'')+'$'+(Math.abs(v)/1e6).toFixed(2)+'M';if(Math.abs(v)>=1e3)return (v<0?'−':'')+'$'+(Math.abs(v)/1e3).toFixed(1)+'K';return (v<0?'−':'')+'$'+Math.abs(v).toFixed(2);};
 const bmNum=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
+const bmEsc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bmNorm=s=>String(s||'').toUpperCase().replace(/\b(THE|INCORPORATED|INC|CORPORATION|CORP|COMPANY|CO|LTD|LIMITED|PLC|CLASS|CL A|CL B|CL C)\b/g,'').replace(/[^A-Z0-9]/g,'');
+async function bmReadFiling(cik,acc){
+ const path=acc.replace(/-/g,''),base='https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+path+'/';
+ const ix=await fetch(base+'index.json');if(!ix.ok)throw new Error('SEC filing index unavailable ('+ix.status+').');
+ const index=await ix.json(),items=(index.directory&&index.directory.item)||[];
+ const file=items.find(x=>/infotable.*\.xml$/i.test(x.name))||items.find(x=>/information.*table.*\.xml$/i.test(x.name))||items.find(x=>x.name.toLowerCase().endsWith('.xml'));
+ if(!file)throw new Error('No machine-readable information table in this filing.');
+ const res=await fetch(base+file.name);if(!res.ok)throw new Error('SEC holdings XML unavailable ('+res.status+').');
+ const doc=new DOMParser().parseFromString(await res.text(),'application/xml');if(doc.querySelector('parsererror'))throw new Error('SEC XML could not be parsed.');
+ const rows=Array.from(doc.getElementsByTagNameNS('*','infoTable')).map(el=>{const get=t=>{const n=el.getElementsByTagNameNS('*',t)[0];return n?n.textContent.trim():'';};return {name:get('nameOfIssuer'),cusip:get('cusip'),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*1000,putCall:get('putCall')};}).filter(x=>x.name&&(x.shares>0||x.value>0));
+ const merged=new Map();rows.forEach(x=>{const key=x.cusip+'|'+(x.putCall||'');const p=merged.get(key)||{...x,shares:0,value:0};p.shares+=x.shares;p.value+=x.value;merged.set(key,p);});return Array.from(merged.values());
+}
 async function loadBigMoney(){
- const cik=bmInvestor.value.padStart(10,'0');
- bmLoad.disabled=true;bmLoad.textContent='Loading…';bmStatus.textContent='Checking SEC filings…';
- bmRows.innerHTML='<tr><td colspan="7" class="bm-empty">Fetching latest public filing…</td></tr>';bmSummary.hidden=true;
+ const cik=bmInvestor.value.padStart(10,'0');bmLoad.disabled=true;bmLoad.textContent='Loading…';bmStatus.textContent='Fetching current and prior SEC filings…';bmRows.innerHTML='<tr><td colspan="10" class="bm-empty">Loading portfolio and market quotes…</td></tr>';bmSummary.hidden=true;
  try{
-  const subRes=await fetch('https://data.sec.gov/submissions/CIK'+cik+'.json');
-  if(!subRes.ok)throw new Error('SEC submissions are temporarily unavailable ('+subRes.status+').');
-  const sub=await subRes.json();const rec=sub.filings&&sub.filings.recent;
-  if(!rec)throw new Error('No filing history was returned for this manager.');
-  let chosen=-1;
-  for(let i=0;i<rec.form.length;i++){if(rec.form[i]==='13F-HR'){chosen=i;break;}}
-  if(chosen<0)for(let i=0;i<rec.form.length;i++){if(rec.form[i]==='13F-HR/A'){chosen=i;break;}}
-  if(chosen<0)throw new Error('No 13F holdings report found for this manager.');
-  const accession=rec.accessionNumber[chosen], accessionPath=accession.replace(/-/g,''), filed=rec.filingDate[chosen], period=rec.reportDate[chosen]||'Not stated';
-  const indexUrl='https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+accessionPath+'/index.json';
-  const indexRes=await fetch(indexUrl);if(!indexRes.ok)throw new Error('Could not open the SEC filing index ('+indexRes.status+').');
-  const index=await indexRes.json();const items=(index.directory&&index.directory.item)||[];
-  const xml=items.find(x=>x.name.toLowerCase().includes('infotable')&&x.name.toLowerCase().endsWith('.xml'))||items.find(x=>x.name.toLowerCase().includes('information')&&x.name.toLowerCase().endsWith('.xml'))||items.find(x=>x.name.toLowerCase().endsWith('.xml'));
-  if(!xml)throw new Error('The latest filing did not expose a machine-readable holdings table.');
+  const sr=await fetch('https://data.sec.gov/submissions/CIK'+cik+'.json');if(!sr.ok)throw new Error('SEC submissions unavailable ('+sr.status+').');
+  const sub=await sr.json(),rec=sub.filings&&sub.filings.recent;if(!rec)throw new Error('No filing history found.');
+  const filings=[];for(let i=0;i<rec.form.length;i++){if(rec.form[i]==='13F-HR'||rec.form[i]==='13F-HR/A')filings.push({acc:rec.accessionNumber[i],date:rec.filingDate[i],period:rec.reportDate[i],form:rec.form[i]});}
+  if(!filings.length)throw new Error('No 13F holdings report found for this manager.');
+  const latest=filings[0],prior=filings.find(x=>x.period<latest.period&&x.form==='13F-HR');
+  const current=await bmReadFiling(cik,latest.acc),previous=prior?await bmReadFiling(cik,prior.acc):[];
+  const priorMap=new Map(previous.map(x=>[x.cusip+'|'+(x.putCall||''),x]));
+  const currentTotal=current.reduce((a,x)=>a+x.value,0),priorTotal=previous.reduce((a,x)=>a+x.value,0);
+  let tickers={};try{const tr=await fetch('https://www.sec.gov/files/company_tickers.json');if(tr.ok){const td=await tr.json();Object.values(td).forEach(v=>{if(v.ticker&&v.title)tickers[bmNorm(v.title)]=v.ticker;});}}catch(e){}
+  const rows=current.map(x=>{const p=priorMap.get(x.cusip+'|'+(x.putCall||''));return {...x,priorShares:p?p.shares:0,priorValue:p?p.value:0,delta:p?x.shares-p.shares:x.shares,ticker:tickers[bmNorm(x.name)]||''};}).sort((a,b)=>b.value-a.value);
+  const quoteRows=rows.filter(x=>x.ticker&&!x.putCall).slice(0,100),symbols=[...new Set(quoteRows.map(x=>x.ticker))];let snapshots={};
+  if(symbols.length){try{const qr=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/?symbols='+encodeURIComponent(symbols.join(',')));if(qr.ok)snapshots=await qr.json();}catch(e){}}
+  let liveTotal=0,liveBase=0,liveCount=0;
+  rows.forEach(x=>{const snap=snapshots[x.ticker],price=snap&&snap.latestTrade&&Number(snap.latestTrade.p);x.currentPrice=Number.isFinite(price)&&price>0?price:null;if(x.currentPrice!==null&&!x.putCall){x.currentValue=x.currentPrice*x.shares;x.change=x.currentValue-x.value;liveTotal+=x.currentValue;liveBase+=x.value;liveCount++;}});
+  const qChange=currentTotal-priorTotal;
+  document.getElementById('bmPeriod').textContent=latest.period||'—';document.getElementById('bmFiled').textContent=latest.date||'—';document.getElementById('bmCount').textContent=bmNum(current.length);document.getElementById('bmTotal').textContent=bmMoney(currentTotal);document.getElementById('bmPriorTotal').textContent=prior?bmMoney(priorTotal):'Not available';
+  const qc=document.getElementById('bmQuarterChange');qc.textContent=prior?bmMoney(qChange):'—';qc.className=prior?(qChange>=0?'bm-up':'bm-down'):'';
+  document.getElementById('bmLiveTotal').textContent=liveCount?bmMoney(liveTotal):'No mapped quotes';const lc=document.getElementById('bmLiveChange');lc.textContent=liveCount?bmMoney(liveTotal-liveBase):'—';lc.className=liveCount?(liveTotal>=liveBase?'bm-up':'bm-down'):'';
+  bmSummary.hidden=false;
+  bmRows.innerHTML=rows.slice(0,100).map((x,i)=>{const pc=x.priorShares?x.shares-x.priorShares:x.delta,pct=x.value&&currentTotal?x.value/currentTotal*100:0;return '<tr><td>'+(i+1)+'</td><td>'+bmEsc(x.name)+(x.putCall?' · '+bmEsc(x.putCall):'')+'</td><td>'+bmEsc(x.ticker||'—')+'</td><td>'+bmNum(x.shares)+'</td><td class="'+(pc>=0?'bm-up':'bm-down')+'">'+(x.priorShares?(pc>0?'+':'')+bmNum(pc):'New / no prior match')+'</td><td>'+bmMoney(x.value)+'</td><td>'+(x.currentPrice!==null?bmMoney(x.currentPrice):'—')+'</td><td>'+(x.currentValue?bmMoney(x.currentValue):'—')+'</td><td class="'+(x.change>=0?'bm-up':'bm-down')+'">'+(x.change!==undefined?bmMoney(x.change):'—')+'</td><td>'+pct.toFixed(2)+'%</td></tr>';}).join('');
+  bmStatus.textContent='Latest filing: '+latest.period+' · '+latest.date+'. Live quotes matched for '+liveCount+' of '+rows.length+' positions. Quarter-end comparison is not investor profit.';
+ }catch(err){bmRows.innerHTML='<tr><td colspan="10" class="bm-empty">'+bmEsc(err.message||err)+'</td></tr>';bmStatus.textContent='Portfolio data could not be loaded; SEC or quote provider may be temporarily unavailable.';}
+ finally{bmLoad.disabled=false;bmLoad.textContent='Load portfolio';}
+}
+bmLoad.addEventListener('click',loadBigMoney);bmInvestor.addEventListener('change',loadBigMoney);
+ if(!xml)throw new Error('The latest filing did not expose a machine-readable holdings table.');
   const xmlRes=await fetch('https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+accessionPath+'/'+xml.name);
   if(!xmlRes.ok)throw new Error('Could not download the holdings table ('+xmlRes.status+').');
   const doc=new DOMParser().parseFromString(await xmlRes.text(),'application/xml');
