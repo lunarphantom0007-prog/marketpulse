@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d16">
 <meta name="description" content="Research US and global stocks with interactive price charts, technical indicators, company information and financial news. Explore S&P 500, Nasdaq-listed stocks, NYSE shares and Indian equities on Rooke Markets.">
-<meta name="keywords" content="US stocks, stock price, stock chart, S&P 500 stocks, Nasdaq stocks, NYSE stocks, US stock analysis, stock market today, technical analysis, company financials, NSE stocks, BSE stocks, Nifty, Sensex, forex, Bitcoin, gold, Rooke Markets">
+<meta name="keywords" content="US stocks, stock price, stock chart, S&P 500 stocks, Nasdaq stocks, NYSE stocks, US stock analysis, stock market today, technical analysis, company financials, NSE stocks, BSE stocks, Nifty, Sensex, forex trading, forex charts, major currency pairs, EUR USD live chart, GBP USD chart, USD JPY chart, AUD USD, USD CAD, US dollar, Bitcoin, gold, Rooke Markets">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://rooke-markets.netlify.app/stock.html">
 <meta property="og:type" content="article">
@@ -84,7 +84,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   'NIFTY':'NSE:NIFTY','NIFTY50':'NSE:NIFTY','BANKNIFTY':'NSE:BANKNIFTY','SENSEX':'BSE:SENSEX',
   'RELIANCE':'NSE:RELIANCE','TCS':'NSE:TCS','INFY':'NSE:INFY','HDFCBANK':'NSE:HDFCBANK','ICICIBANK':'NSE:ICICIBANK','SBIN':'NSE:SBIN','ITC':'NSE:ITC','LT':'NSE:LT','BHARTIARTL':'NSE:BHARTIARTL','WIPRO':'NSE:WIPRO',
   'AAPL':'NASDAQ:AAPL','MSFT':'NASDAQ:MSFT','GOOGL':'NASDAQ:GOOGL','GOOG':'NASDAQ:GOOG','NVDA':'NASDAQ:NVDA','AMZN':'NASDAQ:AMZN','META':'NASDAQ:META','TSLA':'NASDAQ:TSLA',
-  'BTCUSD':'BITSTAMP:BTCUSD','ETHUSD':'BITSTAMP:ETHUSD','GOLD':'TVC:GOLD','SILVER':'TVC:SILVER','EURUSD':'FX:EURUSD','GBPUSD':'FX:GBPUSD','USDINR':'FX_IDC:USDINR'
+  'BTCUSD':'BITSTAMP:BTCUSD','ETHUSD':'BITSTAMP:ETHUSD','GOLD':'TVC:GOLD','SILVER':'TVC:SILVER','EURUSD':'FX:EURUSD','GBPUSD':'FX:GBPUSD','USDJPY':'FX:USDJPY','AUDUSD':'FX:AUDUSD','USDCAD':'FX:USDCAD','USDCHF':'FX:USDCHF','NZDUSD':'FX:NZDUSD','USDINR':'FX_IDC:USDINR'
  };
  const params=new URLSearchParams(location.search);
  const raw=(params.get('symbol')||'NSE:NIFTY').trim().toUpperCase();
@@ -95,7 +95,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   'NSE:NIFTY':'NIFTY 50','NSE:BANKNIFTY':'NIFTY BANK','BSE:SENSEX':'BSE SENSEX',
   'NSE:RELIANCE':'Reliance Industries','NSE:TCS':'Tata Consultancy Services','NSE:INFY':'Infosys','NSE:HDFCBANK':'HDFC Bank','NSE:ICICIBANK':'ICICI Bank','NSE:SBIN':'State Bank of India','NSE:ITC':'ITC Limited','NSE:LT':'Larsen & Toubro','NSE:BHARTIARTL':'Bharti Airtel','NSE:WIPRO':'Wipro',
   'NASDAQ:AAPL':'Apple Inc.','NASDAQ:MSFT':'Microsoft Corporation','NASDAQ:GOOGL':'Alphabet Inc.','NASDAQ:GOOG':'Alphabet Inc.','NASDAQ:NVDA':'NVIDIA Corporation','NASDAQ:AMZN':'Amazon.com Inc.','NASDAQ:META':'Meta Platforms Inc.','NASDAQ:TSLA':'Tesla Inc.',
-  'BITSTAMP:BTCUSD':'Bitcoin / US Dollar','BITSTAMP:ETHUSD':'Ethereum / US Dollar','TVC:GOLD':'Gold','TVC:SILVER':'Silver','FX:EURUSD':'Euro / US Dollar','FX:GBPUSD':'British Pound / US Dollar','FX_IDC:USDINR':'US Dollar / Indian Rupee'
+  'BITSTAMP:BTCUSD':'Bitcoin / US Dollar','BITSTAMP:ETHUSD':'Ethereum / US Dollar','TVC:GOLD':'Gold','TVC:SILVER':'Silver','FX:EURUSD':'Euro / US Dollar','FX:GBPUSD':'British Pound / US Dollar','FX:USDJPY':'US Dollar / Japanese Yen','FX:AUDUSD':'Australian Dollar / US Dollar','FX:USDCAD':'US Dollar / Canadian Dollar','FX:USDCHF':'US Dollar / Swiss Franc','FX:NZDUSD':'New Zealand Dollar / US Dollar','FX_IDC:USDINR':'US Dollar / Indian Rupee'
  };
  const descriptions={
   'NSE:NIFTY':'A broad benchmark index tracking major companies listed on the National Stock Exchange of India.',
@@ -124,6 +124,11 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   'TVC:GOLD':'Gold is a precious metal traded globally and used as an investment asset and commodity.',
   'TVC:SILVER':'Silver is a precious metal traded globally and used in investment and industrial applications.',
   'FX:EURUSD':'The EUR/USD currency pair represents the exchange rate between the euro and the US dollar.',
+  'FX:USDJPY':'The US dollar and Japanese yen exchange rate, a major currency pair followed in global foreign exchange markets.',
+  'FX:AUDUSD':'The Australian dollar and US dollar exchange rate, a major currency pair influenced by global risk and commodity conditions.',
+  'FX:USDCAD':'The US dollar and Canadian dollar exchange rate, a major currency pair watched alongside North American economic data and energy markets.',
+  'FX:USDCHF':'The US dollar and Swiss franc exchange rate, a major currency pair in the global foreign exchange market.',
+  'FX:NZDUSD':'The New Zealand dollar and US dollar exchange rate, a major currency pair in the foreign exchange market.',
   'FX:GBPUSD':'The GBP/USD currency pair represents the exchange rate between the British pound and the US dollar.',
   'FX_IDC:USDINR':'The USD/INR currency pair represents the exchange rate between the US dollar and the Indian rupee.'
  };
@@ -209,6 +214,6 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
  widget('newsWidget','timeline',{feedMode:'symbol',symbol:symbol,displayMode:'regular',colorTheme:'dark',isTransparent:false,locale:'en',width:'100%',height:580},'news-frame');
 })();
 </script>
-<footer style="padding:20px 16px;border-top:1px solid #293b51;font:12px/2 system-ui;color:#b5c4d7"><a href="./about.html">About</a> · <a href="./contact.html">Contact</a> · <a href="./privacy-policy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./editorial-policy.html">Editorial policy</a> · <a href="./methodology.html">Methodology</a> · <a href="./disclaimer.html">Disclaimer</a> · <a href="./articles/">Research</a></footer>
+<footer style="padding:20px 16px;border-top:1px solid #293b51;font:12px/2 system-ui;color:#b5c4d7"><a href="./about.html">About</a> · <a href="./contact.html">Contact</a> · <a href="./privacy-policy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./editorial-policy.html">Editorial policy</a> · <a href="./methodology.html">Methodology</a> · <a href="./disclaimer.html">Disclaimer</a> · <a href="./articles/">Research</a> · <a href="./forex-trading.html">Forex trading &amp; currency charts</a></footer>
 </body>
 </html>
