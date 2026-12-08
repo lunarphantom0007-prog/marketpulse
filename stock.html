@@ -89,7 +89,7 @@ a{color:#9bc4ff}.shell{max-width:1500px;margin:auto;padding:0 26px}.top{height:6
   'BTCUSD':'BITSTAMP:BTCUSD','ETHUSD':'BITSTAMP:ETHUSD','GOLD':'TVC:GOLD','SILVER':'TVC:SILVER','EURUSD':'FX:EURUSD','GBPUSD':'FX:GBPUSD','USDJPY':'FX:USDJPY','AUDUSD':'FX:AUDUSD','USDCAD':'FX:USDCAD','USDCHF':'FX:USDCHF','NZDUSD':'FX:NZDUSD','USDINR':'FX_IDC:USDINR'
  };
  const params=new URLSearchParams(location.search);
- const raw=(params.get('symbol')||'NSE:NIFTY').trim().toUpperCase();
+ const raw=(params.get('symbol')||'NASDAQ:AAPL').trim().toUpperCase();
  const symbol=known[raw]||raw;
  if(!/^[A-Z0-9_.!:-]{1,45}$/.test(symbol)){document.getElementById('instrumentName').textContent='Invalid instrument';return;}
  const ticker=symbol.split(':').pop();
