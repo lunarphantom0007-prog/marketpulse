@@ -168,6 +168,39 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
 @media(max-width:700px){.bm-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-controls select{width:100%;min-width:0}.bm-controls button{width:100%}}
  .bm-seo-link{margin:10px 0 16px;padding:12px 15px;border:1px solid #293b51;border-radius:9px;background:#101d2d;color:#c4d0df;font-size:12px;line-height:1.6}.bm-seo-link a{color:#7fe3c4;font-weight:800;text-decoration:none}.bm-seo-link a:hover{text-decoration:underline}
  .market-intro-copy{max-width:900px;color:#a9b8cb;font-size:12px;line-height:1.75;margin:10px 0 18px}
+
+/* Responsive hardening: mobile tables, navigation and embedded charts */
+.layout,.main,.panel,.market-group,.chart-wrap,.tradingview-widget-container{min-width:0;max-width:100%}
+.bm-table-wrap,.table-wrap,.table-responsive,.data-table-wrap{display:block;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.bm-table-wrap table,.table-wrap table,.table-responsive table,.data-table-wrap table{min-width:720px}
+.bm-table-wrap{scrollbar-width:thin;scrollbar-color:#49617c #101b2a}
+.tv-widget,.tv-widget iframe,.tradingview-widget-container,.tradingview-widget-container__widget{width:100%!important;max-width:100%!important;min-width:0!important}
+.tv-widget iframe{display:block}
+.chart-wrap{min-width:0;overflow:hidden}
+@media(max-width:700px){
+ .topbar{gap:8px}
+ .nav{gap:12px;padding:3px 0 6px;max-width:100%;overscroll-behavior-x:contain}
+ .nav a{font-size:10px;padding:0 2px}
+ .top-right{min-width:0}
+ .search-wrap{min-width:0;max-width:100%}
+ .search{min-width:0;width:clamp(112px,38vw,170px)}
+ .search-btn{flex:0 0 auto}
+ .main{min-width:0;overflow-x:clip}
+ .panel{min-width:0}
+ .chart-wrap{height:clamp(280px,88vw,350px)}
+ .chart-wrap[style*="height:260px"]{height:clamp(220px,68vw,280px)!important}
+ .bm-table-wrap{margin-left:0;margin-right:0}
+ .bm-table{min-width:850px}
+ .bm-table th,.bm-table td{padding:9px 8px}
+}
+@media(max-width:380px){
+ .brand{font-size:14px}
+ .search{width:112px;padding:8px}
+ .nav{gap:9px}
+ .nav a{font-size:9px}
+ .main{padding-left:10px;padding-right:10px}
+}
+
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Rooke Markets","url":"https://rooke-markets.netlify.app/","description":"Indian and global market overview with stock charts, indices, forex, crypto, commodities and financial news."}</script>
   <meta name="google-site-verification" content="x1DicEc6-cwh9gmVc5cnF6v263NpfWzDOOXEGrBdDDw" />
