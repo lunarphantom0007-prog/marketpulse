@@ -20,8 +20,8 @@ for (const file of files.filter((name) => name.toLowerCase().endsWith(".html")))
   let html = fs.readFileSync(file, "utf8");
   html = html.replaceAll(OLD_ORIGIN, ORIGIN + BASE_PATH);
   // GitHub project sites live below /marketpulse/, so root-relative assets and links need that prefix.
-  html = html.replace(/(\\b(?:href|src|action|poster)=["'])\\/(?!\\/|marketpulse\\/)/gi, "$1" + BASE_PATH + "/");
-  html = html.replace(/url\\((["']?)\\/(?!\\/|marketpulse\\/)/gi, "url($1" + BASE_PATH + "/");
+  html = html.replace(/(\b(?:href|src|action|poster)=["'])\/(?!\/|marketpulse\/)/gi, "$1" + BASE_PATH + "/");
+  html = html.replace(/url\((["']?)\/(?!\/|marketpulse\/)/gi, "url($1" + BASE_PATH + "/");
   fs.writeFileSync(file, html);
   htmlCount++;
 }
@@ -29,8 +29,8 @@ for (const file of files.filter((name) => name.toLowerCase().endsWith(".html")))
 const sitemapPath = path.join(ROOT, "sitemap.xml");
 if (fs.existsSync(sitemapPath)) {
   let sitemap = fs.readFileSync(sitemapPath, "utf8");
-  sitemap = sitemap.replaceAll("\\\\n", "\n").replaceAll(OLD_ORIGIN, ORIGIN + BASE_PATH);
-  const urls = [...sitemap.matchAll(/<loc>([\\s\\S]*?)<\\/loc>/gi)].map((match) => match[1].trim());
+  sitemap = sitemap.replaceAll("\\n", "\n").replaceAll(OLD_ORIGIN, ORIGIN + BASE_PATH);
+  const urls = [...sitemap.matchAll(/<loc>([\s\S]*?)<\/loc>/gi)].map((match) => match[1].trim());
   if (!urls.length || urls.some((url) => !url.startsWith(ORIGIN + BASE_PATH + "/"))) {
     throw new Error("GitHub Pages sitemap validation failed: missing or non-canonical URL");
   }
@@ -44,4 +44,4 @@ if (fs.existsSync(robotsPath)) {
   fs.writeFileSync(robotsPath, robots.endsWith("\n") ? robots : robots + "\n");
 }
 
-console.log(`Prepared ${htmlCount} HTML pages for ${ORIGIN + BASE_PATH}/`);
+console.log(\`Prepared \${htmlCount} HTML pages for \${ORIGIN + BASE_PATH}/\`);
