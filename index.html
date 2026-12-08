@@ -301,9 +301,9 @@ async function bmReadFiling(cik,acc){
  const doc=new DOMParser().parseFromString(await xr.text(),'application/xml');if(doc.querySelector('parsererror'))throw new Error('SEC holdings XML could not be parsed.');
  const items=Array.from(doc.getElementsByTagNameNS('*','infoTable')).map(el=>{
   const get=t=>{const n=el.getElementsByTagNameNS('*',t)[0];return n?n.textContent.trim():'';};
-  return {name:get('nameOfIssuer'),cusip:get('cusip'),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*1000,putCall:get('putCall')};
+  return {name:get('nameOfIssuer'),cusip:get('cusip').replace(/\\s/g,'').toUpperCase(),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*1000,putCall:get('putCall'),shareType:get('sshPrnamtType')};
  }).filter(x=>x.name&&(x.shares>0||x.value>0));
- const merged=new Map();items.forEach(x=>{const key=x.cusip+'|'+(x.putCall||'');const v=merged.get(key)||{...x,shares:0,value:0};v.shares+=x.shares;v.value+=x.value;merged.set(key,v);});
+ const merged=new Map();items.forEach(x=>{const key=x.cusip+'|'+(x.putCall||'')+'|'+(x.shareType||'');const v=merged.get(key)||{...x,shares:0,value:0};v.shares+=x.shares;v.value+=x.value;merged.set(key,v);});
  return Array.from(merged.values());
 }
 async function loadBigMoney(){
@@ -312,17 +312,20 @@ async function loadBigMoney(){
   const cik=bmInvestor.value.padStart(10,'0'),sr=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/sec/submissions/CIK'+cik+'.json');
   if(!sr.ok)throw new Error('SEC filing history unavailable ('+sr.status+').');
   const sub=await sr.json(),rec=sub.filings&&sub.filings.recent;if(!rec)throw new Error('SEC returned no filing history for this investor.');
-  const filings=[];for(let i=0;i<rec.form.length;i++){if(rec.form[i]==='13F-HR'||rec.form[i]==='13F-HR/A')filings.push({acc:rec.accessionNumber[i],date:rec.filingDate[i],period:rec.reportDate[i],form:rec.form[i]});}
+  const filings=[];for(let i=0;i<rec.form.length;i++){if((rec.form[i]==='13F-HR'||rec.form[i]==='13F-HR/A')&&rec.accessionNumber[i]&&rec.reportDate[i])filings.push({acc:rec.accessionNumber[i],date:rec.filingDate[i],period:rec.reportDate[i],form:rec.form[i]});}
   if(!filings.length)throw new Error('No 13F holdings report found for this investor.');
-  const latest=filings[0],prior=filings.find(x=>x.period<latest.period&&x.form==='13F-HR');
-  const current=await bmReadFiling(cik,latest.acc),previous=prior?await bmReadFiling(cik,prior.acc):[];
-  const priorMap=new Map(previous.map(x=>[x.cusip+'|'+(x.putCall||''),x]));
+  filings.sort((a,b)=>b.date.localeCompare(a.date));
+  const periods=[...new Set(filings.map(x=>x.period))].sort((a,b)=>b.localeCompare(a));
+  const latest=filings.find(x=>x.period===periods[0]);
+  const prior=periods[1]?filings.find(x=>x.period===periods[1]):null;
+  const [current,previous]=await Promise.all([bmReadFiling(cik,latest.acc),prior?bmReadFiling(cik,prior.acc):Promise.resolve([])]);
+  const priorMap=new Map(previous.map(x=>[x.cusip+'|'+(x.putCall||'')+'|'+(x.shareType||''),x]));
   const total=current.reduce((a,x)=>a+x.value,0),priorTotal=previous.reduce((a,x)=>a+x.value,0);
   let tickerMap={};
   try{const tr=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/sec/tickers');if(tr.ok){const td=await tr.json();Object.values(td).forEach(v=>{if(v.ticker&&v.title)tickerMap[bmNorm(v.title)]=v.ticker;});}}catch(e){}
   const aliases=Object.fromEntries(Object.entries({'APPLE INC':'AAPL','ALPHABET INC':'GOOGL','GOOGLE INC':'GOOGL','MICROSOFT CORP':'MSFT','NVIDIA CORP':'NVDA','NVIDIA CORPORATION':'NVDA','AMAZON COM INC':'AMZN','META PLATFORMS INC':'META','FACEBOOK INC':'META','BERKSHIRE HATHAWAY INC':'BRK.B','VISA INC':'V','MASTERCARD INC':'MA','COCA COLA CO':'KO','AMERICAN EXPRESS CO':'AXP','BANK OF AMERICA CORP':'BAC','WELLS FARGO & COMPANY':'WFC','JPMORGAN CHASE & CO':'JPM','ELI LILLY & CO':'LLY','BROADCOM INC':'AVGO','TESLA INC':'TSLA','TAIWAN SEMICONDUCTOR MFG':'TSM'}).map(([k,v])=>[bmNorm(k),v]));
    const cusipAliases={'037833100':'AAPL','02079K305':'GOOGL','02079K107':'GOOG','594918104':'MSFT','67066G104':'NVDA','023135106':'AMZN','30303M102':'META','084670702':'BRK.B','084670108':'BRK.A','92826C839':'V','57636Q104':'MA','191216100':'KO','025816109':'AXP','060505104':'BAC','949746101':'WFC','46625H100':'JPM','532457108':'LLY','11135F101':'AVGO','88160R101':'TSLA','874039100':'TSM'};
-  const rows=current.map(x=>{const k=x.cusip+'|'+(x.putCall||''),p=priorMap.get(k);return {...x,priorShares:p?p.shares:0,delta:p?x.shares-p.shares:null,ticker:cusipAliases[String(x.cusip||'').toUpperCase()]||aliases[bmNorm(x.name)]||tickerMap[bmNorm(x.name)]||''};}).sort((a,b)=>b.value-a.value);
+  const rows=current.map(x=>{const k=x.cusip+'|'+(x.putCall||'')+'|'+(x.shareType||''),p=priorMap.get(k);return {...x,priorShares:p?p.shares:0,delta:p?x.shares-p.shares:null,ticker:cusipAliases[String(x.cusip||'').toUpperCase()]||aliases[bmNorm(x.name)]||tickerMap[bmNorm(x.name)]||''};}).sort((a,b)=>b.value-a.value);
   const symbols=[...new Set(rows.filter(x=>x.ticker&&!x.putCall).slice(0,100).map(x=>x.ticker))];let snapshots={};
   if(symbols.length){const qr=await fetch('https://marketpulse-api.lunarphantom0007.workers.dev/?symbols='+encodeURIComponent(symbols.join(',')));if(qr.ok)snapshots=await qr.json();}
   let liveValue=0,baseValue=0,matched=0,quoteTime='';
@@ -336,7 +339,7 @@ async function loadBigMoney(){
   bmSummary.hidden=false;
   bmRows.innerHTML=rows.slice(0,100).map((x,i)=>{const shareChange=x.delta===null?'—':(x.delta>0?'+':'')+bmNum(x.delta),portPct=total?x.value/total*100:0,chg=x.change===undefined?'—':bmMoney(x.change),chgPct=x.changePct===null||x.changePct===undefined?'—':(x.changePct>=0?'+':'')+x.changePct.toFixed(2)+'%';return '<tr><td>'+(i+1)+'</td><td>'+bmEsc(x.name)+(x.putCall?' · '+bmEsc(x.putCall):'')+'</td><td>'+bmEsc(x.ticker||'—')+'</td><td>'+bmNum(x.shares)+'</td><td class="'+(x.delta===null?'':x.delta>=0?'bm-up':'bm-down')+'">'+shareChange+'</td><td>'+bmMoney(x.value)+'</td><td>'+(x.qEndPrice?bmMoney(x.qEndPrice):'—')+'</td><td>'+(x.currentPrice!==null?bmMoney(x.currentPrice):'—')+'</td><td>'+(x.currentValue?bmMoney(x.currentValue):'—')+'</td><td class="'+(x.change===undefined?'':x.change>=0?'bm-up':'bm-down')+'">'+chg+'</td><td class="'+(x.changePct===undefined||x.changePct===null?'':x.changePct>=0?'bm-up':'bm-down')+'">'+chgPct+'</td><td>'+portPct.toFixed(2)+'%</td></tr>';}).join('');
   const stamp=quoteTime?new Date(quoteTime).toLocaleString('en-US',{timeZone:'America/New_York'}):'timestamp unavailable';
-  bmStatus.innerHTML='SEC filing '+bmEsc(latest.period)+' (filed '+bmEsc(latest.date)+'). <a href="https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+latest.acc.replace(/-/g,'')+'/'+latest.acc+'-index.html" target="_blank" rel="noopener">Open official SEC filing</a>. IEX latest-trade quotes matched for '+matched+' positions. Latest quote timestamp: '+stamp+' ET. Estimated change compares the same reported share count at quarter-end and latest quote; it is not the fund’s actual realised or total return.';
+  bmStatus.innerHTML='SEC '+bmEsc(latest.form)+' report for '+bmEsc(latest.period)+' (filed '+bmEsc(latest.date)+'). <a href="https://www.sec.gov/Archives/edgar/data/'+Number(cik)+'/'+latest.acc.replace(/-/g,'')+'/'+latest.acc+'-index.html" target="_blank" rel="noopener">Open official SEC filing</a>. IEX latest-trade quotes matched for '+matched+' positions. Latest quote timestamp: '+stamp+' ET. Estimated change compares the same reported share count at quarter-end and latest quote; it is not the fund’s actual realised or total return.';
  }catch(err){bmRows.innerHTML='<tr><td colspan="12" class="bm-empty">'+bmEsc(err.message||err)+'</td></tr>';bmStatus.textContent='Data request failed: '+(err.message||'Provider unavailable')+'. Try again shortly.';}
  finally{bmLoad.disabled=false;bmLoad.textContent='Load portfolio';}
 }
