@@ -440,7 +440,7 @@ const bmNorm=s=>String(s||'').toUpperCase().replace(/\b(THE|INCORPORATED|INC|COR
 async function bmFetch(url,timeout=20000){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeout);try{return await fetch(url,{signal:controller.signal});}catch(e){if(e&&e.name==='AbortError')throw new Error('Request timed out after '+Math.round(timeout/1000)+'s: '+new URL(url).pathname);throw e;}finally{clearTimeout(timer);}}
 function bmRenderRows(){const pages=Math.max(1,Math.ceil(bmDisplayRows.length/bmPageSize)),start=bmPage*bmPageSize;bmRows.innerHTML=bmDisplayRows.slice(start,start+bmPageSize).map((x,i)=>{const shareChange=x.delta===null?'—':(x.delta>0?'+':'')+bmNum(x.delta),portPct=bmDisplayTotal?x.value/bmDisplayTotal*100:0,chg=x.change===undefined?'—':bmMoney(x.change),chgPct=x.changePct===null||x.changePct===undefined?'—':(x.changePct>=0?'+':'')+x.changePct.toFixed(2)+'%';return '<tr><td>'+(start+i+1)+'</td><td>'+bmEsc(x.name)+(x.putCall?' · '+bmEsc(x.putCall):'')+'</td><td>'+bmEsc(x.ticker||'—')+'</td><td>'+bmNum(x.shares)+'</td><td class="'+(x.delta===null?'':x.delta>=0?'bm-up':'bm-down')+'">'+shareChange+'</td><td>'+bmMoney(x.value)+'</td><td>'+(x.qEndPrice?bmMoney(x.qEndPrice):'—')+'</td><td>'+(x.currentPrice!==null?bmMoney(x.currentPrice):'—')+'</td><td>'+(x.currentValue?bmMoney(x.currentValue):'—')+'</td><td class="'+(x.change===undefined?'':x.change>=0?'bm-up':'bm-down')+'">'+chg+'</td><td class="'+(x.changePct===undefined||x.changePct===null?'':x.changePct>=0?'bm-up':'bm-down')+'">'+chgPct+'</td><td>'+portPct.toFixed(2)+'%</td></tr>';}).join('');bmPageLabel.textContent='Page '+(bmPage+1)+' of '+pages+' · '+bmNum(bmDisplayRows.length)+' holdings';bmPrev.disabled=bmPage===0;bmNext.disabled=bmPage>=pages-1;}
 bmPrev.addEventListener('click',()=>{if(bmPage>0){bmPage--;bmRenderRows();}});bmNext.addEventListener('click',()=>{if((bmPage+1)*bmPageSize<bmDisplayRows.length){bmPage++;bmRenderRows();}});
-async function bmReadFiling(cik,acc,period){
+async function bmReadFiling(cik,acc,period,filedOn){
  const api='https://marketpulse-api.lunarphantom0007.workers.dev';
  const base=api+'/sec/archives/edgar/data/'+Number(cik)+'/'+acc.replace(/-/g,'')+'/';
  const ir=await bmFetch(base+'index.json');if(!ir.ok)throw new Error('SEC filing index unavailable ('+ir.status+').');
@@ -451,7 +451,7 @@ async function bmReadFiling(cik,acc,period){
  const doc=new DOMParser().parseFromString(await xr.text(),'application/xml');if(doc.querySelector('parsererror'))throw new Error('SEC holdings XML could not be parsed.');
  const items=Array.from(doc.getElementsByTagNameNS('*','infoTable')).map(el=>{
   const get=t=>{const n=el.getElementsByTagNameNS('*',t)[0];return n?n.textContent.trim():'';};
-  return {name:get('nameOfIssuer'),cusip:get('cusip').replace(/\s/g,'').toUpperCase(),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*1000,putCall:get('putCall'),shareType:get('sshPrnamtType')};
+  return {name:get('nameOfIssuer'),cusip:get('cusip').replace(/\s/g,'').toUpperCase(),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*(filedOn<'2023-01-03'?1000:1),putCall:get('putCall'),shareType:get('sshPrnamtType')};
  }).filter(x=>x.name&&(x.shares>0||x.value>0));
  const merged=new Map();items.forEach(x=>{const key=x.cusip+'|'+(x.putCall||'')+'|'+(x.shareType||'');const v=merged.get(key)||{...x,shares:0,value:0};v.shares+=x.shares;v.value+=x.value;merged.set(key,v);});
  return Array.from(merged.values());
@@ -468,7 +468,8 @@ async function loadBigMoney(){
   const periods=[...new Set(filings.map(x=>x.period))].sort((a,b)=>b.localeCompare(a));
   const latest=filings.find(x=>x.period===periods[0]);
   const prior=periods[1]?filings.find(x=>x.period===periods[1]):null;
-  const [current,previous]=await Promise.all([bmReadFiling(cik,latest.acc,latest.period),prior?bmReadFiling(cik,prior.acc,prior.period):Promise.resolve([])]);
+  const [current,previous]=await Promise.all([bmReadFiling(cik,latest.acc,latest.period,latest.date),prior?bmReadFiling(cik,prior.acc,prior.period,prior.date):Promise.resolve([])]);
+  if(!current.length)throw new Error('SEC returned zero holdings rows for '+latest.period+' (filed '+latest.date+'). Check the selected filer CIK and official information-table XML.');
   const priorMap=new Map(previous.map(x=>[x.cusip+'|'+(x.putCall||'')+'|'+(x.shareType||''),x]));
   const total=current.reduce((a,x)=>a+x.value,0),priorTotal=previous.reduce((a,x)=>a+x.value,0);
   let tickerMap={};
