@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marketpulse-iwhb.netlify.app/sitemap.xml
+Sitemap: https://rooke-markets.netlify.app/sitemap.xml
