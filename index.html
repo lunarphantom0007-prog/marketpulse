@@ -253,12 +253,12 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
   <div class="bm-table-wrap"><table class="bm-table"><thead><tr><th>#</th><th>Stock</th><th>Ticker</th><th>Shares held</th><th>Shares change Q/Q</th><th>Q-end value</th><th>Q-end implied price</th><th>Latest IEX price</th><th>Current value</th><th>Est. change $</th><th>Est. change %</th><th>Portfolio %</th></tr></thead><tbody id="bmRows"><tr><td colspan="12" class="bm-empty">Portfolio data will appear here after loading.</td></tr></tbody></table></div><div class="bm-pagination"><button id="bmPrev" type="button" disabled>Previous</button><span id="bmPageLabel">Page 1 of 1 · 0 holdings</span><button id="bmNext" type="button" disabled>Next</button></div>
   <div class="big-money-foot"><span>Sources: SEC EDGAR 13F filings + Rooke Markets Alpaca IEX quote feed.</span><span>Some securities may not map to a ticker or have a current quote. Options are not treated as ordinary shares.</span></div>
  </section>
- <div class="section-title" id="markets"><h2>US &amp; global market snapshot</h2><span>Live / delayed data · Provider-labelled</span></div>
+ <div class="section-title" id="markets"><h2>US &amp; global market snapshot</h2><span>TradingView · exchange data may be delayed; real-time is not guaranteed</span></div>
  <div class="grid4">
   <div class="metric"><div class="metric-head"><span class="metric-symbol">S&amp;P 500</span><span class="live-tag">INDEX</span></div><a class="metric-value snapshot-link" href="./stock.html?symbol=FOREXCOM%3ASPXUSD">Open chart ↗</a><div class="metric-foot">US market · TradingView</div></div>
   <div class="metric"><div class="metric-head"><span class="metric-symbol">NASDAQ 100</span><span class="live-tag">INDEX</span></div><a class="metric-value snapshot-link" href="./stock.html?symbol=NASDAQ%3ANDX">Open chart ↗</a><div class="metric-foot">US market · TradingView</div></div>
   <div class="metric"><div class="metric-head"><span class="metric-symbol">DOW JONES</span><span class="live-tag">INDEX</span></div><a class="metric-value snapshot-link" href="./stock.html?symbol=DJ%3ADJI">Open chart ↗</a><div class="metric-foot">US market · TradingView</div></div>
-  <div class="metric"><div class="metric-head"><span class="metric-symbol">BITCOIN</span><span class="live-tag">CRYPTO</span></div><div class="metric-value" id="btcSnapshotValue">Connecting…</div><div class="metric-foot">BTC · USD reference / USDT stream</div></div>
+  <div class="metric"><div class="metric-head"><span class="metric-symbol">BITCOIN</span><span class="live-tag">CRYPTO</span></div><div class="metric-value" id="btcSnapshotValue">Connecting…</div><div class="metric-foot">BTC · Binance stream / CoinGecko reference fallback</div></div>
   <div class="metric"><div class="metric-head"><span class="metric-symbol">GOLD</span><span class="live-tag">COMMODITY</span></div><a class="metric-value snapshot-link" href="#marketQuotes">View quote ↓</a><div class="metric-foot">Gold spot · Provider quote below</div></div>
  </div>
 
@@ -445,7 +445,7 @@ body{background:radial-gradient(ellipse at 48% -18%,#152940 0%,#0a1220 36%,#080d
   </div>
  </section>
 
- <div class="section-title" id="live-crypto"><h2>Live crypto prices</h2><span class="feed-status" id="cryptoStatus"><i></i>Connecting to Binance market stream…</span></div>
+ <div class="section-title" id="live-crypto"><h2>Crypto prices</h2><span class="feed-status" id="cryptoStatus"><i></i>Connecting to Binance market stream…</span></div>
  <div class="live-grid">
   <div class="live-coin" data-coin="BTCUSDT"><div class="live-coin-top"><b>BITCOIN</b><span>BTC / USDT</span></div><div class="live-coin-price" data-price>Connecting…</div><div class="live-coin-change" data-change>Waiting for live feed</div></div>
   <div class="live-coin" data-coin="ETHUSDT"><div class="live-coin-top"><b>ETHEREUM</b><span>ETH / USDT</span></div><div class="live-coin-price" data-price>Connecting…</div><div class="live-coin-change" data-change>Waiting for live feed</div></div>
