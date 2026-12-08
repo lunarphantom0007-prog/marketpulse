@@ -296,7 +296,7 @@ async function bmReadFiling(cik,acc){
  const base=api+'/sec/archives/edgar/data/'+Number(cik)+'/'+acc.replace(/-/g,'')+'/';
  const ir=await fetch(base+'index.json');if(!ir.ok)throw new Error('SEC filing index unavailable ('+ir.status+').');
  const files=((await ir.json()).directory||{}).item||[];
- const file=files.find(x=>/infotable.*\.xml$/i.test(x.name))||files.find(x=>/information.*table.*\.xml$/i.test(x.name))||files.find(x=>x.name.toLowerCase().endsWith('.xml'));
+ const file=files.find(x=>/information\s*table/i.test((x.type||'')+' '+(x.description||''))&&/\.xml$/i.test(x.name||''))||files.find(x=>/infotable.*\.xml$/i.test(x.name||''))||files.find(x=>/information.*table.*\.xml$/i.test(x.name||''))||files.find(x=>/\.xml$/i.test(x.name||'')&&!/^primary_doc\.xml$/i.test(x.name));
  if(!file)throw new Error('No machine-readable holdings table found in this filing.');
  const xr=await fetch(base+file.name);if(!xr.ok)throw new Error('SEC holdings file unavailable ('+xr.status+').');
  const doc=new DOMParser().parseFromString(await xr.text(),'application/xml');if(doc.querySelector('parsererror'))throw new Error('SEC holdings XML could not be parsed.');
