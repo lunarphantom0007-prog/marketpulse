@@ -301,7 +301,7 @@ async function bmReadFiling(cik,acc){
  const doc=new DOMParser().parseFromString(await xr.text(),'application/xml');if(doc.querySelector('parsererror'))throw new Error('SEC holdings XML could not be parsed.');
  const items=Array.from(doc.getElementsByTagNameNS('*','infoTable')).map(el=>{
   const get=t=>{const n=el.getElementsByTagNameNS('*',t)[0];return n?n.textContent.trim():'';};
-  return {name:get('nameOfIssuer'),cusip:get('cusip').replace(/\\s/g,'').toUpperCase(),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*1000,putCall:get('putCall'),shareType:get('sshPrnamtType')};
+  return {name:get('nameOfIssuer'),cusip:get('cusip').replace(/\s/g,'').toUpperCase(),shares:Number(get('sshPrnamt')||0),value:Number(get('value')||0)*1000,putCall:get('putCall'),shareType:get('sshPrnamtType')};
  }).filter(x=>x.name&&(x.shares>0||x.value>0));
  const merged=new Map();items.forEach(x=>{const key=x.cusip+'|'+(x.putCall||'')+'|'+(x.shareType||'');const v=merged.get(key)||{...x,shares:0,value:0};v.shares+=x.shares;v.value+=x.value;merged.set(key,v);});
  return Array.from(merged.values());
