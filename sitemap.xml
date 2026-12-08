@@ -1,17 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rooke-markets.netlify.app/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=NSE%3ANIFTY</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=NSE%3ABANKNIFTY</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=BSE%3ASENSEX</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=NSE%3ARELIANCE</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=NSE%3ATCS</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=NSE%3AINFY</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=NSE%3AHDFCBANK</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=NASDAQ%3AAAPL</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=NASDAQ%3AGOOGL</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=NASDAQ%3ANVDA</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=BITSTAMP%3ABTCUSD</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=TVC%3AGOLD</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://rooke-markets.netlify.app/stock.html?symbol=FX%3AEURUSD</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/stock.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/methodology.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/disclaimer.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/berkshire-hathaway.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/pershing-square.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/scion-asset-management.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/bridgewater-associates.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/citadel-advisors.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/tiger-global.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/renaissance-technologies.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/baupost-group.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/appaloosa-management.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/duquesne-family-office.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/viking-global.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/coatue-management.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/d-e-shaw.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/two-sigma.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/millennium-management.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/point72.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/soros-fund-management.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/third-point.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/elliott-investment-management.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/tci-fund-management.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/ark-investment-management.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/d1-capital-partners.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/balyasny-asset-management.html</loc><lastmod>2026-12-08</lastmod></url>
+<url><loc>https://rooke-markets.netlify.app/investors/tudor-investment-corporation.html</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>
