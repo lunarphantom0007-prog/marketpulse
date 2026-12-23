@@ -53,7 +53,7 @@ def hacker_news(query):
 
 def gemini_report(items):
     api_key = os.environ["GEMINI_API_KEY"]
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
     endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={urllib.parse.quote(api_key)}"
     prompt = """You are ULTRON's Opportunity Scout for a solo founder in India with ₹0 starting budget.
 Analyse only the supplied public-source signals. Find up to 5 realistic, ethical ways to earn money online.
